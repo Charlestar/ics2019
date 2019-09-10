@@ -26,13 +26,13 @@ typedef struct {
 
 	/* Do NOT change the order of the GPRs' definitions. */
 
-  /* In NEMU, rtlreg_t is exactly uint32_t. This makes RTL instructions
-   * in PA2 able to directly access these registers.
-   */
-	    struct{
-            rtlreg_t eax, ecx, edx, ebx, esp, ebp, esi, edi;
+	/* In NEMU, rtlreg_t is exactly uint32_t. This makes RTL instructions
+	 * in PA2 able to directly access these registers.
+	 */
+		struct{
+			rtlreg_t eax, ecx, edx, ebx, esp, ebp, esi, edi;
 		};
-};
+	};
   vaddr_t pc;
 
 } CPU_state;

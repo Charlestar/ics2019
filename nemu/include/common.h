@@ -21,8 +21,8 @@ typedef uint8_t bool;
 
 typedef uint32_t rtlreg_t;
 
-typedef uint32_t paddr_t;
-typedef uint32_t vaddr_t;
+typedef uint32_t paddr_t;//物理地址
+typedef uint32_t vaddr_t;//虚拟地址
 
 typedef uint16_t ioaddr_t;
 

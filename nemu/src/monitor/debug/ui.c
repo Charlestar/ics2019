@@ -38,6 +38,12 @@ static int cmd_q(char *args) {
 
 static int cmd_help(char *args);
 
+static int cmd_si(char *args);
+
+static int cmd_info(char *args);
+
+static int cmd_x(char *args);
+
 static struct {
   char *name;
   char *description;
@@ -47,6 +53,9 @@ static struct {
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
 
+  { "si", "Go to next instruction or next few instructions(source line), diving into function",cmd_si },
+  { "info" "Print the value of the register(-r) or watchpoint(-w)",cmd_info },
+  { "x N EXPR", "Compute the value of the expression 'EXPR', and then print the 4 Byte value in RAM started at 'EXPR'", cmd_x "
   /* TODO: Add more commands */
 
 };
@@ -55,7 +64,7 @@ static struct {
 
 static int cmd_help(char *args) {
   /* extract the first argument */
-  char *arg = strtok(NULL, " ");
+  char *arg = strtok(NULL, " ");//使用空格把字符串分割开
   int i;
 
   if (arg == NULL) {

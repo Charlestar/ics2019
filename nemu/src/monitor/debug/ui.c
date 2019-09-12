@@ -87,7 +87,7 @@ static int cmd_help(char *args) {
 
 static int cmd_si(char *args) {
 	char *s_num = strtok(NULL, " ");
-	int num=0;
+	unsigned int num=0;
 
 	if (s_num==NULL) num=1;
 	else {
@@ -137,7 +137,7 @@ static int cmd_x(char *args){
 	sscanf(s_num,"%d",&num);
 	sscanf(s_expr,"%x",&expr);
 
-	int cline=0;					//用来进行换行，每行输出4个字，行首为此处地址
+	short cline=0;					//用来进行换行，每行输出4个字，行首为此处地址
 	printf("0x%08x:\t",expr);
 	for(int i=0;i<num;i++){
 		if (cline==4){

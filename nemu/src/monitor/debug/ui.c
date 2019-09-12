@@ -136,11 +136,20 @@ static int cmd_x(char *args){
 //we must input a number, otherwise there will be wrong
 	sscanf(s_num,"%d",&num);
 	sscanf(s_expr,"%x",&expr);
+	int cline=0;
+	printf("\n0x%08x:\t",expr);
 	//this need to visit the RAM
 	for(int i=0;i<num;i++){
+		if (cline==4){
+			cline=0;
+			printf("\n0x%08x:\t",expr);
+		}
 		int content=paddr_read(expr,4);
 		printf("0x%08x\t",content);
+		cline++;
+		expr+=32;
 	}
+	printf("\n");
 	return 0;
 }
 

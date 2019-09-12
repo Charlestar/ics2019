@@ -2,7 +2,7 @@
 #include "monitor/expr.h"
 #include "monitor/watchpoint.h"
 #include "nemu.h"
-
+#include <stdio.h>
 #include <stdlib.h>
 #include <readline/readline.h>
 #include <readline/history.h>
@@ -11,20 +11,20 @@ void cpu_exec(uint64_t);
 
 /* We use the `readline' library to provide more flexibility to read from stdin. */
 static char* rl_gets() {
-  static char *line_read = NULL;
+	static char *line_read = NULL;
 
-  if (line_read) {
-    free(line_read);
-    line_read = NULL;
-  }
+	if (line_read) {
+		free(line_read);
+		line_read = NULL;
+	}
 
-  line_read = readline("(nemu) ");
+	line_read = readline("(nemu) ");
 
-  if (line_read && *line_read) {
-    add_history(line_read);
-  }
+	if (line_read && *line_read) {
+		add_history(line_read);
+	}
 
-  return line_read;
+	return line_read;
 }
 
 static int cmd_c(char *args) {
@@ -54,8 +54,8 @@ static struct {
   { "q", "Exit NEMU", cmd_q },
 
   { "si", "Go to next instruction or next few instructions(source line), diving into function",cmd_si },
-  { "info" "Print the value of the register(-r) or watchpoint(-w)",cmd_info },
-  { "x N EXPR", "Compute the value of the expression 'EXPR', and then print the 4 Byte value in RAM started at 'EXPR'", cmd_x "
+  { "info", "Print the value of the register(-r) or watchpoint(-w)", cmd_info },
+  { "x", "Compute the value of the expression 'EXPR', and then print the 4 Byte value in RAM started at 'EXPR'", cmd_x },
   /* TODO: Add more commands */
 
 };
@@ -64,7 +64,7 @@ static struct {
 
 static int cmd_help(char *args) {
   /* extract the first argument */
-  char *arg = strtok(NULL, " ");//使用空格把字符串分割开
+  char *arg = strtok(NULL, " ");					//使用空格把字符串分割开
   int i;
 
   if (arg == NULL) {
@@ -83,6 +83,65 @@ static int cmd_help(char *args) {
     printf("Unknown command '%s'\n", arg);
   }
   return 0;
+}
+
+static int cmd_si(char *args) {
+	char *s_num = strtok(NULL, " ");
+	int num=0;
+
+	if (s_num==NULL) num=1;
+	else {
+		while (*s_num!='\0'){
+			if(*s_num>='0'&&*s_num<='9'){
+				num=10*num+(*s_num-'0');//maybe this will cause overflow
+				s_num++;
+			}
+			else{
+				printf("Unknow command '%s'\n", s_num);
+				return 0;
+			}
+		}
+	}
+
+	cpu_exec(num);
+	return 0;
+}
+
+static int cmd_info(char *args){
+	char *arg=strtok(NULL, " ");
+	if (*arg=='w'){
+	;
+	}
+	else if(*arg=='r'){
+		printf("eax\t 0x%x\t %u\n",cpu.eax,cpu.eax);
+		printf("ebx\t 0x%x\t %u\n",cpu.ebx,cpu.ebx);
+		printf("ecx\t 0x%x\t %u\n",cpu.ecx,cpu.ecx);
+		printf("edx\t 0x%x\t %u\n",cpu.edx,cpu.edx);
+		printf("esi\t 0x%x\t %u\n",cpu.esi,cpu.esi);
+		printf("edi\t 0x%x\t %u\n",cpu.edi,cpu.edi);
+		printf("ebp\t 0x%x\t %u\n",cpu.ebp,cpu.ebp);
+		printf("esp\t 0x%x\t %u\n",cpu.esp,cpu.esp);
+	}
+	else{
+		printf("Unknow command '%s'\n", arg);
+	}
+	return 0;
+}
+
+static int cmd_x(char *args){
+	char *s_num = strtok(NULL, " ");
+	unsigned int num=0;
+	char *s_expr= strtok(NULL, " ");
+	unsigned int expr=0;
+//we must input a number, otherwise there will be wrong
+	sscanf(s_num,"%d",&num);
+	sscanf(s_expr,"%x",&expr);
+	//this need to visit the RAM
+	for(int i=0;i<num;i++){
+		int content=paddr_read(expr,4);
+		printf("0x%08x\t",content);
+	}
+	return 0;
 }
 
 void ui_mainloop(int is_batch_mode) {

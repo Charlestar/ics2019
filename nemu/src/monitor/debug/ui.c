@@ -53,9 +53,9 @@ static struct {
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
 
-  { "si", "Go to next instruction or next few instructions(source line), diving into function",cmd_si },
+  { "si", "Go to next few instructions(source line), diving into function",cmd_si },
   { "info", "Print the value of the register(-r) or watchpoint(-w)", cmd_info },
-  { "x", "Compute the value of the expression 'EXPR', and then print the 4 Byte value in RAM started at 'EXPR'", cmd_x },
+  { "x", "Print the 4 Byte value in RAM started at 'EXPR'", cmd_x },
   /* TODO: Add more commands */
 
 };
@@ -136,9 +136,9 @@ static int cmd_x(char *args){
 //we must input a number, otherwise there will be wrong
 	sscanf(s_num,"%d",&num);
 	sscanf(s_expr,"%x",&expr);
-	int cline=0;
-	printf("\n0x%08x:\t",expr);
-	//this need to visit the RAM
+
+	int cline=0;					//用来进行换行，每行输出4个字，行首为此处地址
+	printf("0x%08x:\t",expr);
 	for(int i=0;i<num;i++){
 		if (cline==4){
 			cline=0;
@@ -147,7 +147,7 @@ static int cmd_x(char *args){
 		int content=paddr_read(expr,4);
 		printf("0x%08x\t",content);
 		cline++;
-		expr+=32;
+		expr+=4;
 	}
 	printf("\n");
 	return 0;

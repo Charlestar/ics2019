@@ -41,6 +41,14 @@ void reg_test() {
 }
 
 void isa_reg_display() {
+	printf("eax\t 0x%x\t %u\n",cpu.eax,cpu.eax);
+	printf("ebx\t 0x%x\t %u\n",cpu.ebx,cpu.ebx);
+    printf("ecx\t 0x%x\t %u\n",cpu.ecx,cpu.ecx);
+    printf("edx\t 0x%x\t %u\n",cpu.edx,cpu.edx);
+    printf("esi\t 0x%x\t %u\n",cpu.esi,cpu.esi);
+    printf("edi\t 0x%x\t %u\n",cpu.edi,cpu.edi);
+    printf("ebp\t 0x%x\t %u\n",cpu.ebp,cpu.ebp);
+    printf("esp\t 0x%x\t %u\n",cpu.esp,cpu.esp);
 }
 
 uint32_t isa_reg_str2val(const char *s, bool *success) {

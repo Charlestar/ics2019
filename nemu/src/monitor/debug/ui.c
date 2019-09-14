@@ -8,7 +8,7 @@
 #include <readline/history.h>
 
 void cpu_exec(uint64_t);
-
+void isa_reg_display(void);
 /* We use the `readline' library to provide more flexibility to read from stdin. */
 static char* rl_gets() {
 	static char *line_read = NULL;
@@ -109,21 +109,10 @@ static int cmd_si(char *args) {
 
 static int cmd_info(char *args){
 	char *arg=strtok(NULL, " ");
-	if (*arg=='w'){
-	;
-	}
-	else if(*arg=='r'){
-		printf("eax\t 0x%x\t %u\n",cpu.eax,cpu.eax);
-		printf("ebx\t 0x%x\t %u\n",cpu.ebx,cpu.ebx);
-		printf("ecx\t 0x%x\t %u\n",cpu.ecx,cpu.ecx);
-		printf("edx\t 0x%x\t %u\n",cpu.edx,cpu.edx);
-		printf("esi\t 0x%x\t %u\n",cpu.esi,cpu.esi);
-		printf("edi\t 0x%x\t %u\n",cpu.edi,cpu.edi);
-		printf("ebp\t 0x%x\t %u\n",cpu.ebp,cpu.ebp);
-		printf("esp\t 0x%x\t %u\n",cpu.esp,cpu.esp);
-	}
-	else{
-		printf("Unknow command '%s'\n", arg);
+	switch(*arg){
+		case 'w': ;break;
+		case 'r': isa_reg_display(); break;
+		default: printf("Unknow command '%s'\n", arg);
 	}
 	return 0;
 }
@@ -133,6 +122,7 @@ static int cmd_x(char *args){
 	unsigned int num=0;
 	char *s_expr= strtok(NULL, " ");
 	unsigned int expr=0;
+	//i have to change the expr latter
 //we must input a number, otherwise there will be wrong
 	sscanf(s_num,"%d",&num);
 	sscanf(s_expr,"%x",&expr);

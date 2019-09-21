@@ -190,7 +190,6 @@ uint32_t expr(char *e, bool *success) {
   }
 	
   /* TODO: Insert codes to evaluate the expression. */
-  TODO();
 	int val;
 	val=eval(0,nr_token-1);
 	if(legal_expr==true){

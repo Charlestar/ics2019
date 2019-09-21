@@ -149,7 +149,8 @@ static int cmd_p(char *args){
 	uint32_t value;
 	bool success=true,*suc;
 	suc=&success;
-	value=expr(NULL,suc);
+	char *expression=strtok(NULL, " ");
+	value=expr(expression,suc);
 	if(success==true) printf("%u",value);
 	else printf("WRONG EXPRESSION");
 	return 0;

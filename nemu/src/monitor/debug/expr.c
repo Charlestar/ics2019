@@ -14,6 +14,7 @@ enum {
   /* TODO: Add more token types */
 
 };
+//'*'==42; '+'==43; '-'==45; '/'==47
 
 static struct rule {
   char *regex;
@@ -67,7 +68,6 @@ static int nr_token __attribute__((used))  = 0;
 static bool make_token(char *e) {
 	int position = 0;
 	int i;
-	int t=0;//the position of the array
 	regmatch_t pmatch;
 
 	nr_token = 0;
@@ -90,20 +90,17 @@ static bool make_token(char *e) {
 
 				Token temp;
 				switch (rules[i].token_type) {
-					case '(': temp.type='('; tokens[t]=temp; break;
-					case ')': temp.type=')'; tokens[t]=temp; break;
-					case NUM: temp.type=NUM; strcpy(temp.str,substr_start); tokens[t]=temp; break;
-					case '*': temp.type='*'; tokens[t]=temp; break;
-					case '/': temp.type='/'; tokens[t]=temp; break;
-					case '+': temp.type='+'; tokens[t]=temp; break;
-					case '-': temp.type='-'; tokens[t]=temp; break;
-
+					case '(': temp.type='('; break;
+					case ')': temp.type=')'; break;
+					case NUM: temp.type=NUM; strcpy(temp.str,substr_start); break;
+					case '*': temp.type='*'; break;
+					case '/': temp.type='/'; break;
+					case '+': temp.type='+'; break;
+					case '-': temp.type='-'; break;
 					default: TODO();
-
-
 				}
-
-				t++;
+				tokens[nr_token]=temp;
+				nr_token++;//最后t值等于匹配的token数目，在使用数组时t-1为最后一个token
 				break;
 			}
 		}
@@ -117,14 +114,91 @@ static bool make_token(char *e) {
 	return true;
 }
 
+static bool legal_expr=true;//默认是正确的表达式
+
+bool check_parentheses(int p,int q){
+	bool flag=true;
+	if(tokens[p].type!='('||tokens[q].type!=')')
+		flag=false;
+	else{
+		int pnum=0,i;//the number of parenthes, when meet a '(', pnum++, a ')' pnum--
+		for (i=p+1;i<=q-1;i++){
+			if(tokens[i].type=='(') pnum++;
+			else if(tokens[i].type==')') pnum--;
+			if(pnum<0) flag=false;
+		}
+		if (pnum!=0){
+			flag=false;
+			legal_expr=false;
+		}
+	}
+	return flag;
+}
+
+int find_main(int p,int q){
+	int op=0,i=0,rank=0;
+	for(i=p;i<=q;i++){
+		if(tokens[i].type=='(') rank++;
+		else if(tokens[i].type==')') rank--;
+		else if(tokens[i].type==NUM) ;
+		else{
+			if(rank==0){
+				if(tokens[i].type=='+'||tokens[i].type=='-') op=i;
+				else{
+					if(op==0) op=i;
+					else{
+						if(tokens[op].type=='*'||tokens[op].type=='/') op=i;
+					}
+				}
+			}
+			else ;
+		}
+	}
+	return op;
+}
+
+
+int eval(int p,int q){
+	if(p>q) return -1;//bad expression
+	else if(p==q){
+		int val;
+		sscanf(tokens[p].str,"%d",&val);
+		return val;
+	}
+	else if (check_parentheses(p,q)==true){
+		if (legal_expr) return eval(p+1,q-1);
+		else return -1;//bad expression
+	}
+	else{
+		int op;
+		op=find_main(p,q);
+		int val1=eval(p,op-1),val2=eval(op+1,q);
+		switch(tokens[op].type){
+			case '+': return val1+val2; break;
+			case '-': return val1-val2; break;
+			case '*': return val1*val2; break;
+			case '/': return val1/val2; break;
+			default: assert(0);
+		}
+	}
+}
+
 uint32_t expr(char *e, bool *success) {
   if (!make_token(e)) {
     *success = false;
     return 0;
   }
-
+	
   /* TODO: Insert codes to evaluate the expression. */
   TODO();
-
-  return 0;
+	int val;
+	val=eval(0,nr_token-1);
+	if(legal_expr==true){
+		*success=true;
+		return val;
+	}
+	else{
+		*success=false;
+		return 0;
+	}
 }

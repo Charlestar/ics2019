@@ -9,6 +9,7 @@
 
 void cpu_exec(uint64_t);
 void isa_reg_display(void);
+uint32_t expr(char *e, bool *success);
 /* We use the `readline' library to provide more flexibility to read from stdin. */
 static char* rl_gets() {
 	static char *line_read = NULL;
@@ -44,6 +45,7 @@ static int cmd_info(char *args);
 
 static int cmd_x(char *args);
 
+static int cmd_p(char *args);
 static struct {
   char *name;
   char *description;
@@ -52,10 +54,10 @@ static struct {
   { "help", "Display informations about all supported commands", cmd_help },
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
-
   { "si", "Go to next few instructions(source line), diving into function",cmd_si },
   { "info", "Print the value of the register(-r) or watchpoint(-w)", cmd_info },
   { "x", "Print the 4 Byte value in RAM started at 'EXPR'", cmd_x },
+  { "p", "Compute the value of the expression", cmd_p },
   /* TODO: Add more commands */
 
 };
@@ -140,6 +142,16 @@ static int cmd_x(char *args){
 		expr+=4;
 	}
 	printf("\n");
+	return 0;
+}
+
+static int cmd_p(char *args){
+	uint32_t value;
+	bool success=true,*suc;
+	suc=&success;
+	value=expr(NULL,suc);
+	if(success==true) printf("%u",value);
+	else printf("WRONG EXPRESSION");
 	return 0;
 }
 

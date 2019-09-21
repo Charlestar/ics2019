@@ -25,8 +25,8 @@ static struct rule {
    */
 
   {" +", TK_NOTYPE},    // spaces
-  {"(", '('},			// left_bracket
-  {")", ')'},			// right_bracket
+  {"\\(", '('},			// left_bracket
+  {"\\)", ')'},			// right_bracket
   {"[0-9]+", NUM},		// num_10
   {"\\*", '*'},			// multiply
   {"/", '/'},			// divide
@@ -65,56 +65,56 @@ static Token tokens[32] __attribute__((used)) = {};
 static int nr_token __attribute__((used))  = 0;
 
 static bool make_token(char *e) {
-  int position = 0;
-  int i;
-  int t=0;//the position of the array
-  regmatch_t pmatch;
+	int position = 0;
+	int i;
+	int t=0;//the position of the array
+	regmatch_t pmatch;
 
-  nr_token = 0;
+	nr_token = 0;
 
-  while (e[position] != '\0') {
-    /* Try all rules one by one. */
-    for (i = 0; i < NR_REGEX; i ++) {
-      if (regexec(&re[i], e + position, 1, &pmatch, 0) == 0 && pmatch.rm_so == 0) {
-        char *substr_start = e + position;
-        int substr_len = pmatch.rm_eo;
+	while (e[position] != '\0') {
+		/* Try all rules one by one. */
+		for (i = 0; i < NR_REGEX; i ++) {
+			if (regexec(&re[i], e + position, 1, &pmatch, 0) == 0 && pmatch.rm_so == 0) {
+				char *substr_start = e + position;
+				int substr_len = pmatch.rm_eo;
 
-        Log("match rules[%d] = \"%s\" at position %d with len %d: %.*s",
-            i, rules[i].regex, position, substr_len, substr_len, substr_start);
-        position += substr_len;
+				Log("match rules[%d] = \"%s\" at position %d with len %d: %.*s",
+						i, rules[i].regex, position, substr_len, substr_len, substr_start);
+				position += substr_len;
 
-        /* TODO: Now a new token is recognized with rules[i]. Add codes
-         * to record the token in the array `tokens'. For certain types
-         * of tokens, some extra actions should be performed.
-         */
+				/* TODO: Now a new token is recognized with rules[i]. Add codes
+				 * to record the token in the array `tokens'. For certain types
+				 * of tokens, some extra actions should be performed.
+				 */
 
-		Token temp;
-        switch (rules[i].token_type) {
-			case '(': temp.type='('; tokens[t]=temp; break;
-			case ')': temp.type=')'; tokens[t]=temp; break;
-			case NUM: temp.type=NUM; strcpy(temp.str,substr_start); tokens[t]=temp; break;
-			case '*': temp.type='*'; tokens[t]=temp; break;
-			case '/': temp.type='/'; tokens[t]=temp; break;
-			case '+': temp.type='+'; tokens[t]=temp; break;
-			case '-': temp.type='-'; tokens[t]=temp; break;
+				Token temp;
+				switch (rules[i].token_type) {
+					case '(': temp.type='('; tokens[t]=temp; break;
+					case ')': temp.type=')'; tokens[t]=temp; break;
+					case NUM: temp.type=NUM; strcpy(temp.str,substr_start); tokens[t]=temp; break;
+					case '*': temp.type='*'; tokens[t]=temp; break;
+					case '/': temp.type='/'; tokens[t]=temp; break;
+					case '+': temp.type='+'; tokens[t]=temp; break;
+					case '-': temp.type='-'; tokens[t]=temp; break;
 
-          default: TODO();
+					default: TODO();
 
 
-        }
+				}
 
-		t++;
-        break;
-      }
-    }
+				t++;
+				break;
+			}
+		}
 
-    if (i == NR_REGEX) {
-      printf("no match at position %d\n%s\n%*.s^\n", position, e, position, "");
-      return false;
-    }
-  }
+		if (i == NR_REGEX) {
+			printf("no match at position %d\n%s\n%*.s^\n", position, e, position, "");
+			return false;
+		}
+	}
 
-  return true;
+	return true;
 }
 
 uint32_t expr(char *e, bool *success) {

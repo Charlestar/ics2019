@@ -7,7 +7,9 @@
 #include <regex.h>
 
 enum {
-  TK_NOTYPE = 256, TK_EQ
+  TK_NOTYPE = 256,
+  TK_EQ,
+  NUM
 
   /* TODO: Add more token types */
 
@@ -23,7 +25,13 @@ static struct rule {
    */
 
   {" +", TK_NOTYPE},    // spaces
+  {"(", '('},			// left_bracket
+  {")", ')'},			// right_bracket
+  {"[0-9]+", NUM},		// num_10
+  {"\\*", '*'},			// multiply
+  {"/", '/'},			// divide
   {"\\+", '+'},         // plus
+  {"-", '-'},			// minus
   {"==", TK_EQ}         // equal
 };
 
@@ -59,6 +67,7 @@ static int nr_token __attribute__((used))  = 0;
 static bool make_token(char *e) {
   int position = 0;
   int i;
+  int t=0;//the position of the array
   regmatch_t pmatch;
 
   nr_token = 0;
@@ -79,10 +88,22 @@ static bool make_token(char *e) {
          * of tokens, some extra actions should be performed.
          */
 
+		Token temp;
         switch (rules[i].token_type) {
+			case '(': temp.type='('; tokens[t]=temp; break;
+			case ')': temp.type=')'; tokens[t]=temp; break;
+			case NUM: temp.type=NUM; strcpy(temp.str,substr_start); tokens[t]=temp; break;
+			case '*': temp.type='*'; tokens[t]=temp; break;
+			case '/': temp.type='/'; tokens[t]=temp; break;
+			case '+': temp.type='+'; tokens[t]=temp; break;
+			case '-': temp.type='-'; tokens[t]=temp; break;
+
           default: TODO();
+
+
         }
 
+		t++;
         break;
       }
     }

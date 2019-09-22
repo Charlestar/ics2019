@@ -135,6 +135,7 @@ bool check_parentheses(int p,int q){
 	return flag;
 }
 
+//////////this need to be changed////////
 int find_main(int p,int q){
 	int op=0,i=0,rank=0;
 	for(i=p;i<=q;i++){
@@ -195,6 +196,7 @@ uint32_t expr(char *e, bool *success) {
   }
 	
   /* TODO: Insert codes to evaluate the expression. */
+	legal_expr=true;
 	int val;
 	val=eval(0,nr_token-1);
 	if(legal_expr==true){

@@ -20,12 +20,13 @@ int main(int argc, char *argv[]) {
   fp = fopen("/home/zzc/ics2019/nemu/tools/gen-expr/input", "r");
   assert(fp != NULL);
 
-  char EXPR[65536];
+  char buf[65536],EXPR[65536];
   uint32_t result,my_result;
   while(!feof(fp)){
 	  bool success=true,*suc=&success;
-	  fscanf(fp,"%u %[^/n]",&result,EXPR);
-
+	  fscanf(fp,"%[^\n]",buf);
+	  printf("%s",buf);
+	  sscanf(buf,"%u%[^\n]",&result,EXPR);
 	  my_result=expr(EXPR,suc);
 	  if(success==true){
 		 if(my_result==result) printf("right\n");

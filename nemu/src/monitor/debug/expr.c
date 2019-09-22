@@ -120,18 +120,18 @@ bool check_parentheses(int p,int q){
 	bool flag=true;
 	if(tokens[p].type!='('||tokens[q].type!=')')
 		flag=false;
-	else{
-		int pnum=0,i;//the number of parenthes, when meet a '(', pnum++, a ')' pnum--
-		for (i=p+1;i<=q-1;i++){
-			if(tokens[i].type=='(') pnum++;
-			else if(tokens[i].type==')') pnum--;
-			if(pnum<0) flag=false;
-		}
-		if (pnum!=0){
-			flag=false;
-			legal_expr=false;
-		}
+	//else{
+	int pnum=0,i;//the number of parenthes, when meet a '(', pnum++, a ')' pnum--
+	for (i=p+1;i<=q-1;i++){
+		if(tokens[i].type=='(') pnum++;
+		else if(tokens[i].type==')') pnum--;
+		if(pnum<0) flag=false;
 	}
+	if (pnum!=0){
+		flag=false;
+		legal_expr=false;
+	}
+	//}
 	return flag;
 }
 
@@ -201,7 +201,7 @@ uint32_t expr(char *e, bool *success) {
 	val=eval(0,nr_token-1);
 	if(legal_expr==true){
 		*success=true;
-		return val;
+		return val; //////there have foced int to unsigned int;
 	}
 	else{
 		*success=false;

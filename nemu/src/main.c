@@ -17,8 +17,9 @@ void ui_mainloop(int);
 int main(int argc, char *argv[]) {
 
   FILE *fp;
-  fp = fopen("/ics2019/nemu/tools/gen-expr/input", "r");
+  fp = fopen("/home/zzc/ics2019/nemu/tools/gen-expr/input", "r");
   assert(fp != NULL);
+
   char buf[65536],EXPR[65536];
   uint32_t result,my_result;
   while(!feof(fp)){

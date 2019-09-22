@@ -25,6 +25,7 @@ int main(int argc, char *argv[]) {
   while(!feof(fp)){
 	  bool success=true,*suc=&success;
 	  fscanf(fp,"%s",buf);
+	  printf("%s",buf);
 	  sscanf(buf,"%u%s",&result,EXPR);
 	  my_result=expr(EXPR,suc);
 	  if(success==true){

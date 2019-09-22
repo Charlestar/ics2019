@@ -24,7 +24,8 @@ int main(int argc, char *argv[]) {
   uint32_t result,my_result;
   while(!feof(fp)){
 	  bool success=true,*suc=&success;
-	  fscanf(fp,"%u%s",&result,EXPR);
+	  fscanf(fp,"%u %[^/n]",&result,EXPR);
+
 	  my_result=expr(EXPR,suc);
 	  if(success==true){
 		 if(my_result==result) printf("right\n");

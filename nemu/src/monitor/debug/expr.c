@@ -157,9 +157,9 @@ int find_main(int p,int q){
 	return op;
 }
 
-
+//////////////need to do more about the bad expression//////////////////
 int eval(int p,int q){
-	if(p>q) return -1;//bad expression
+	if(p>q||legal_expr==false) return 0;//bad expression
 	else if(p==q){
 		int val;
 		sscanf(tokens[p].str,"%d",&val);
@@ -167,7 +167,7 @@ int eval(int p,int q){
 	}
 	else if (check_parentheses(p,q)==true){
 		if (legal_expr) return eval(p+1,q-1);
-		else return -1;//bad expression
+		else return 0;//bad expression
 	}
 	else{
 		int op;
@@ -177,8 +177,13 @@ int eval(int p,int q){
 			case '+': return val1+val2; break;
 			case '-': return val1-val2; break;
 			case '*': return val1*val2; break;
-			case '/': return val1/val2; break;
-			default: assert(0);
+			case '/': if(val2!=0) return val1/val2;
+					  else{
+						 legal_expr=false;
+						 return 0;
+					  }
+					  break;
+			default: legal_expr=false; return 0; break; //assert(0);
 		}
 	}
 }

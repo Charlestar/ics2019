@@ -26,6 +26,7 @@ int main(int argc, char *argv[]) {
 	  bool success=true,*suc=&success;
 	  fscanf(fp,"%[^\n]",buf);
 	  printf("%s",buf);
+	  printf("%s",buf);
 	  sscanf(buf,"%u%[^\n]",&result,EXPR);
 	  my_result=expr(EXPR,suc);
 	  if(success==true){

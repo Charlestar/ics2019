@@ -16,27 +16,27 @@ void ui_mainloop(int);
 
 int main(int argc, char *argv[]) {
 
-  FILE *fp;
-  fp = fopen("/home/zzc/ics2019/nemu/tools/gen-expr/input", "r");
-  assert(fp != NULL);
+	FILE *fp;
+	fp = fopen("/home/zzc/ics2019/nemu/tools/gen-expr/input", "r");
+	assert(fp != NULL);
 
-  char buf[65536],EXPR[65536];
-  uint32_t result,my_result;
-  while(!feof(fp)){
-	  bool success=true,*suc=&success;
-	  fscanf(fp,"%[^\n]",buf);
-	  printf("%s",buf);
-	  printf("%s",buf);
-	  sscanf(buf,"%u%[^\n]",&result,EXPR);
-	  my_result=expr(EXPR,suc);
-	  if(success==true){
-		 if(my_result==result) printf("right\n");
-		 else printf("WRONG ANS, EXPR=%s, result=%u, my_result=%u\n", EXPR, result, my_result);
-	  }
-	  else
-		  printf("WRONG EXPR: %s\n", EXPR);
-  }
-  fclose(fp);
+	char buf[65536];
+	uint32_t result,my_result;
+	while(!feof(fp)){
+		bool success=true,*suc=&success;
+		fscanf(fp,"%[^\n]",buf);
+		char *s_re=strtok(buf," ");
+		char *EXPR=strtok(NULL,"\0");
+		sscanf(s_re,"%d",&result);
+		my_result=expr(EXPR,suc);
+		if(success==true){
+			if(my_result==result) printf("right\n");
+			else printf("WRONG ANS, EXPR=%s, result=%u, my_result=%u\n", EXPR, result, my_result);
+		}
+		else
+			printf("WRONG EXPR: %s\n", EXPR);
+	}
+	fclose(fp);
 
 
 

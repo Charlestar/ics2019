@@ -26,6 +26,7 @@ int main(int argc, char *argv[]) {
 		char buf[65536];
 		bool success=true,*suc=&success;
 		fscanf(fp,"%[^\n]",buf);
+		printf("%s",buf);
 		char *s_re=strtok(buf," ");
 		printf("%s",s_re);
 		char *EXPR=strtok(NULL,"\0");

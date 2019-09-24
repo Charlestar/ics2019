@@ -26,11 +26,10 @@ int main(int argc, char *argv[]) {
 		char buf[65536];
 		bool success=true,*suc=&success;
 		fscanf(fp,"%[^\n]",buf);
-		printf("%s\n",buf);
 		char *s_re=strtok(buf," ");
 		char *EXPR=strtok(NULL,"\0");
 		sscanf(s_re,"%d",&result);
-		my_result=expr(EXPR,suc);
+		my_result=expr("1+1",suc);
 		if(success==true){
 			if(my_result==result) printf("right\n");
 			else printf("WRONG ANS, EXPR=%s, result=%u, my_result=%u\n", EXPR, result, my_result);

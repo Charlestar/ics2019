@@ -9,7 +9,12 @@
 enum {
   TK_NOTYPE = 256,
   TK_EQ,
-  NUM
+  NUM,
+  NUM_16,
+  REG,
+  TK_UNEQ,
+  TK_AND,
+  TK_DEREF
 
   /* TODO: Add more token types */
 
@@ -29,11 +34,16 @@ static struct rule {
   {"\\(", '('},			// left_bracket
   {"\\)", ')'},			// right_bracket
   {"[0-9]+", NUM},		// num_10
-  {"\\*", '*'},			// multiply
+  {"(0x|0X)([0-9]|[a-f]|[A-F])+", NUM_16},	// num_16
+  {"\\$[a-z]{2,3}", REG},// reg
+  {"\\*", '*'},			// multiply OR TK_DEREF
   {"/", '/'},			// divide
   {"\\+", '+'},         // plus
   {"-", '-'},			// minus
-  {"==", TK_EQ}         // equal
+  {"==", TK_EQ},		// equal
+  {"!=", TK_UNEQ},		// unequal
+  {"&&", TK_AND},		// and
+
 };
 
 #define NR_REGEX (sizeof(rules) / sizeof(rules[0]) )
@@ -90,14 +100,22 @@ static bool make_token(char *e) {
 
 				Token temp;
 				switch (rules[i].token_type) {
-					case '(': temp.type='('; break;
-					case ')': temp.type=')'; break;
-					case NUM: temp.type=NUM; strcpy(temp.str,substr_start); break;
-					case '*': temp.type='*'; break;
-					case '/': temp.type='/'; break;
-					case '+': temp.type='+'; break;
-					case '-': temp.type='-'; break;
-					default: continue;
+				case '(': temp.type='('; break;
+				case ')': temp.type=')'; break;
+				case NUM: temp.type=NUM;
+						  strcpy(temp.str,substr_start);
+						  break;
+				case NUM_16: temp.type=NUM_16;
+							strcpy(temp.str,substr_start);
+							break;
+				case REG: temp.type=REG;
+						  strcpy(temp.str,substr_start);
+						  break;
+				case '*': temp.type='*'; break;
+				case '/': temp.type='/'; break;
+				case '+': temp.type='+'; break;
+				case '-': temp.type='-'; break;
+				default: continue;
 				}
 				tokens[nr_token]=temp;
 				nr_token++;//最后t值等于匹配的token数目，在使用数组时t-1为最后一个token

@@ -29,7 +29,7 @@ int main(int argc, char *argv[]) {
 		printf("%s",buf);
 		char *s_re=strtok(buf," ");
 		printf("%s",s_re);
-		char *EXPR=strtok(NULL,"\0");
+		char *EXPR=strtok(NULL,"\n");
 		printf("%s",EXPR);
 		sscanf(s_re,"%d",&result);
 		my_result=expr(EXPR,suc);

@@ -219,7 +219,7 @@ uint32_t expr(char *e, bool *success) {
   /* TODO: Insert codes to evaluate the expression. */
 	legal_expr=true;
 	uint32_t val;
-	val=eval(0,nr_token-1);
+	val=eval(0,nr_token-1);//如果读入的表达式没有关键字，就会出错
 	if(legal_expr==true){
 		*success=true;
 		return val; 

@@ -27,11 +27,11 @@ int main(int argc, char *argv[]) {
 		fgets(buf, 65536, fp);
 		char *s_re,*EXPR;
 		s_re=strtok(buf," ");
-		EXPR=strtok(NULL,"\0");
+		EXPR=strtok(NULL,"\n");
 		sscanf(s_re,"%d",&result);
 		my_result=expr(EXPR,&success);
 		if(success==true){
-			if(my_result==result) printf("right\n");
+			if(my_result==result) printf("RIGHT\n");
 			else printf("WRONG ANS, EXPR=%s, result=%u, my_result=%u\n", EXPR, result, my_result);
 		}
 		else

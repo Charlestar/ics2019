@@ -25,9 +25,21 @@ int main(int argc, char *argv[]) {
 		char buf[65536];
 		bool success=true;
 		fgets(buf, 65536, fp);
+		int i;
+		char s_re[32],EXPR[65536];
+		for(i=0;buf[i]!=' ';i++){
+			s_re[i]=buf[i];
+		}
+		int j=0;
+		while(buf[i]!='\0'){
+			EXPR[j]=buf[i];
+		}
+
+		/*
 		char *s_re,*EXPR;
 		s_re=strtok(buf," ");
 		EXPR=strtok(NULL,"\n");
+		*/
 		sscanf(s_re,"%d",&result);
 		my_result=expr(EXPR,&success);
 		if(success==true){

@@ -24,11 +24,13 @@ int main(int argc, char *argv[]) {
 		
 		char buf[65536];
 		bool success=true;
-		fgets(buf,65536,fp);
-		char *s_re=strtok(buf," ");
-		char *EXPR=strtok(NULL,"\0");
+		fgets(buf, 65536, fp);
+		char *s_re,*EXPR;
+		s_re=strtok(buf," ");
+		EXPR=strtok(NULL,"\0");
 		sscanf(s_re,"%d",&result);
-		my_result=expr(EXPR,&success);
+		my_result=0;
+		//my_result=expr(EXPR,&success);
 		if(success==true){
 			if(my_result==result) printf("right\n");
 			else printf("WRONG ANS, EXPR=%s, result=%u, my_result=%u\n", EXPR, result, my_result);

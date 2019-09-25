@@ -14,7 +14,7 @@ enum {
   REG,
   TK_UNEQ,
   TK_AND,
-  TK_DEREF
+  TK_DEREF,
 
   /* TODO: Add more token types */
 
@@ -141,9 +141,8 @@ bool check_parentheses(int p,int q){
 	bool flag=true;
 	if(tokens[p].type!='('||tokens[q].type!=')')
 		flag=false;
-	//else{
 	int pnum=0,i;//the number of parenthes, when meet a '(', pnum++, a ')' pnum--
-	for (i=p+1;i<=q-1;i++){
+	for (i=p;i<=q;i++){
 		if(tokens[i].type=='(') pnum++;
 		else if(tokens[i].type==')') pnum--;
 		if(pnum<0) flag=false;
@@ -152,7 +151,6 @@ bool check_parentheses(int p,int q){
 		flag=false;
 		legal_expr=false;
 	}
-	//}
 	return flag;
 }
 

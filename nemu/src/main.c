@@ -15,7 +15,6 @@ int init_monitor(int, char *[]);
 void ui_mainloop(int);
 
 int main(int argc, char *argv[]) {
-	/********
 	FILE *fp;
 	fp = fopen("/home/zzc/ics2019/nemu/tools/gen-expr/input", "r");
 	assert(fp != NULL);
@@ -26,19 +25,6 @@ int main(int argc, char *argv[]) {
 		char buf[65536];
 		bool success=true;
 		fgets(buf, 65536, fp);
-		int i;
-
-		char s_re[32],EXPR[65536];
-		for(i=0;buf[i]!=' ';i++){
-			s_re[i]=buf[i];
-		}
-		int j=0;
-		while(buf[i]!='\n'){
-			EXPR[j]=buf[i];
-			i++;
-			j++;
-		}
-
 		char *s_re,*EXPR;
 		s_re=strtok(buf," ");
 		EXPR=strtok(NULL,"\n");
@@ -53,7 +39,6 @@ int main(int argc, char *argv[]) {
 
 	}
 	fclose(fp);
-*//////////////
 
   /* Initialize the monitor. */
   int is_batch_mode = init_monitor(argc, argv);

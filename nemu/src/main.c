@@ -33,6 +33,8 @@ int main(int argc, char *argv[]) {
 		int j=0;
 		while(buf[i]!='\0'){
 			EXPR[j]=buf[i];
+			i++;
+			j++;
 		}
 
 		/*

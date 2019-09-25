@@ -121,24 +121,20 @@ static int cmd_info(char *args){
 
 static int cmd_x(char *args){
 	char *s_num = strtok(NULL, " ");
-	unsigned int num=0;
+	uint32_t num=0;
 	char *s_expr= strtok(NULL, " ");
-	unsigned int expr=0;
+	uint32_t expr=0;
 	//i have to change the expr latter
 //we must input a number, otherwise there will be wrong
 	sscanf(s_num,"%d",&num);
 	sscanf(s_expr,"%x",&expr);
 
 	short cline=0;					//用来进行换行，每行输出4个字，行首为此处地址
-	printf("0x%08x:\t",expr);
 	for(int i=0;i<num;i++){
-		if (cline==4){
-			cline=0;
-			printf("\n0x%08x:\t",expr);
-		}
-		int content=paddr_read(expr,4);
-		printf("0x%08x\t",content);
-		cline++;
+		if (cline==0) printf("0x%08x:\t",expr);
+		printf("0x%08x\t", paddr_read(expr, 4));
+		if (cline==3) printf("\n");
+		cline=(cline+1)%4;
 		expr+=4;
 	}
 	printf("\n");
@@ -147,10 +143,9 @@ static int cmd_x(char *args){
 
 static int cmd_p(char *args){
 	uint32_t value;
-	bool success=true,*suc;
-	suc=&success;
+	bool success=true;
 	char *EXPR=strtok(NULL, "\0");
-	value=expr(EXPR,suc);
+	value=expr(EXPR,&success);
 	if(success==true) printf("%u\n",value);
 	else printf("WRONG EXPRESSION\n");
 	return 0;

@@ -30,6 +30,9 @@ static struct rule {
    * Pay attention to the precedence level of different rules.
    */
 
+	/* the reason why use "\\+" is that the "\" should be transferred meaning in C language,
+	 * so the regex can receive "\+"
+	 */
   {" +", TK_NOTYPE},    // spaces
   {"\\(", '('},			// left_bracket
   {"\\)", ')'},			// right_bracket
@@ -177,10 +180,10 @@ int find_main(int p,int q){
 }
 
 //////////////need to do more about the bad expression//////////////////
-int eval(int p,int q){
+uint32_t eval(int p,int q){
 	if(p>q||legal_expr==false) return 0;//bad expression
 	else if(p==q){
-		int val;
+		uint32_t val;
 		sscanf(tokens[p].str,"%d",&val);
 		return val;
 	}
@@ -191,7 +194,7 @@ int eval(int p,int q){
 	else{
 		int op;
 		op=find_main(p,q);
-		int val1=eval(p,op-1),val2=eval(op+1,q);
+		uint32_t val1=eval(p,op-1),val2=eval(op+1,q);
 		switch(tokens[op].type){
 			case '+': return val1+val2; break;
 			case '-': return val1-val2; break;
@@ -215,7 +218,7 @@ uint32_t expr(char *e, bool *success) {
 	
   /* TODO: Insert codes to evaluate the expression. */
 	legal_expr=true;
-	int val;
+	uint32_t val;
 	val=eval(0,nr_token-1);
 	if(legal_expr==true){
 		*success=true;

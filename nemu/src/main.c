@@ -24,15 +24,12 @@ int main(int argc, char *argv[]) {
 	while(!feof(fp)){
 		
 		char buf[65536];
-		bool success=true,*suc=&success;
-		fscanf(fp,"%[^\n]",buf);
-		printf("%s",buf);
+		bool success=true;
+		fgets(buf,65536,fp);
 		char *s_re=strtok(buf," ");
-		printf("%s",s_re);
 		char *EXPR=strtok(NULL,"\n");
-		printf("%s",EXPR);
 		sscanf(s_re,"%d",&result);
-		my_result=expr(EXPR,suc);
+		my_result=expr(EXPR,&success);
 		if(success==true){
 			if(my_result==result) printf("right\n");
 			else printf("WRONG ANS, EXPR=%s, result=%u, my_result=%u\n", EXPR, result, my_result);

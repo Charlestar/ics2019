@@ -156,7 +156,7 @@ bool check_parentheses(int p,int q){
 
 //////////this need to be changed////////
 int find_main(int p,int q){
-	int op=0,i=0,rank=0;
+	int op=p,i=0,rank=0;
 	for(i=p;i<=q;i++){
 		if(tokens[i].type=='(') rank++;
 		else if(tokens[i].type==')') rank--;

@@ -144,7 +144,7 @@ static int cmd_x(char *args){
 static int cmd_p(char *args){
 	uint32_t value;
 	bool success=true;
-	char *EXPR=strtok(NULL, "\0");
+	char *EXPR=strtok(NULL, "#");
 	value=expr(EXPR,&success);
 	if(success==true) printf("%u\n",value);
 	else printf("WRONG EXPRESSION\n");

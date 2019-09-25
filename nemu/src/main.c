@@ -26,12 +26,13 @@ int main(int argc, char *argv[]) {
 		bool success=true;
 		fgets(buf, 65536, fp);
 		int i;
+
 		char s_re[32],EXPR[65536];
 		for(i=0;buf[i]!=' ';i++){
 			s_re[i]=buf[i];
 		}
 		int j=0;
-		while(buf[i]!='\0'){
+		while(buf[i]!='\n'){
 			EXPR[j]=buf[i];
 			i++;
 			j++;

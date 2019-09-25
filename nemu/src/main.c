@@ -29,8 +29,7 @@ int main(int argc, char *argv[]) {
 		s_re=strtok(buf," ");
 		EXPR=strtok(NULL,"\0");
 		sscanf(s_re,"%d",&result);
-		my_result=0;
-		//my_result=expr(EXPR,&success);
+		my_result=expr(EXPR,&success);
 		if(success==true){
 			if(my_result==result) printf("right\n");
 			else printf("WRONG ANS, EXPR=%s, result=%u, my_result=%u\n", EXPR, result, my_result);

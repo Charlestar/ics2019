@@ -75,7 +75,7 @@ typedef struct token {
   char str[32];
 } Token;
 ///tokens[32]
-static Token tokens[200] __attribute__((used)) = {};
+static Token tokens[65536] __attribute__((used)) = {};
 static int nr_token __attribute__((used))  = 0;
 
 static bool make_token(char *e) {
@@ -222,7 +222,7 @@ uint32_t expr(char *e, bool *success) {
 	val=eval(0,nr_token-1);
 	if(legal_expr==true){
 		*success=true;
-		return val; //////there have foced int to unsigned int;
+		return val; 
 	}
 	else{
 		*success=false;

@@ -213,7 +213,10 @@ uint32_t expr(char *e, bool *success) {
     *success = false;
     return 0;
   }
-	
+	int j=0;
+	for(j=0;j<nr_token;j++){
+	printf("%d\n",tokens[nr_token].type);	
+	}
   /* TODO: Insert codes to evaluate the expression. */
 	legal_expr=true;
 	uint32_t val;

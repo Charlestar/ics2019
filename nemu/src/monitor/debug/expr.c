@@ -142,20 +142,14 @@ static bool make_token(char *e) {
 static bool legal_expr=true;//默认是正确的表达式
 
 bool check_parentheses(int p,int q){
-	bool flag=true;
-	if(tokens[p].type!='('||tokens[q].type!=')')
-		flag=false;
+	if(tokens[p].type!='('||tokens[q].type!=')') return false;
 	int pnum=0,i;//the number of parenthes, when meet a '(', pnum++, a ')' pnum--
-	for (i=p;i<=q;i++){
+	for (i=p+1;i<q;i++){
 		if(tokens[i].type=='(') pnum++;
 		else if(tokens[i].type==')') pnum--;
-		if(pnum<0) flag=false;
+		if(pnum<0) return false;
 	}
-	if (pnum!=0){
-		flag=false;
-		legal_expr=false;
-	}
-	return flag;
+	return true;
 }
 
 //////////this need to be changed////////

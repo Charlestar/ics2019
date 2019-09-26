@@ -15,7 +15,6 @@ int init_monitor(int, char *[]);
 void ui_mainloop(int);
 
 int main(int argc, char *argv[]) {
-	/********
 	FILE *fp;
 	fp = fopen("/home/zzc/ics2019/nemu/tools/gen-expr/input", "r");
 	assert(fp != NULL);
@@ -40,7 +39,6 @@ int main(int argc, char *argv[]) {
 
 	}
 	fclose(fp);
-***********/
   /* Initialize the monitor. */
   int is_batch_mode = init_monitor(argc, argv);
 

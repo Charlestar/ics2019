@@ -118,7 +118,7 @@ static bool make_token(char *e) {
 				case '/': temp.type='/'; break;
 				case '+': temp.type='+'; break;
 				case '-': temp.type='-'; break;
-				default: continue;
+				default: if(e[position]!='\0')continue;
 				}
 				tokens[nr_token]=temp;
 				nr_token++;//最后t值等于匹配的token数目，在使用数组时t-1为最后一个token

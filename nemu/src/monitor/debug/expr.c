@@ -78,6 +78,13 @@ typedef struct token {
 static Token tokens[200] __attribute__((used)) = {};
 static int nr_token __attribute__((used))  = 0;
 
+static void copy(char* sour, int len, char *dest){
+	int i;
+	for (i = 0; i < len; i++){
+		*(dest + i) = *(sour + i);
+	}
+}
+
 static bool make_token(char *e) {
 	int position = 0;
 	int i;
@@ -107,13 +114,14 @@ static bool make_token(char *e) {
 				case '(': temp.type = '('; break;
 				case ')': temp.type = ')'; break;
 				case NUM: temp.type = NUM;
-						  strcpy(temp.str, substr_start);
+						  copy(substr_start, substr_len, temp.str);
+						  //strcpy(temp.str, substr_start);
 						  break;
 				case NUM_16: temp.type = NUM_16;
-							strcpy(temp.str, substr_start);
+							copy(substr_start, substr_len, temp.str);
 							break;
 				case REG: temp.type = REG;
-						  strcpy(temp.str, substr_start);
+							copy(substr_start, substr_len, temp.str);
 						  break;
 				case '*': temp.type = '*'; break;
 				case '/': temp.type = '/'; break;

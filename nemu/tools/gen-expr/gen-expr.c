@@ -50,15 +50,15 @@ static inline void gen_rand_expr() {
 	if(position<10){
 		switch(choose(2)){
 			case 0: gen('(');
-					gen_rand_space();
+					//gen_rand_space();
 					gen_rand_expr();
-					gen_rand_space();
+					//gen_rand_space();
 					gen(')');
 					break;
 			default: gen_rand_expr();
-					 gen_rand_space();
+					 //gen_rand_space();
 					 gen_rand_op();
-					 gen_rand_space();
+					 //gen_rand_space();
 					 gen_rand_expr();
 					 break;
 		}

@@ -17,7 +17,7 @@ static void gen(char c){
 }
 
 static void gen_num(){
-	uint32_t limit=0xffffff,num;
+	uint32_t limit=0xfff,num;
 	num=choose(limit);
 	char str[20]="\0";
 	sprintf(str,"%d",num);

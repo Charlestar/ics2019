@@ -30,6 +30,7 @@ int main(int argc, char *argv[]) {
 	assert(fp != NULL);
 
 	uint32_t result=0, my_result=0;
+	int Wrong_num=0;
 	while( fp ){
 		
 		char buf[65536];
@@ -43,12 +44,16 @@ int main(int argc, char *argv[]) {
 		my_result = expr(EXPR, &success);
 		if(success == true){
 			if(my_result==result) printf("RIGHT\n");
-			else printf("WRONG ANS, EXPR=%s, result=%u, my_result=%u\n", EXPR, result, my_result);
+			else {
+				printf("WRONG ANS, EXPR=%s, result=%u, my_result=%u\n", EXPR, result, my_result);
+				Wrong_num++;
+			}
 		}
 		else
 			printf("WRONG EXPR: %s\n", EXPR);
 
 	}
+	printf("Wrong num is %d\n",Wrong_num);
 	fclose(fp);
 
   return 0;

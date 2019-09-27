@@ -5,8 +5,14 @@
 #include <assert.h>
 #include <string.h>
 
+#define MAXnum 0xffffff
+
 static char buf[65536];
 static int position=0;
+
+static char tempbuf[65536];
+static int gen_pos=0;
+
 static uint32_t choose(uint32_t n){
 	return rand()%n;
 }
@@ -14,15 +20,19 @@ static uint32_t choose(uint32_t n){
 static void gen(char c){
 	buf[position]=c;
 	position++;
+
+	tempbuf[gen_pos]=c;
+	gen_pos++;
 }
 
 static void gen_num(){
-	uint32_t limit=0xffffff,num;
+	uint32_t limit=MAXnum, num;
 	num=choose(limit);
-	char str[20]="\0";
-	sprintf(str,"%d",num);
+	char str[20];
+	memset(str,'\0',sizeof(str));
+	sprintf(str,"%u",num);
 	int i;
-	for(i=0;str[i]!='\0';i++){
+	for(i=0; str[i] != '\0'; i++){
 		gen(str[i]);
 	}
 }
@@ -40,13 +50,20 @@ static void gen_rand_op(){
 }
 
 static void gen_rand_space(){
-	int i, end = rand() % 5;
+	int i, end = choose(5);
 	for(i = 0; i < end; i++){
 		gen(' ');
 	}
 }
 
 static inline void gen_rand_expr() {
+	char tag[]="(unsigned)";
+	int i;
+	for(i = 0; i < sizeof(tag)-1; i++){
+		tempbuf[gen_pos]=tag[i];
+		gen_pos++;
+	}
+
 	if(position < 10){
 		switch(choose(2)){
 			case 0: gen('(');
@@ -85,10 +102,13 @@ int main(int argc, char *argv[]) {
 	for (i = 0; i < loop; i ++) {
 		////////////////
 		position=0;
+		gen_pos=0;
 		gen_rand_expr();
-		buf[position]='\0';
 
-		sprintf(code_buf, code_format, buf);
+		buf[position]='\0';
+		tempbuf[gen_pos]='\0';
+
+		sprintf(code_buf, code_format, tempbuf);
 
 		FILE *fp = fopen("/tmp/.code.c", "w");
 		assert(fp != NULL);

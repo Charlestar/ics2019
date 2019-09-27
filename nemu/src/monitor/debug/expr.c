@@ -190,7 +190,7 @@ uint32_t eval(int p,int q){
 		sscanf(tokens[p].str, "%u", &val);
 		return val;
 	}
-	else if (check_parentheses(p,q)==true) { return eval(p+1, q-1); }
+	else if (check_parentheses(p,q) == true) { return eval(p+1, q-1); }
 	else{
 		int op;
 		op = find_main(p,q);
@@ -199,8 +199,9 @@ uint32_t eval(int p,int q){
 			case '+': return val1+val2; break;
 			case '-': return val1-val2; break;
 			case '*': return val1*val2; break;
-			case '/': if(val2!=0) return val1/val2;
-					  else return 0;
+			case '/': //if(val2!=0) 
+					  return val1/val2;
+					  //else return 0;
 					  break;
 			default: assert(0);
 		}

@@ -177,16 +177,13 @@ int find_main(int p,int q){
 
 //////////////need to do more about the bad expression//////////////////
 uint32_t eval(int p,int q){
-	if(p>q||legal_expr==false) return 0;//bad expression
+	if(p>q) { return 0;}	//bad expression
 	else if(p==q){
 		uint32_t val;
-		sscanf(tokens[p].str,"%d",&val);
+		sscanf(tokens[p].str,"%u",&val);
 		return val;
 	}
-	else if (check_parentheses(p,q)==true){
-		if (legal_expr) return eval(p+1,q-1);
-		else return 0;//bad expression
-	}
+	else if (check_parentheses(p,q)==true) { return eval(p+1,q-1); }
 	else{
 		int op;
 		op=find_main(p,q);
@@ -196,12 +193,9 @@ uint32_t eval(int p,int q){
 			case '-': return val1-val2; break;
 			case '*': return val1*val2; break;
 			case '/': if(val2!=0) return val1/val2;
-					  else{
-						 legal_expr=false;
-						 return 0;
-					  }
+					  else return 0;
 					  break;
-			default: legal_expr=false; return 0; break; //assert(0);
+			default: assert(0);
 		}
 	}
 }
@@ -212,15 +206,22 @@ uint32_t expr(char *e, bool *success) {
     return 0;
   }
   /* TODO: Insert codes to evaluate the expression. */
+
 	legal_expr=true;
-	uint32_t val;
-	val=eval(0,nr_token-1);//如果读入的表达式没有关键字，就会出错
-	if(legal_expr==true){
-		*success=true;
-		return val; 
+	int pnum=0, i;
+	for(i = 0; i < nr_token; i++){
+		if(tokens[i].type=='(') { pnum++; }
+		else if(tokens[i].type==')') { pnum--; }
+		if (pnum < 0) { legal_expr = false; }
 	}
-	else{
-		*success=false;
+	if (pnum != 0) { legal_expr = false; }
+	if (legal_expr == false) {
+		*success = false;
 		return 0;
 	}
+
+	uint32_t val;
+	val=eval(0,nr_token-1);//如果读入的表达式没有关键字，就会出错
+	*success = true;
+	return val; 
 }

@@ -59,7 +59,7 @@ static void gen_rand_space(){
 static inline void gen_rand_expr() {
 	char tag[]="(unsigned)";
 	int i;
-	for(i = 0; i < sizeof(tag)-1; i++){
+	for(i = 0; i < strlen(tag); i++){
 		tempbuf[gen_pos]=tag[i];
 		gen_pos++;
 	}

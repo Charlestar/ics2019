@@ -83,6 +83,7 @@ static void copy(char* sour, int len, char *dest){
 	for (i = 0; i < len; i++){
 		*(dest + i) = *(sour + i);
 	}
+	*(dest + len) = '\0';
 }
 
 static bool make_token(char *e) {
@@ -115,13 +116,12 @@ static bool make_token(char *e) {
 				case ')': temp.type = ')'; break;
 				case NUM: temp.type = NUM;
 						  copy(substr_start, substr_len, temp.str);
-						  //strcpy(temp.str, substr_start);
 						  break;
 				case NUM_16: temp.type = NUM_16;
 							copy(substr_start, substr_len, temp.str);
 							break;
 				case REG: temp.type = REG;
-							copy(substr_start, substr_len, temp.str);
+					 	  copy(substr_start, substr_len, temp.str);
 						  break;
 				case '*': temp.type = '*'; break;
 				case '/': temp.type = '/'; break;

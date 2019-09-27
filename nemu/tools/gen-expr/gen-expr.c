@@ -40,7 +40,7 @@ static void gen_rand_op(){
 }
 
 static void gen_rand_space(){
-	int i, end=rand()%10;
+	int i, end = rand() % 5;
 	for(i = 0; i < end; i++){
 		gen(' ');
 	}

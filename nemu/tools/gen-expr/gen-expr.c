@@ -17,7 +17,7 @@ static void gen(char c){
 }
 
 static void gen_num(){
-	uint32_t limit=0xfff,num;
+	uint32_t limit=0xffffff,num;
 	num=choose(limit);
 	char str[20]="\0";
 	sprintf(str,"%d",num);
@@ -40,25 +40,25 @@ static void gen_rand_op(){
 }
 
 static void gen_rand_space(){
-	int i,end=rand()%10;
-	for(i=0;i<end;i++){
+	int i, end=rand()%10;
+	for(i = 0; i < end; i++){
 		gen(' ');
 	}
 }
 
 static inline void gen_rand_expr() {
-	if(position<10){
+	if(position < 10){
 		switch(choose(2)){
 			case 0: gen('(');
-					//gen_rand_space();
+					gen_rand_space();
 					gen_rand_expr();
-					//gen_rand_space();
+					gen_rand_space();
 					gen(')');
 					break;
 			default: gen_rand_expr();
-					 //gen_rand_space();
+					 gen_rand_space();
 					 gen_rand_op();
-					 //gen_rand_space();
+					 gen_rand_space();
 					 gen_rand_expr();
 					 break;
 		}
@@ -102,7 +102,7 @@ int main(int argc, char *argv[]) {
 		assert(fp != NULL);
 
 		int result;
-		fscanf(fp, "%d", &result);
+		fscanf(fp, "%u", &result);
 		pclose(fp);
 
 		printf("%u %s\n", result, buf);

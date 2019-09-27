@@ -102,27 +102,27 @@ static bool make_token(char *e) {
 				 */
 
 				Token temp;
-				temp.type=-1;				//unknown type
+				temp.type = -1;				//unknown type
 				switch (rules[i].token_type) {
-				case '(': temp.type='('; break;
-				case ')': temp.type=')'; break;
-				case NUM: temp.type=NUM;
-						  strcpy(temp.str,substr_start);
+				case '(': temp.type = '('; break;
+				case ')': temp.type = ')'; break;
+				case NUM: temp.type = NUM;
+						  strcpy(temp.str, substr_start);
 						  break;
-				case NUM_16: temp.type=NUM_16;
-							strcpy(temp.str,substr_start);
+				case NUM_16: temp.type = NUM_16;
+							strcpy(temp.str, substr_start);
 							break;
-				case REG: temp.type=REG;
-						  strcpy(temp.str,substr_start);
+				case REG: temp.type = REG;
+						  strcpy(temp.str, substr_start);
 						  break;
-				case '*': temp.type='*'; break;
-				case '/': temp.type='/'; break;
-				case '+': temp.type='+'; break;
-				case '-': temp.type='-'; break;
+				case '*': temp.type = '*'; break;
+				case '/': temp.type = '/'; break;
+				case '+': temp.type = '+'; break;
+				case '-': temp.type = '-'; break;
 				default:  ; 
 				}
-				if(temp.type!=-1){
-					tokens[nr_token]=temp;
+				if(temp.type != -1){
+					tokens[nr_token] = temp;
 					nr_token++;
 				}
 				//最后t值等于匹配的token数目，在使用数组时t-1为最后一个token
@@ -141,12 +141,12 @@ static bool make_token(char *e) {
 
 
 bool check_parentheses(int p,int q){
-	if(tokens[p].type!='('||tokens[q].type!=')') return false;
-	int pnum=0,i;//the number of parenthes, when meet a '(', pnum++, a ')' pnum--
-	for (i=p+1;i<q;i++){
-		if(tokens[i].type=='(') pnum++;
-		else if(tokens[i].type==')') pnum--;
-		if(pnum<0) return false;
+	if(tokens[p].type!='(' || tokens[q].type!=')') return false;
+	int pnum = 0, i;		//the number of parenthes, when meet a '(', pnum++, a ')' pnum--
+	for (i = p+1; i < q; i++){
+		if (tokens[i].type == '(') pnum++;
+		else if (tokens[i].type == ')') pnum--;
+		if (pnum < 0) return false;
 	}
 	return true;
 }
@@ -185,8 +185,8 @@ uint32_t eval(int p,int q){
 	else if (check_parentheses(p,q)==true) { return eval(p+1, q-1); }
 	else{
 		int op;
-		op=find_main(p,q);
-		uint32_t val1=eval(p,op-1),val2=eval(op+1,q);
+		op = find_main(p,q);
+		uint32_t val1 = eval(p, op-1), val2 = eval(op+1, q);
 		switch(tokens[op].type){
 			case '+': return val1+val2; break;
 			case '-': return val1-val2; break;
@@ -221,7 +221,7 @@ uint32_t expr(char *e, bool *success) {
 	}
 
 	uint32_t val;
-	val=eval(0,nr_token-1);//如果读入的表达式没有关键字，就会出错
+	val=eval(0, nr_token-1);//如果读入的表达式没有关键字，就会出错
 	*success = true;
 	return val; 
 }

@@ -38,6 +38,7 @@ int main(int argc, char *argv[]) {
 		char *s_re,*EXPR;
 		s_re = strtok(buf," ");
 		EXPR = strtok(NULL,"\n");
+
 		sscanf(s_re, "%u", &result);
 		my_result = expr(EXPR, &success);
 		if(success == true){

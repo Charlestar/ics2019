@@ -154,22 +154,22 @@ bool check_parentheses(int p,int q){
 
 //////////this need to be changed////////
 int find_main(int p,int q){
-	int op=p,i=0,rank=0;
-	for(i=p;i<=q;i++){
-		if(tokens[i].type=='(') rank++;
-		else if(tokens[i].type==')') rank--;
-		else if(tokens[i].type==NUM) ;
-		else{
-			if(rank==0){
-				if(tokens[i].type=='+'||tokens[i].type=='-') op=i;
-				else{
-					if(op==0) op=i;
-					else{
-						if(tokens[op].type=='*'||tokens[op].type=='/') op=i;
-					}
-				}
+	int op = 0, i = 0, rank = 0;
+	for(i = p; i <= q; i++){
+		if(tokens[i].type == '(') rank++;
+		else if(tokens[i].type == ')') rank--;
+		if (rank == 0){
+			switch(tokens[i].type){
+				case '+':
+				case '-': op = i;
+						  break;
+				case '*':
+				case '/': if (op == 0 || tokens[op].type == '*'
+									  || tokens[op].type == '/' )
+							  op = i;
+						  break;
+				default: ;
 			}
-			else ;
 		}
 	}
 	return op;

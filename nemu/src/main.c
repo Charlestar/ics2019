@@ -33,14 +33,14 @@ int main(int argc, char *argv[]) {
 	while(!feof(fp)){
 		
 		char buf[65536];
-		bool success=true;
+		bool success;
 		fgets(buf, 65536, fp);
 		char *s_re,*EXPR;
-		s_re=strtok(buf," ");
-		EXPR=strtok(NULL,"\n");
-		sscanf(s_re,"%d",&result);
-		my_result=expr(EXPR,&success);
-		if(success==true){
+		s_re = strtok(buf," ");
+		EXPR = strtok(NULL,"\n");
+		sscanf(s_re, "%u", &result);
+		my_result = expr(EXPR, &success);
+		if(success == true){
 			if(my_result==result) printf("RIGHT\n");
 			else printf("WRONG ANS, EXPR=%s, result=%u, my_result=%u\n", EXPR, result, my_result);
 		}

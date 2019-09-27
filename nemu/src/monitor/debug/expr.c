@@ -139,7 +139,6 @@ static bool make_token(char *e) {
 	return true;
 }
 
-static bool legal_expr=true;//默认是正确的表达式
 
 bool check_parentheses(int p,int q){
 	if(tokens[p].type!='('||tokens[q].type!=')') return false;
@@ -180,10 +179,10 @@ uint32_t eval(int p,int q){
 	if(p>q) { return 0;}	//bad expression
 	else if(p==q){
 		uint32_t val;
-		sscanf(tokens[p].str,"%u",&val);
+		sscanf(tokens[p].str, "%u", &val);
 		return val;
 	}
-	else if (check_parentheses(p,q)==true) { return eval(p+1,q-1); }
+	else if (check_parentheses(p,q)==true) { return eval(p+1, q-1); }
 	else{
 		int op;
 		op=find_main(p,q);
@@ -207,14 +206,15 @@ uint32_t expr(char *e, bool *success) {
   }
   /* TODO: Insert codes to evaluate the expression. */
 
-	legal_expr=true;
+	bool legal_expr = true;
 	int pnum=0, i;
 	for(i = 0; i < nr_token; i++){
-		if(tokens[i].type=='(') { pnum++; }
-		else if(tokens[i].type==')') { pnum--; }
+		if(tokens[i].type == '(') { pnum++; }
+		else if(tokens[i].type == ')') { pnum--; }
 		if (pnum < 0) { legal_expr = false; }
 	}
 	if (pnum != 0) { legal_expr = false; }
+
 	if (legal_expr == false) {
 		*success = false;
 		return 0;

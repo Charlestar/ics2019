@@ -30,11 +30,11 @@ int main(int argc, char *argv[]) {
 	assert(fp != NULL);
 
 	uint32_t result=0, my_result=0;
-	while(fp){
+	while( fp ){
 		
 		char buf[65536];
 		bool success;
-		fgets(buf, 65536, fp);
+		if( !fgets(buf, 65536, fp) ) break;
 		char *s_re,*EXPR;
 		s_re = strtok(buf," ");
 		EXPR = strtok(NULL,"\n");

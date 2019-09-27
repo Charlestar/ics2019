@@ -29,8 +29,8 @@ int main(int argc, char *argv[]) {
 	fp = fopen("/home/zzc/ics2019/nemu/tools/gen-expr/input", "r");
 	assert(fp != NULL);
 
-	uint32_t result,my_result;
-	while(!feof(fp)){
+	uint32_t result=0, my_result=0;
+	while(fp){
 		
 		char buf[65536];
 		bool success;

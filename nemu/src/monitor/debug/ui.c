@@ -123,7 +123,7 @@ static int cmd_si(char *args) {
 static int cmd_info(char *args){
 	char *arg=strtok(NULL, " ");
 	switch(*arg){
-		case 'w': printf("%-8s\t %-8s\t %-8s\t\n","Num","Type","What");
+		case 'w': printf("%s\t %-8s\t %-8s\t\n","Num","Type","What");
 				  wp_display();
 				  break;
 		case 'r': isa_reg_display(); break;

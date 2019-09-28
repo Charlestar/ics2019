@@ -82,9 +82,10 @@ static int nr_token __attribute__((used))  = 0;
 void copy(char* sour, int len, char *dest){
 	int i,j=0;
 	for (i = 0; i < len; i++){
-		if(*(sour + i) != ' ')
+		if(*(sour + i) != ' '){
 			*(dest + j) = *(sour + i);
-		j++;
+			j++;
+		}
 	}
 	*(dest + j) = '\0';
 }

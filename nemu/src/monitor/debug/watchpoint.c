@@ -6,6 +6,8 @@
 static WP wp_pool[NR_WP] = {};
 static WP *head = NULL, *free_ = NULL;
 
+static int num=0;
+
 void init_wp_pool() {
   int i;
   for (i = 0; i < NR_WP; i ++) {
@@ -14,10 +16,40 @@ void init_wp_pool() {
   }
   wp_pool[NR_WP - 1].next = NULL;
 
-  head = NULL;
-  free_ = wp_pool;
+  head = &wp_pool[0];
+  free_ = &wp_pool[1];
+  head->next = NULL;
 }
 
+int new_wp(char *EXPR){
+	bool success;
+	uint32_t val = expr(EXPR, &success);
+	if (!success) assert(0);
+	if (free_ == NULL) assert(0);
+	num++;
+
+	WP* end = head;
+	while(end->next != NULL) { end = end->next;}
+	end->next = free_;
+	free_ = free_->next;
+	end = end->next;
+	end->NO = num;
+	end->expr = EXPR;
+	end->value = val;
+	end->next = NULL;
+	return num;
+}
+
+void free_wp(int n){
+	WP* temp = head;
+	while(temp->next->NO != n) { temp = temp->next; }
+	WP* del = temp->next;
+	temp->next = del->next;
+	del->next = free_;
+	free_ = del;
+}
+
+		
 /* TODO: Implement the functionality of watchpoint */
 
 

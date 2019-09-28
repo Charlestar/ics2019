@@ -231,13 +231,8 @@ uint32_t expr(char *e, bool *success) {
 		else if(tokens[i].type == ')') { pnum--; }
 		if (pnum < 0) { legal_expr = false; }
 
-		if (tokens[i].type == '*' && (i==0 || bef_tok(+))) 
-					/*
-										|| tokens[i-1] == '+'
-										|| tokens[i-1] == '-'
-										|| tokens[i-1] == '*' 
-										|| tokens[i-1] == '/'))
-										*/
+		if (tokens[i].type == '*' && (i==0 || bef_tok(+) || bef_tok(-)
+										   || bef_tok(*) || bef_tok(/) )) 
 			{ tokens[i].type = TK_DEREF; }
 	}
 	if (pnum != 0) { legal_expr = false; }

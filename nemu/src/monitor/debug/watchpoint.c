@@ -67,7 +67,7 @@ int check_change(){
 		bool success;
 		uint32_t val = expr(temp->e, &success);
 		if(temp->value != val){
-			printf("Watchpoint %d: %s\n\n"
+			printf("\nWatchpoint %d: %s\n\n"
 					"Old value = %u\n"
 					"New value = %u\n",
 					temp->NO, temp->e,

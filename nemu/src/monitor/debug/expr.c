@@ -212,14 +212,21 @@ uint32_t eval(int p,int q){
 		return val;
 	}
 	else if (check_parentheses(p,q) == true) { return eval(p+1, q-1); }
+	else if (tokens[p].type == TK_DEREF){
+		uint32_t addr = eval(p+1, q);
+		return paddr_read(addr, 4);
+	}
 	else{
 		int op;
 		op = find_main(p,q);
 		uint32_t val1 = eval(p, op-1), val2 = eval(op+1, q);
 		switch(tokens[op].type){
-			case '+': return val1+val2; break;
-			case '-': return val1-val2; break;
-			case '*': return val1*val2; break;
+			case TK_EQ: return val1 == val2; break;
+			case TK_UNEQ: return val1 != val2; break;
+			case TK_AND: return val1 && val2; break;
+			case '+': return val1 + val2; break;
+			case '-': return val1 - val2; break;
+			case '*': return val1 * val2; break;
 			case '/': if(val2!=0) return val1/val2;
 					  else return 0;
 					  break;

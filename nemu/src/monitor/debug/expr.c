@@ -5,6 +5,7 @@
  */
 #include <sys/types.h>
 #include <regex.h>
+uint32_t isa_reg_str2val(const char *s, bool *success);
 
 enum {
   TK_NOTYPE = 256,
@@ -117,11 +118,12 @@ static bool make_token(char *e) {
 				case NUM: temp.type = NUM;
 						  copy(substr_start, substr_len, temp.str);
 						  break;
+					/*********try to jump off the '0x' and '$'********/
 				case NUM_16: temp.type = NUM_16;
-							copy(substr_start, substr_len, temp.str);
+							copy(substr_start+2, substr_len, temp.str);
 							break;
 				case REG: temp.type = REG;
-					 	  copy(substr_start, substr_len, temp.str);
+					 	  copy(substr_start+1, substr_len, temp.str);
 						  break;
 				case '*': temp.type = '*'; break;
 				case '/': temp.type = '/'; break;
@@ -133,7 +135,7 @@ static bool make_token(char *e) {
 					tokens[nr_token] = temp;
 					nr_token++;
 				}
-				//最后t值等于匹配的token数目，在使用数组时t-1为最后一个token
+				/*最后t值等于匹配的token数目，在使用数组时t-1为最后一个token*/
 				break;
 			}
 		}
@@ -187,7 +189,15 @@ uint32_t eval(int p,int q){
 	if(p>q) { return 0;}	//bad expression
 	else if(p==q){
 		uint32_t val;
-		sscanf(tokens[p].str, "%u", &val);
+		bool success = true;
+		switch (tokens[p].type){
+			case NUM: sscanf(tokens[p].str, "%u", &val); break;
+			case NUM_16: sscanf(tokens[p].str, "%x", &val); break;
+			case REG: val = isa_reg_str2val(tokens[p].str, &success);
+					  break; 
+			default: assert(0);
+		}
+		if (!success) assert(0);
 		return val;
 	}
 	else if (check_parentheses(p,q) == true) { return eval(p+1, q-1); }

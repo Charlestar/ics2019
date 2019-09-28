@@ -54,15 +54,15 @@ void isa_reg_display() {
 uint32_t isa_reg_str2val(const char *s, bool *success) {
 	int i;
 	for (i = 0; i < 8; i++){
-		if (strcmp (s, regsl[i]) == 0){
+		if (strcmp (s, reg_name(i, 4)) == 0){
 			*success = true;
 			return reg_l(i);
 		}
-		else if (strcmp (s, regsw[i]) == 0){
+		else if (strcmp (s, reg_name(i, 2)) == 0){
 			*success = true;
 			return reg_w(i);
 		}
-		else if (strcmp (s, regsb[i]) == 0){
+		else if (strcmp (s, reg_name(i, 1)) == 0){
 			*success = true;
 			return reg_b(i);
 		}

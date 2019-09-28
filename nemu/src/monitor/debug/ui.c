@@ -10,6 +10,9 @@
 void cpu_exec(uint64_t);
 void isa_reg_display(void);
 uint32_t expr(char *e, bool *success);
+int new_wp(char *EXPR);
+void free_wp(int n);
+
 /* We use the `readline' library to provide more flexibility to read from stdin. */
 static char* rl_gets() {
 	static char *line_read = NULL;
@@ -46,6 +49,11 @@ static int cmd_info(char *args);
 static int cmd_x(char *args);
 
 static int cmd_p(char *args);
+
+static int cmd_w(char *args);
+
+static int cmd_d(char *args);
+
 static struct {
   char *name;
   char *description;
@@ -58,6 +66,8 @@ static struct {
   { "info", "Print the value of the register(-r) or watchpoint(-w)", cmd_info },
   { "x", "Print the 4 Byte value in RAM started at 'EXPR'", cmd_x },
   { "p", "Compute the value of the expression", cmd_p },
+  { "w", "Set a watchpoint", cmd_w },
+  { "d", "Delete a watchpoint", cmd_d},
   /* TODO: Add more commands */
 
 };
@@ -120,22 +130,27 @@ static int cmd_info(char *args){
 }
 
 static int cmd_x(char *args){
-	char *s_num = strtok(NULL, " ");
-	uint32_t num=0;
-	char *s_expr= strtok(NULL, " ");
-	uint32_t expr=0;
-	//i have to change the expr latter
 //we must input a number, otherwise there will be wrong
-	sscanf(s_num,"%d",&num);
-	sscanf(s_expr,"%x",&expr);
+	char *s_num = strtok(NULL, " ");
+	uint32_t num = 0;
+	sscanf(s_num, "%d", &num);
+
+	char *EXPR = strtok(NULL, "\n");
+	bool success=true;
+	uint32_t addr;
+	addr = expr(EXPR, &success);
+	if (!success){
+		printf("WRONG EXPRESSION\n");
+		return 0;
+	}
 
 	short cline=0;					//用来进行换行，每行输出4个字，行首为此处地址
-	for(int i=0;i<num;i++){
-		if (cline==0) printf("0x%08x:\t",expr);
-		printf("0x%08x\t", paddr_read(expr, 4));
-		if (cline==3) printf("\n");
-		cline=(cline+1)%4;
-		expr+=4;
+	for(int i=0; i<num; i++){
+		if (cline == 0) printf("0x%08x:\t", addr);
+		printf("0x%08x\t", paddr_read(addr, 4));
+		if (cline == 3) printf("\n");
+		cline = (cline + 1) % 4;
+		addr += 4;
 	}
 	printf("\n");
 	return 0;
@@ -146,10 +161,26 @@ static int cmd_p(char *args){
 	bool success=true;
 	char *EXPR=strtok(NULL, "\n");
 	value=expr(EXPR,&success);
-	if(success==true) printf("%u\n",value);
+	if(success) printf("%u\n",value);
 	else printf("WRONG EXPRESSION\n");
 	return 0;
 }
+
+static int cmd_w(char *args){
+	char *EXPR = strtok(NULL, "\n");
+	int num;
+	num = new_wp(EXPR);
+	printf("Watchpoint %d: %s", num, EXPR);
+	return 0;
+}
+
+static int cmd_d(char *args){
+	int num;
+	char *s_num = strtok(NULL, " ");
+	sscanf(s_num, "%d", &num);
+	free_wp(num);
+	return 0;
+}	
 
 void ui_mainloop(int is_batch_mode) {
   if (is_batch_mode) {

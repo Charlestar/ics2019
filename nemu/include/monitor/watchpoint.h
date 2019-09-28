@@ -6,7 +6,7 @@
 typedef struct watchpoint {
   int NO;
   char* expr;
-  int value;
+  uint32_t value;
   struct watchpoint *next;
   /* TODO: Add more members if necessary */
 } WP;

@@ -120,10 +120,10 @@ static bool make_token(char *e) {
 						  break;
 					/*********try to jump off the '0x' and '$'********/
 				case NUM_16: temp.type = NUM_16;
-							copy(substr_start+2, substr_len, temp.str);
+							copy(substr_start+2, substr_len-2, temp.str);
 							break;
 				case REG: temp.type = REG;
-					 	  copy(substr_start+1, substr_len, temp.str);
+					 	  copy(substr_start+1, substr_len-1, temp.str);
 						  break;
 				case '*': temp.type = '*'; break;
 				case '/': temp.type = '/'; break;

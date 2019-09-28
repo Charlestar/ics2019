@@ -11,6 +11,8 @@
 
 /* restrict the size of log file */
 #define LOG_MAX (1024 * 1024)
+int check_change();
+
 
 NEMUState nemu_state = {.state = NEMU_STOP};
 
@@ -59,6 +61,10 @@ void cpu_exec(uint64_t n) {
   }
 
     /* TODO: check watchpoints here. */
+  int change = check_change();
+  if(change != 0) nemu_state.state = NEMU_STOP;
+
+
 
 #endif
 

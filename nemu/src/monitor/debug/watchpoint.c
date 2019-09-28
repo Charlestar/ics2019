@@ -60,5 +60,24 @@ void wp_display(){
 
 		
 /* TODO: Implement the functionality of watchpoint */
-
+int check_change(){
+	WP* temp = head->next;
+	int change_num = 0;
+	while(temp != NULL){
+		bool success;
+		uint32_t val = expr(temp->e, &success);
+		if(temp->value != val){
+			printf("Watchpoint %d: %s\n\n"
+					"Old value = %u\n"
+					"New value = %u\n",
+					temp->NO, temp->e,
+					temp->value,
+					val);
+			temp->value = val;
+			change_num++;
+		}
+		temp = temp->next;
+	}
+	return change_num;
+}
 

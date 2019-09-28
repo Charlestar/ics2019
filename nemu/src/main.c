@@ -24,7 +24,7 @@ int main(int argc, char *argv[]) {
   ui_mainloop(is_batch_mode);
 
 
-	system("/home/zzc/ics2019/nemu/tools/gen-expr/gen-expr 100 > input");
+	system("/home/zzc/ics2019/nemu/tools/gen-expr/gen-expr 100 > /home/zzc/ics2019/nemu/tools/gen-expr/input");
 	FILE *fp;
 	fp = fopen("/home/zzc/ics2019/nemu/tools/gen-expr/input", "r");
 	assert(fp != NULL);

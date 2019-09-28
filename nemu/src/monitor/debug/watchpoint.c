@@ -53,7 +53,7 @@ void free_wp(int n){
 void wp_display(){
 	WP* temp = head->next;
 	while(temp != NULL){
-		printf("%d\t %-8s\t %-8s\t\n",temp->NO, "Watchpoint", temp->e);
+		printf("%d\t %-8s\t %s\t\n",temp->NO, "Watchpoint", temp->e);
 		temp = temp->next;
 	}
 }

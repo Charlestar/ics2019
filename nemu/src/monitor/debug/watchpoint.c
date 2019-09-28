@@ -42,8 +42,8 @@ int new_wp(char *EXPR){
 
 void free_wp(int n){
 	WP* temp = head;
+	while((temp->next->NO != n) && (temp->next !=NULL)) { temp = temp->next; }
 	if (temp->next == NULL) assert(0);
-	while(temp->next->NO != n) { temp = temp->next; }
 	WP* del = temp->next;
 	temp->next = del->next;
 	del->next = free_;

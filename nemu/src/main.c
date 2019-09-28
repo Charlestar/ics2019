@@ -23,8 +23,7 @@ int main(int argc, char *argv[]) {
   /* Receive commands from user. */
   ui_mainloop(is_batch_mode);
 
-/**********************************************
-	system("/home/zzc/ics2019/nemu/tools/gen-expr/gen-expr 100 > /home/zzc/ics2019/nemu/tools/gen-expr/input");
+	system("/home/zzc/ics2019/nemu/tools/gen-expr/gen-expr 10 > /home/zzc/ics2019/nemu/tools/gen-expr/input");
 	FILE *fp;
 	fp = fopen("/home/zzc/ics2019/nemu/tools/gen-expr/input", "r");
 	assert(fp != NULL);
@@ -55,6 +54,5 @@ int main(int argc, char *argv[]) {
 	}
 	printf("Wrong num is %d\n",Wrong_num);
 	fclose(fp);
-********************************/
   return 0;
 }

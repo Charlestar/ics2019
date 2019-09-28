@@ -34,7 +34,7 @@ int new_wp(char *EXPR){
 	free_ = free_->next;
 	end = end->next;
 	end->NO = num;
-	end->expr = EXPR;
+	end->e = EXPR;
 	end->value = val;
 	end->next = NULL;
 	return num;
@@ -48,6 +48,14 @@ void free_wp(int n){
 	temp->next = del->next;
 	del->next = free_;
 	free_ = del;
+}
+
+void wp_display(){
+	WP* temp = head->next;
+	while(temp != NULL){
+		printf("%-8d\t %-8s\t %-8s\t\n",temp->NO, "Watchpoint", temp->e);
+		temp = temp->next;
+	}
 }
 
 		

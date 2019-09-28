@@ -9,6 +9,7 @@
 
 void cpu_exec(uint64_t);
 void isa_reg_display(void);
+void wp_display();
 uint32_t expr(char *e, bool *success);
 int new_wp(char *EXPR);
 void free_wp(int n);
@@ -122,7 +123,9 @@ static int cmd_si(char *args) {
 static int cmd_info(char *args){
 	char *arg=strtok(NULL, " ");
 	switch(*arg){
-		case 'w': ;break;
+		case 'w': printf("%-8s\t %-8s\t %-8s\t\n","Num","Type","What");
+				  wp_display();
+				  break;
 		case 'r': isa_reg_display(); break;
 		default: printf("Unknow command '%s'\n", arg);
 	}
@@ -170,7 +173,7 @@ static int cmd_w(char *args){
 	char *EXPR = strtok(NULL, "\n");
 	int num;
 	num = new_wp(EXPR);
-	printf("Watchpoint %d: %s", num, EXPR);
+	printf("Watchpoint %d: %s\n", num, EXPR);
 	return 0;
 }
 

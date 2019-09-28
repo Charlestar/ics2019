@@ -79,7 +79,7 @@ typedef struct token {
 static Token tokens[200] __attribute__((used)) = {};
 static int nr_token __attribute__((used))  = 0;
 
-static void copy(char* sour, int len, char *dest){
+void copy(char* sour, int len, char *dest){
 	int i,j=0;
 	for (i = 0; i < len; i++){
 		if(*(sour + i) != ' ')

@@ -118,7 +118,7 @@ static bool make_token(char *e) {
 				case NUM: temp.type = NUM;
 						  copy(substr_start, substr_len, temp.str);
 						  break;
-					/*********try to jump off the '0x' and '$'********/
+			/*********try to jump off the '0x' and '$' So the start and the len should be changed********/
 				case NUM_16: temp.type = NUM_16;
 							copy(substr_start+2, substr_len-2, temp.str);
 							break;

@@ -199,9 +199,8 @@ uint32_t eval(int p,int q){
 			case '+': return val1+val2; break;
 			case '-': return val1-val2; break;
 			case '*': return val1*val2; break;
-			case '/': //if(val2!=0) 
-					  return val1/val2;
-					  //else return 0;
+			case '/': if(val2!=0) return val1/val2;
+					  else return 0;
 					  break;
 			default: assert(0);
 		}

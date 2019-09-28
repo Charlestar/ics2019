@@ -22,20 +22,19 @@ void init_wp_pool() {
 }
 
 int new_wp(char *EXPR){
-	bool success;
-	uint32_t val = expr(EXPR, &success);
-	if (!success) assert(0);
 	if (free_ == NULL) assert(0);
 	num++;
-
 	WP* end = head;
 	while(end->next != NULL) { end = end->next;}
+
+	bool success = true;
 	end->next = free_;
 	free_ = free_->next;
 	end = end->next;
 	end->NO = num;
 	end->e = EXPR;
-	end->value = val;
+	end->value = expr(EXPR, &success);
+	if (!success) { assert(0); }	
 	end->next = NULL;
 	return num;
 }
@@ -53,7 +52,7 @@ void free_wp(int n){
 void wp_display(){
 	WP* temp = head->next;
 	while(temp != NULL){
-		printf("%d\t %-8s\t %s\t\n",temp->NO, "Watchpoint", temp->e);
+		printf("%d\t %-8s\t %-8s\t\n",temp->NO, "Watchpoint", temp->e);
 		temp = temp->next;
 	}
 }

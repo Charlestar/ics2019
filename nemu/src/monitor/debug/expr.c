@@ -80,11 +80,13 @@ static Token tokens[200] __attribute__((used)) = {};
 static int nr_token __attribute__((used))  = 0;
 
 static void copy(char* sour, int len, char *dest){
-	int i;
+	int i,j=0;
 	for (i = 0; i < len; i++){
-		*(dest + i) = *(sour + i);
+		if(*(sour + i) != ' ')
+			*(dest + j) = *(sour + i);
+		j++;
 	}
-	*(dest + len) = '\0';
+	*(dest + j) = '\0';
 }
 
 static bool make_token(char *e) {

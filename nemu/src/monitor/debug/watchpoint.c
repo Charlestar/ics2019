@@ -2,6 +2,7 @@
 #include "monitor/expr.h"
 
 #define NR_WP 32
+void copy(char* sour, int len, char *dest);
 
 static WP wp_pool[NR_WP] = {};
 static WP *head = NULL, *free_ = NULL;
@@ -32,7 +33,7 @@ int new_wp(char *EXPR){
 	free_ = free_->next;
 	end = end->next;
 	end->NO = num;
-	end->e = EXPR;
+	copy(EXPR, strlen(EXPR), end->e);
 	end->value = expr(EXPR, &success);
 	if (!success) { assert(0); }	
 	end->next = NULL;

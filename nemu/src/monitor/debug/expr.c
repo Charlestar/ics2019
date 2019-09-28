@@ -37,8 +37,8 @@ static struct rule {
   {" +", TK_NOTYPE},    // spaces
   {"\\(", '('},			// left_bracket
   {"\\)", ')'},			// right_bracket
-  {"[0-9]+", NUM},		// num_10
   {"(0x|0X)([0-9]|[a-f]|[A-F])+", NUM_16},	// num_16
+  {"[0-9]+", NUM},		// num_10
   {"\\$[a-z]{2,3}", REG},// reg
   {"\\*", '*'},			// multiply OR TK_DEREF
   {"/", '/'},			// divide

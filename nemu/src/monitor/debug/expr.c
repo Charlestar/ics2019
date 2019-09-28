@@ -216,7 +216,7 @@ uint32_t eval(int p,int q){
 		}
 	}
 }
-
+#define bef_tok(t) tokens[i-1].type == 't'
 uint32_t expr(char *e, bool *success) {
   if (!make_token(e)) {
     *success = false;
@@ -230,6 +230,15 @@ uint32_t expr(char *e, bool *success) {
 		if(tokens[i].type == '(') { pnum++; }
 		else if(tokens[i].type == ')') { pnum--; }
 		if (pnum < 0) { legal_expr = false; }
+
+		if (tokens[i].type == '*' && (i==0 || bef_tok(+))) 
+					/*
+										|| tokens[i-1] == '+'
+										|| tokens[i-1] == '-'
+										|| tokens[i-1] == '*' 
+										|| tokens[i-1] == '/'))
+										*/
+			{ tokens[i].type = TK_DEREF; }
 	}
 	if (pnum != 0) { legal_expr = false; }
 
@@ -237,6 +246,7 @@ uint32_t expr(char *e, bool *success) {
 		*success = false;
 		return 0;
 	}
+	
 
 	uint32_t val;
 	val=eval(0, nr_token-1);//如果读入的表达式没有关键字，就会出错

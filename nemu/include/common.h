@@ -1,5 +1,6 @@
 #ifndef __COMMON_H__
 #define __COMMON_H__
+/*i can change the debug model here*/
 
 //#define DEBUG
 //#define DIFF_TEST
@@ -7,7 +8,7 @@
 #if _SHARE
 // do not enable these features while building a reference design
 #undef DIFF_TEST
-#undef DEBUG
+//#undef DEBUG
 #endif
 
 /* You will define this macro in PA2 */

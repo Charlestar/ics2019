@@ -129,6 +129,9 @@ static bool make_token(char *e) {
 				case '/': temp.type = '/'; break;
 				case '+': temp.type = '+'; break;
 				case '-': temp.type = '-'; break;
+				case TK_EQ: temp.type = TK_EQ; break;
+				case TK_UNEQ: temp.type = TK_UNEQ; break;
+				case TK_AND: temp.type = TK_AND; break;
 				default:  ; 
 				}
 				if(temp.type != -1){
@@ -169,8 +172,16 @@ int find_main(int p,int q){
 		else if(tokens[i].type == ')') rank--;
 		if (rank == 0){
 			switch(tokens[i].type){
+				case TK_EQ:
+				case TK_UNEQ:
+				case TK_AND: op = i;
+							 break;
 				case '+':
-				case '-': op = i;
+				case '-': if (op == 0 || tokens[op].type == '+'
+								      || tokens[op].type == '-'
+									  || tokens[op].type == '*'
+									  || tokens[op].type == '/' )
+							 op = i;
 						  break;
 				case '*':
 				case '/': if (op == 0 || tokens[op].type == '*'

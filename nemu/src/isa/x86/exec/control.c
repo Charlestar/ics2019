@@ -26,7 +26,9 @@ make_EHelper(jmp_rm) {
 
 make_EHelper(call) {
   // the target address is calculated at the decode stage
-  TODO();
+  rtl_sm(reg_l(R_ESP),reg_l(R_EBP),4);
+  rtl_lm(reg_l(R_ESP),reg_l(R_ESP)-4,4);
+  rtl_j(decinfo.jmp_pc);
 
   print_asm("call %x", decinfo.jmp_pc);
 }

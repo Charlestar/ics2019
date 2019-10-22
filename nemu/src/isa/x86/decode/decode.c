@@ -31,7 +31,12 @@ static inline make_DopHelper(SI) {
    *
    op->simm = ???
    */
-  TODO();
+  uint32_t temp = instr_fetch(pc, op->width);
+  if(op->width == 1){
+    if((temp>>23)&0x1) temp = temp | 0x00ffffff;
+    else temp = temp & 0xff000000;
+  }
+  op->simm = temp;
 
   rtl_li(&op->val, op->simm);
 

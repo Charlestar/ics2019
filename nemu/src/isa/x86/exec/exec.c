@@ -1,5 +1,6 @@
 #include "cpu/exec.h"
 #include "all-instr.h"
+#include "control.c"
 
 static inline void set_width(int width) {
   if (width == 0) {

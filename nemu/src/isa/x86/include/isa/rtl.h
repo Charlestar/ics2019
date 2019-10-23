@@ -76,7 +76,12 @@ make_rtl_setget_eflags(SF)
 
 static inline void rtl_update_ZF(const rtlreg_t* result, int width) {
   // eflags.ZF <- is_zero(result[width * 8 - 1 .. 0])
-  t0 = 32 - 8 * width;
+  //t0 = 32 - 8 * width;
+  rtl_li(&t1, width);
+  rtl_li(&t0, 32);
+  rtl_mul_loi(&t1, &t1, 8);
+  rtl_sub(&t0, &t0, &t1);
+
   rtl_shr(&t1, result, &t0);
   t0 = t1 ? 0 : 1;
   rtl_set_ZF(&t0);
@@ -84,7 +89,11 @@ static inline void rtl_update_ZF(const rtlreg_t* result, int width) {
 
 static inline void rtl_update_SF(const rtlreg_t* result, int width) {
   // eflags.SF <- is_sign(result[width * 8 - 1 .. 0])
-  t0 = 8 * (width - 1);
+  //t0 = 8 * (width - 1);
+  rtl_li(&t0, width);
+  rtl_subi(&t0, &t0, 1);
+  rtl_mul_loi(&t0, &t0, 8);
+  
   rtl_shl(&t1, result, &t0);
   rtl_shri(&t1, &t1, 31);
   rtl_set_SF(&t1);

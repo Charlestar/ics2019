@@ -22,21 +22,20 @@ static inline make_DopHelper(I) {
 /* sign immediate */
 static inline make_DopHelper(SI) {
   assert(op->width == 1 || op->width == 4);
-
-  op->type = OP_TYPE_IMM;
-
   /* TODO: Use instr_fetch() to read `op->width' bytes of memory
    * pointed by 'pc'. Interpret the result as a signed immediate,
    * and assign it to op->simm.
    *
    op->simm = ???
    */
+  op->type = OP_TYPE_IMM;
   uint32_t temp = instr_fetch(pc, op->width);
-  if(temp>>(8*(op->width)-1))
-    rtl_ori(&temp, &temp, 0xffffffffu<<8*(op->width));
+  if(op->width == 1){
+    if((temp >> 7) & 0x1) temp = temp | 0xffffff00;
+    else temp = temp & 0x000000ff;
+  }
 
   op->simm = temp;
-
   rtl_li(&op->val, op->simm);
 
   print_Dop(op->str, OP_STR_SIZE, "$0x%x", op->simm);

@@ -29,6 +29,7 @@ static inline make_DopHelper(SI) {
    op->simm = ???
    */
   op->type = OP_TYPE_IMM;
+  /*
   op->simm = instr_fetch(pc, op->width);
   switch(op->width){
     case 1:op->simm = (int32_t)(int8_t)op->simm;break;
@@ -37,12 +38,13 @@ static inline make_DopHelper(SI) {
     default: assert(0);
   }
   rtl_li(&op->val, op->simm);
-/*
+  */
+
   s0 = instr_fetch(pc, op->width);
   rtl_sext(&s0, &s0, op->width);
-  op->simm = (int32_t) s0;
+  op->simm = s0;
   rtl_li(&op->val, op->simm);
-*/
+
   print_Dop(op->str, OP_STR_SIZE, "$0x%x", op->simm);
 }
 

@@ -30,11 +30,7 @@ static inline make_DopHelper(SI) {
    */
   op->type = OP_TYPE_IMM;
   s1 = instr_fetch(pc, op->width);
-  if(op->width == 1){
-    if((s1 >> 7) & 0x1) s1 = s1 | 0xffffff00;
-    else s1 = s1 & 0x000000ff;
-  }
-
+  rtl_sext(&s1, &s1, op->width);
   op->simm = s1;
   rtl_li(&op->val, op->simm);
 

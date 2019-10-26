@@ -44,7 +44,6 @@ static inline void rtl_is_overflow(rtlreg_t* dest,
   rtl_xor(&t1, &t0, &t1);
   rtl_xori(&t1, &t1, 0x1);
 
-
   rtl_xori(&t0, &t0, (*res)>>(8*width-1));
 
   rtl_and(&t0, &t0, &t1);
@@ -95,8 +94,8 @@ make_rtl_setget_eflags(SF)
 static inline void rtl_update_ZF(const rtlreg_t* result, int width) {
   // eflags.ZF <- is_zero(result[width * 8 - 1 .. 0])
   rtl_sext(&t0, result, width);
-  rtl_setrelopi(RELOP_NE, &t0, &t0, 0);
-  rtl_set_ZF(&t0);
+  rtl_setrelopi(RELOP_NE, &t1, &t0, 0);
+  rtl_set_ZF(&t1);
 }
 
 static inline void rtl_update_SF(const rtlreg_t* result, int width) {

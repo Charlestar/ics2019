@@ -84,7 +84,7 @@ static inline void rtl_is_add_carry(rtlreg_t* dest,
     cpu.eflags.f = *src; \
   } \
   static inline void concat(rtl_get_, f) (rtlreg_t* dest) { \
-    rtl_li(dest, cpu.eflags.f); \
+    *dest = cpu.eflags.f; \
   }
 
 make_rtl_setget_eflags(CF)

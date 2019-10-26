@@ -60,7 +60,7 @@ void cpu_exec(uint64_t n) {
 					"To capture more trace, you can modify the LOG_MAX macro in %s\n\n", __FILE__);
 		}
 
-		/* TODO: check watchpoints here. */
+		/* check watchpoints here. */
 		int change = check_change();
 		if(change != 0) nemu_state.state = NEMU_STOP;
 

@@ -14,7 +14,6 @@ make_EHelper(and) {
 }
 
 make_EHelper(xor) {
-  ///////////////////////////////////////////////////////////
   rtl_xor(&s1, &id_dest->val, &id_src->val);
   operand_write(id_dest, &s1);
   s0 = 0;

@@ -34,6 +34,7 @@ make_EHelper(call) {
 
 make_EHelper(ret) {
   rtl_pop(&cpu.pc);
+  decinfo_set_jmp(true);
 
   print_asm("ret");
 }

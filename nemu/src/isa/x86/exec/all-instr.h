@@ -13,5 +13,22 @@ make_EHelper(ret);
 make_EHelper(nop);
 
 make_EHelper(sub);
+make_EHelper(sbb);
+make_EHelper(dec);
+make_EHelper(cmp);
+make_EHelper(add);
+make_EHelper(adc);
+make_EHelper(inc);
+make_EHelper(neg);
+make_EHelper(mul);
+make_EHelper(imul1);
+make_EHelper(imul2);
+make_EHelper(imul3);
+make_EHelper(div);
+make_EHelper(idiv);
 
 make_EHelper(xor);
+make_EHelper(test);
+make_EHelper(and);
+make_EHelper(or);
+make_EHelper(not);

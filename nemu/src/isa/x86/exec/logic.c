@@ -2,30 +2,44 @@
 #include "cc.h"
 
 make_EHelper(test) {
-  TODO();
+  rtl_and(&s0, &id_dest->val, &id_src->val);
+
+  rtl_xor(&s0, &s0, &s0);
+  rtl_set_CF(&s0);
+  rtl_set_OF(&s0);
 
   print_asm_template2(test);
 }
 
 make_EHelper(and) {
-  TODO();
+  rtl_and(&s0, &id_dest->val, &id_src->val);
+  operand_write(id_dest, &s0);
+
+  rtl_xor(&s0, &s0, &s0);
+  rtl_set_CF(&s0);
+  rtl_set_OF(&s0);
 
   print_asm_template2(and);
 }
 
 make_EHelper(xor) {
-  rtl_xor(&s1, &id_dest->val, &id_src->val);
-  operand_write(id_dest, &s1);
-  s0 = 0;
+  rtl_xor(&s0, &id_dest->val, &id_src->val);
+  operand_write(id_dest, &s0);
+
+  rtl_xor(&s0, &s0, &s0);
   rtl_set_CF(&s0);
   rtl_set_OF(&s0);
-  rtl_update_ZFSF(&id_dest->val, id_dest->width);
 
   print_asm_template2(xor);
 }
 
 make_EHelper(or) {
-  TODO();
+  rtl_or(&s0, &id_dest->val, &id_src->val);
+  operand_write(id_dest, &s0);
+  
+  rtl_xor(&s0, &s0, &s0);
+  rtl_set_CF(&s0);
+  rtl_set_OF(&s0);
 
   print_asm_template2(or);
 }
@@ -61,7 +75,8 @@ make_EHelper(setcc) {
 }
 
 make_EHelper(not) {
-  TODO();
+  rtl_not(&s0, &id_dest->val);
+  operand_write(id_dest, &s0);
 
   print_asm_template1(not);
 }

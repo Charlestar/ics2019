@@ -14,9 +14,11 @@ make_EHelper(and) {
 }
 
 make_EHelper(xor) {
-  rtl_xor(&(id_dest->val), &(id_dest->val), &(id_src->val));
-  rtl_set_CF(0);
-  rtl_set_OF(0);
+  rtl_xor(&id_dest->val, &id_dest->val, &id_src->val);
+  s0 = 0;
+  rtl_set_CF(&s0);
+  rtl_set_OF(&s0);
+
   print_asm_template2(xor);
 }
 

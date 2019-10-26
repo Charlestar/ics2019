@@ -26,7 +26,7 @@ make_EHelper(jmp_rm) {
 
 make_EHelper(call) {
   // the target address is calculated at the decode stage
-  s0 = decinfo.seq_pc;
+  s0 = cpu.pc;
   rtl_push(&s0);
   rtl_j(decinfo.jmp_pc);
 

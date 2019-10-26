@@ -29,13 +29,13 @@ static inline make_DopHelper(SI) {
    op->simm = ???
    */
   op->type = OP_TYPE_IMM;
-  uint32_t temp = instr_fetch(pc, op->width);
+  s1 = instr_fetch(pc, op->width);
   if(op->width == 1){
-    if((temp >> 7) & 0x1) temp = temp | 0xffffff00;
-    else temp = temp & 0x000000ff;
+    if((s1 >> 7) & 0x1) s1 = s1 | 0xffffff00;
+    else s1 = s1 & 0x000000ff;
   }
 
-  op->simm = temp;
+  op->simm = s1;
   rtl_li(&op->val, op->simm);
 
   print_Dop(op->str, OP_STR_SIZE, "$0x%x", op->simm);

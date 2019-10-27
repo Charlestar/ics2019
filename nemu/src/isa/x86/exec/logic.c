@@ -45,21 +45,42 @@ make_EHelper(or) {
 }
 
 make_EHelper(sar) {
-  TODO();
+  rtl_li(&s0, id_src->val);
+  rtl_li(&s1, id_dest->val);
+  assert(s0 >= 0);
+  while (s0 != 0){
+    rtl_sari(&s1, &s1, 1);
+    rtl_subi(&s0, &s0, 1);
+  }
+  operand_write(id_dest, &s1);
   // unnecessary to update CF and OF in NEMU
 
   print_asm_template2(sar);
 }
 
 make_EHelper(shl) {
-  TODO();
+  rtl_li(&s0, id_src->val);
+  rtl_li(&s1, id_dest->val);
+  assert(s0 >= 0);
+  while (s0 != 0){
+    rtl_shli(&s1, &s1, 1);
+    rtl_subi(&s0, &s0, 1);
+  }
+  operand_write(id_dest, &s1);
   // unnecessary to update CF and OF in NEMU
 
   print_asm_template2(shl);
 }
 
 make_EHelper(shr) {
-  TODO();
+  rtl_li(&s0, id_src->val);
+  rtl_li(&s1, id_dest->val);
+  assert(s0 >= 0);
+  while (s0 != 0){
+    rtl_shri(&s1, &s1, 1);
+    rtl_subi(&s0, &s0, 1);
+  }
+  operand_write(id_dest, &s1);
   // unnecessary to update CF and OF in NEMU
 
   print_asm_template2(shr);

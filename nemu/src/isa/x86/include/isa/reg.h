@@ -33,6 +33,8 @@ typedef struct {
 			rtlreg_t eax, ecx, edx, ebx, esp, ebp, esi, edi;
 		};
 	};
+
+	vaddr_t pc;
 	struct{
 		uint32_t CF : 1;
 		uint32_t non0 : 1;
@@ -53,9 +55,6 @@ typedef struct {
 		uint32_t VM : 1;
 		uint32_t non4 : 14;
 	} eflags;
-	
-	vaddr_t pc;
-
 } CPU_state;
 
 static inline int check_reg_index(int index) {

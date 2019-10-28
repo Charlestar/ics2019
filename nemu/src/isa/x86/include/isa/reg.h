@@ -35,6 +35,7 @@ typedef struct {
 	};
 
 	vaddr_t pc;
+	
 	struct{
 		uint32_t CF : 1;
 		uint32_t non0 : 1;

@@ -47,8 +47,6 @@ make_EHelper(sub) {
 }
 
 make_EHelper(cmp) {
-  ///i don't have enough temp reg....and i don't whether this will cause bug
-  rtl_sext(&id_src->val, &id_src->val, id_src->width);
   rtl_sub(&s0, &id_dest->val, &id_src->val);
   
   if (id_dest->width != 4) {
@@ -73,12 +71,26 @@ make_EHelper(inc) {
   rtl_addi(&s0, &id_dest->val, 0x1);
   operand_write(id_dest, &s0);
 
+  rtl_update_ZFSF(&s0, id_dest->width);
+
+  // update OF
+  s1 = 0x1;
+  rtl_is_add_overflow(&s1, &s0, &id_dest->val, &s1, id_dest->width);
+  rtl_set_OF(&s1);
+
   print_asm_template1(inc);
 }
 
 make_EHelper(dec) {
   rtl_subi(&s0, &id_dest->val, 0x1);
   operand_write(id_dest, &s0);
+
+  rtl_update_ZFSF(&s0, id_dest->width);
+
+  // update OF
+  s1 = 0x1;
+  rtl_is_sub_overflow(&s1, &s0, &id_dest->val, &s1, id_dest->width);
+  rtl_set_OF(&s1);
 
   print_asm_template1(dec);
 }
@@ -90,6 +102,11 @@ make_EHelper(neg) {
   rtl_not(&s1, &id_dest->val);
   rtl_addi(&s1, &s1, 0x1);
   operand_write(id_dest, &s1);
+
+  rtl_update_ZFSF(&s1, id_dest->width);
+
+  //rtl_is_add_overflow(&s0, &s1, );
+  //rtl_set_OF(&s0);
 
   print_asm_template1(neg);
 }

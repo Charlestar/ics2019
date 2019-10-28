@@ -37,25 +37,13 @@ static inline void rtl_pop(rtlreg_t* dest) {
   rtl_addi(&cpu.esp, &cpu.esp, 4);
 }
 
-static inline void rtl_is_overflow(rtlreg_t* dest,
-    const rtlreg_t* res, const rtlreg_t* src1, const rtlreg_t* src2, int width) {
-  rtl_msb(&t0, src1, width);
-  rtl_msb(&t1, src2, width);
-  rtl_xor(&t1, &t0, &t1);
-  rtl_xori(&t1, &t1, 0x1);
-
-  rtl_xori(&t0, &t0, (*res)>>(8*width-1));
-
-  rtl_and(&t0, &t0, &t1);
-  rtl_mv(dest, &t0);
-}
-
 static inline void rtl_is_sub_overflow(rtlreg_t* dest,
     const rtlreg_t* res, const rtlreg_t* src1, const rtlreg_t* src2, int width) {
   // dest <- is_overflow(src1 - src2)
-  rtl_not(&t1, src2);
-  rtl_sext(&t1, &t1, width);
-  rtl_is_overflow(dest, res, src1, &t1, width);
+  rtl_xor(&t0, src1, src2);
+  rtl_xor(&t1, src1, res);
+  rtl_and(&t0, &t0, &t1);
+  rtl_msb(dest, &t0, width);
 }
 
 static inline void rtl_is_sub_carry(rtlreg_t* dest,
@@ -68,7 +56,11 @@ static inline void rtl_is_sub_carry(rtlreg_t* dest,
 static inline void rtl_is_add_overflow(rtlreg_t* dest,
     const rtlreg_t* res, const rtlreg_t* src1, const rtlreg_t* src2, int width) {
   // dest <- is_overflow(src1 + src2)
-  rtl_is_overflow(dest, res, src1, src2, width);
+  rtl_xor(&t0, src1, src2);
+  rtl_not(&t0, &t0);
+  rtl_xor(&t1, src1, res);
+  rtl_and(&t0, &t0, &t1);
+  rtl_msb(dest, &t0, width);
 }
 
 static inline void rtl_is_add_carry(rtlreg_t* dest,

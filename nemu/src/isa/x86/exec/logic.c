@@ -3,6 +3,7 @@
 
 make_EHelper(test) {
   rtl_and(&s0, &id_dest->val, &id_src->val);
+  rtl_update_ZFSF(&s0, id_dest->width);
 
   rtl_xor(&s0, &s0, &s0);
   rtl_set_CF(&s0);
@@ -15,6 +16,7 @@ make_EHelper(and) {
   rtl_and(&s0, &id_dest->val, &id_src->val);
   operand_write(id_dest, &s0);
 
+  rtl_update_ZFSF(&s0, id_dest->width);
   rtl_xor(&s0, &s0, &s0);
   rtl_set_CF(&s0);
   rtl_set_OF(&s0);
@@ -26,6 +28,7 @@ make_EHelper(xor) {
   rtl_xor(&s0, &id_dest->val, &id_src->val);
   operand_write(id_dest, &s0);
 
+  rtl_update_ZFSF(&s0, id_dest->width);
   rtl_xor(&s0, &s0, &s0);
   rtl_set_CF(&s0);
   rtl_set_OF(&s0);
@@ -37,6 +40,7 @@ make_EHelper(or) {
   rtl_or(&s0, &id_dest->val, &id_src->val);
   operand_write(id_dest, &s0);
   
+  rtl_update_ZFSF(&s0, id_dest->width);
   rtl_xor(&s0, &s0, &s0);
   rtl_set_CF(&s0);
   rtl_set_OF(&s0);
@@ -45,42 +49,27 @@ make_EHelper(or) {
 }
 
 make_EHelper(sar) {
-  rtl_li(&s0, id_src->val);
-  rtl_li(&s1, id_dest->val);
-  assert(s0 >= 0);
-  while (s0 != 0){
-    rtl_sari(&s1, &s1, 1);
-    rtl_subi(&s0, &s0, 1);
-  }
-  operand_write(id_dest, &s1);
+  rtl_sar(&s0, &id_dest->val, &id_src->val);
+  operand_write(id_dest, &s0);
+  rtl_update_ZFSF(&s0, id_dest->width);
   // unnecessary to update CF and OF in NEMU
 
   print_asm_template2(sar);
 }
 
 make_EHelper(shl) {
-  rtl_li(&s0, id_src->val);
-  rtl_li(&s1, id_dest->val);
-  assert(s0 >= 0);
-  while (s0 != 0){
-    rtl_shli(&s1, &s1, 1);
-    rtl_subi(&s0, &s0, 1);
-  }
-  operand_write(id_dest, &s1);
+  rtl_shl(&s0, &id_dest->val, &id_src->val);
+  operand_write(id_dest, &s0);
+  rtl_update_ZFSF(&s0, id_dest->width);
   // unnecessary to update CF and OF in NEMU
 
   print_asm_template2(shl);
 }
 
 make_EHelper(shr) {
-  rtl_li(&s0, id_src->val);
-  rtl_li(&s1, id_dest->val);
-  assert(s0 >= 0);
-  while (s0 != 0){
-    rtl_shri(&s1, &s1, 1);
-    rtl_subi(&s0, &s0, 1);
-  }
-  operand_write(id_dest, &s1);
+  rtl_shr(&s0, &id_dest->val, &id_src->val);
+  operand_write(id_dest, &s0);
+  rtl_update_ZFSF(&s0, id_dest->width);
   // unnecessary to update CF and OF in NEMU
 
   print_asm_template2(shr);

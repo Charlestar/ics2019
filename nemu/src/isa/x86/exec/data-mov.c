@@ -56,17 +56,14 @@ make_EHelper(leave) {
 make_EHelper(cltd) {
   if (decinfo.isa.is_operand_size_16) {
     rtl_lr(&s0, R_AX, 2);
-    rtl_msb(&s0, &s0, 2);
-    s1 = 0xffff;
-    rtl_mux(&s1, &s0, &s1, 0x0);
-    rtl_sr(R_DX, &s1, 2);
+    rtl_sext(&s0, &s0, 2);
+    rtl_sari(&s0, &s0, 16);
+    rtl_sr(R_DX, &s0, 2);
   }
   else {
     rtl_lr(&s0, R_EAX, 4);
-    rtl_msb(&s0, &s0, 4);
-    s1 = 0xffffffff;
-    rtl_mux(&s1, &s0, &s1, 0x0);
-    rtl_sr(R_EDX, &s1, 4);
+    rtl_sari(&s0, &s0, 31);
+    rtl_sr(R_EDX, &s0, 4);
   }
 
   print_asm(decinfo.isa.is_operand_size_16 ? "cwtd" : "cltd");///I changed the cout information from cwtl to cwtd

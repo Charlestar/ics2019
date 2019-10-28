@@ -86,7 +86,7 @@ make_rtl_setget_eflags(SF)
 static inline void rtl_update_ZF(const rtlreg_t* result, int width) {
   // eflags.ZF <- is_zero(result[width * 8 - 1 .. 0])
   rtl_andi(&t0, result, 0xffffffffu >> 8*(4-width));
-  rtl_setrelopi(RELOP_NE, &t1, &t0, 0);
+  rtl_setrelopi(RELOP_EQ, &t1, &t0, 0x0);
   rtl_set_ZF(&t1);
 }
 

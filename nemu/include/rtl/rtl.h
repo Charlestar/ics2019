@@ -165,8 +165,9 @@ static inline void rtl_msb(rtlreg_t* dest, const rtlreg_t* src1, int width) {
 
 static inline void rtl_mux(rtlreg_t* dest, const rtlreg_t* cond, const rtlreg_t* src1, const rtlreg_t* src2) {
   // dest <- (cond ? src1 : src2)
-  t0 = cond != 0x0 ? *src1 : *src2;
-  rtl_mv(dest, &t0);
+  rtl_setrelopi(RELOP_EQ, &t0, cond, 0x0);
+  if(t0) *dest = *src1;
+  else *dest = *src2;
 }
 
 #include "isa/rtl.h"

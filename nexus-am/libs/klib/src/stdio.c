@@ -39,7 +39,56 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
 }
 
 int sprintf(char *out, const char *fmt, ...) {
-  return 0;
+  va_list arg;
+  int val, cnum = 0;
+  char buf[32];
+  char *s = NULL, *lsb = buf, *msb = buf;
+  char *res = out;
+
+  va_start(arg, fmt);
+  while (*fmt != '\0'){
+    if (*fmt == '%'){
+      fmt++;
+      switch(*fmt){
+        case 's':
+                s = va_arg(arg, char *);
+                while (*s != '\0'){
+                    *out = *s;
+                    s++;
+                    out++;
+                    cnum++;
+                }
+                break;
+        case 'd':
+        case 'i':
+                val = va_arg(arg, int);
+                while(val != 0){
+                  *msb = '0' + (val % 10);
+                  val /= 10;
+                  msb++;
+                }
+                while(msb != lsb){
+                  *out = *msb;
+                  msb--;
+                  out++;
+                  cnum++;
+                }
+                break;
+        default: return -1;
+      }
+      fmt++;
+    }
+    else{
+      *out = *fmt;
+      out++;
+      fmt++;
+      cnum++;
+    }
+  }
+  *out = '\0';
+  out = res;
+  va_end(arg);
+  return cnum;
 }
 
 int snprintf(char *out, size_t n, const char *fmt, ...) {

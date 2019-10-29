@@ -3,27 +3,96 @@
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
 size_t strlen(const char *s) {
-  return 0;
+  assert(s != NULL);
+  size_t num = 0;
+  while(*s != '\0'){
+    s++;
+    num++;
+  }
+  return num;
 }
 
 char *strcpy(char* dst,const char* src) {
-  return NULL;
+  if(dst == NULL || src == NULL){
+    return NULL;
+  }
+  else{
+    char* res = dst;
+    while(*src != '\0'){
+      *dst = *src;
+      dst++;
+      src++;
+    }
+    *dst = '\0';
+    return res;
+  }
 }
 
 char* strncpy(char* dst, const char* src, size_t n) {
-  return NULL;
+  if(dst == NULL || src == NULL){
+    return NULL;
+  }
+  else{
+    char* res = dst;
+    size_t num = 1;
+    while(*src != '\0' && num <= n){
+      *dst = *src;
+      dst++;
+      src++;
+      num++;
+    }
+    while(num <= n){
+      *dst = '\0';
+      dst++;
+      num++;
+    }
+    return res;
+  }
 }
 
 char* strcat(char* dst, const char* src) {
-  return NULL;
+  if(dst == NULL){
+    return NULL;
+  }
+  else if(src == NULL){
+    return dst;
+  }
+  else{
+    char* res = dst;
+    while(*dst != '\0'){
+      dst++;
+    }
+    while(*src != '\0'){
+      *dst = *src;
+      dst++;
+      src++;
+    }
+    *dst = '\0';
+    return res;
+  }
 }
 
 int strcmp(const char* s1, const char* s2) {
-  return 0;
+  assert((s1 != NULL) && (s2 != NULL));
+  while(*s1 == *s2){
+    if(*s1 == '\0') return 0;
+    s1++;
+    s2++;
+  }
+  return (int)*s1 - (int)*s2;
 }
 
 int strncmp(const char* s1, const char* s2, size_t n) {
-  return 0;
+  assert((s1 != NULL) && (s2 != NULL));
+  size_t num = 1;
+  while((*s1 == *s2) && (num <= n)){
+    if(*s1 == '\0') return 0;
+    s1++;
+    s2++;
+    num++;
+  }
+  if (num > n) return 0;
+  return (int)*s1 - (int)*s2;
 }
 
 void* memset(void* v,int c,size_t n) {
@@ -31,7 +100,17 @@ void* memset(void* v,int c,size_t n) {
 }
 
 void* memcpy(void* out, const void* in, size_t n) {
-  return NULL;
+  assert((out != NULL) && (in != NULL));
+  char* c_out = (char*)out;
+  char* c_in = (char*)in;
+  size_t num = 1;
+  while(num <= n){
+    *c_out = *c_in;
+    c_out++;
+    c_in++;
+    num++;
+  }
+  return out;
 }
 
 int memcmp(const void* s1, const void* s2, size_t n){

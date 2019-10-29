@@ -53,10 +53,8 @@ int sprintf(char *out, const char *fmt, ...) {
         case 's':
                 s = va_arg(arg, char *);
                 while (*s != '\0'){
-                    *out = *s;
-                    s++;
-                    out++;
-                    cnum++;
+                  *out++ = *s++;
+                  cnum++;
                 }
                 break;
         case 'd':
@@ -68,22 +66,18 @@ int sprintf(char *out, const char *fmt, ...) {
                   msb++;
                 }
                 while(msb != lsb){
-                  *out = *msb;
-                  msb--;
-                  out++;
+                  *out++ = *msb--;
                   cnum++;
                 }
                 break;
         default: return -1;
       }
-      fmt++;
     }
     else{
-      *out = *fmt;
-      out++;
-      fmt++;
+      *out++ = *fmt;
       cnum++;
     }
+    fmt++;
   }
   *out = '\0';
   out = res;

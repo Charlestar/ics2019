@@ -96,7 +96,15 @@ int strncmp(const char* s1, const char* s2, size_t n) {
 }
 
 void* memset(void* v,int c,size_t n) {
-  return NULL;
+  if (v == NULL || n < 0) return NULL;
+  char* c_v = (char*)v;
+  size_t num = 1;
+  while(num <= n){
+    *c_v = c;
+    c_v++;
+    num++;
+  }
+  return v;
 }
 
 void* memcpy(void* out, const void* in, size_t n) {
@@ -114,7 +122,15 @@ void* memcpy(void* out, const void* in, size_t n) {
 }
 
 int memcmp(const void* s1, const void* s2, size_t n){
-  return 0;
+  assert((s1 != NULL) && (s2 != NULL));
+  char* c_s1 = (char*)s1;
+  char* c_s2 = (char*)s2;
+  while(*c_s1 == *c_s2){
+    if(*c_s1 == '\0') return 0;
+    c_s1++;
+    c_s2++;
+  }
+  return (int)*c_s1 - (int)*c_s2;
 }
 
 #endif

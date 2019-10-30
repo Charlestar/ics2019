@@ -19,9 +19,7 @@ char *strcpy(char* dst,const char* src) {
   else{
     char* res = dst;
     while(*src != '\0'){
-      *dst = *src;
-      dst++;
-      src++;
+      *dst++ = *src++;
     }
     *dst = '\0';
     return res;
@@ -36,14 +34,11 @@ char* strncpy(char* dst, const char* src, size_t n) {
     char* res = dst;
     size_t num = 1;
     while(*src != '\0' && num <= n){
-      *dst = *src;
-      dst++;
-      src++;
+      *dst++ = *src++;
       num++;
     }
     while(num <= n){
-      *dst = '\0';
-      dst++;
+      *dst++ = '\0';
       num++;
     }
     return res;

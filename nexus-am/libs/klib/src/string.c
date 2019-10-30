@@ -77,15 +77,12 @@ void* memset(void* v,int c,size_t n) {
 }
 
 void* memcpy(void* out, const void* in, size_t n) {
-  //assert((out != NULL) && (in != NULL));
+  assert((out != NULL) && (in != NULL));
   char* c_out = (char*)out;
   char* c_in = (char*)in;
-  size_t num = 1;
-  while(num <= n){
-    _putc(*c_out);
-    *c_out++ = *c_in++;
-    num++;
-  }
+  size_t i;
+  for (i = 0; i < n; i++)
+    c_out[i] = c_in[i];
   return out;
 }
 

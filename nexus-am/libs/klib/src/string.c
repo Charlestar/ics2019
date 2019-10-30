@@ -21,20 +21,11 @@ char *strcpy(char* dst,const char* src) {
   dst[i] = '\0';
 
   return dst;
-  /*
-  
-  else{
-    char* res = dst;
-    while(*src != '\0'){
-      *dst++ = *src++;
-    }
-    *dst = '\0';
-    return res;
-  }
-  */
 }
 
 char* strncpy(char* dst, const char* src, size_t n) {
+  if(dst == NULL || src == NULL)
+    return NULL;
   size_t i;
   for (i = 0; i < n && src[i] != '\0'; i++)
     dst[i] = src[i];
@@ -42,27 +33,11 @@ char* strncpy(char* dst, const char* src, size_t n) {
     dst[i] = '\0';
 
   return dst;
-  /*
-  if(dst == NULL || src == NULL){
-    return NULL;
-  }
-  else{
-    char* res = dst;
-    size_t num = 1;
-    while(*src != '\0' && num <= n){
-      *dst++ = *src++;
-      num++;
-    }
-    while(num <= n){
-      *dst++ = '\0';
-      num++;
-    }
-    return res;
-  }
-  */
 }
 
 char* strcat(char* dst, const char* src) {
+  if (dst == NULL) return NULL;
+  if (src == NULL) return dst;
   size_t dst_len = strlen(dst);
   size_t i;
 
@@ -71,36 +46,16 @@ char* strcat(char* dst, const char* src) {
   dst[dst_len + i] = '\0';
 
   return dst;
-  /*
-  if(dst == NULL){
-    return NULL;
-  }
-  else if(src == NULL){
-    return dst;
-  }
-  else{
-    char* res = dst;
-    while(*dst != '\0'){
-      dst++;
-    }
-    while(*src != '\0'){
-      *dst++ = *src++;
-    }
-    *dst = '\0';
-    return res;
-  }
-  */
 }
 
 int strcmp(const char* s1, const char* s2) {
   assert((s1 != NULL) && (s2 != NULL));
-  while (*s1 == *s2){
+  while (*s1++ == *s2++){
     if (*s1 == '\0') return 0;
-    s1++;
-    s2++;
   }
-  if (*s1 > *s2) return 1;
-  else return -1;
+  return *(unsigned char*)s1 - *(unsigned char*)s2;
+  //if (*s1 > *s2) return 1;
+  //else return -1;
 }
 
 int strncmp(const char* s1, const char* s2, size_t n) {

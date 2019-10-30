@@ -3,7 +3,7 @@
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
 size_t strlen(const char *s) {
-  assert(s != NULL);
+  //assert(s != NULL);
   size_t num = 0;
   while(*s != '\0'){
     s++;
@@ -66,7 +66,7 @@ char* strcat(char* dst, const char* src) {
 }
 
 int strcmp(const char* s1, const char* s2) {
-  assert((s1 != NULL) && (s2 != NULL));
+  //assert((s1 != NULL) && (s2 != NULL));
   while(*s1 == *s2){
     if(*s1 == '\0') return 0;
     s1++;
@@ -76,7 +76,7 @@ int strcmp(const char* s1, const char* s2) {
 }
 
 int strncmp(const char* s1, const char* s2, size_t n) {
-  assert((s1 != NULL) && (s2 != NULL));
+  //assert((s1 != NULL) && (s2 != NULL));
   size_t num = 1;
   while((*s1 == *s2) && (num <= n)){
     if(*s1 == '\0') return 0;
@@ -100,7 +100,7 @@ void* memset(void* v,int c,size_t n) {
 }
 
 void* memcpy(void* out, const void* in, size_t n) {
-  assert((out != NULL) && (in != NULL));
+  //assert((out != NULL) && (in != NULL));
   char* c_out = (char*)out;
   char* c_in = (char*)in;
   size_t num = 1;
@@ -112,7 +112,7 @@ void* memcpy(void* out, const void* in, size_t n) {
 }
 
 int memcmp(const void* s1, const void* s2, size_t n){
-  assert((s1 != NULL) && (s2 != NULL));
+  //assert((s1 != NULL) && (s2 != NULL));
   char* c_s1 = (char*)s1;
   char* c_s2 = (char*)s2;
   while(*c_s1 == *c_s2){

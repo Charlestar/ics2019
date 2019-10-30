@@ -13,8 +13,9 @@ size_t strlen(const char *s) {
 }
 
 char *strcpy(char* dst,const char* src) {
-  if(dst == NULL || src == NULL)
-    return NULL;
+  assert(dst != NULL && src != NULL);
+  //if(dst == NULL || src == NULL)
+  //  return NULL;
   size_t i;
   for (i = 0; src[i] != '\0'; i++)
     dst[i] = src[i];
@@ -24,8 +25,9 @@ char *strcpy(char* dst,const char* src) {
 }
 
 char* strncpy(char* dst, const char* src, size_t n) {
-  if(dst == NULL || src == NULL)
-    return NULL;
+  assert(dst != NULL && src != NULL && n >= 0);
+  //if(dst == NULL || src == NULL)
+  //  return NULL;
   size_t i;
   for (i = 0; i < n && src[i] != '\0'; i++)
     dst[i] = src[i];
@@ -69,7 +71,8 @@ int strncmp(const char* s1, const char* s2, size_t n) {
 }
 
 void* memset(void* v,int c,size_t n) {
-  if (v == NULL || n < 0) return NULL;
+  assert((v != NULL) && (n >= 0));
+  //if (v == NULL || n < 0) return NULL;
   char *_v = (char*)v;
   for(; n > 0; n--)
     *_v++ = c;

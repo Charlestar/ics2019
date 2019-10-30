@@ -87,18 +87,16 @@ void* memcpy(void* out, const void* in, size_t n) {
 }
 
 int memcmp(const void* s1, const void* s2, size_t n){
-  //assert((s1 != NULL) && (s2 != NULL));
+  assert((s1 != NULL) && (s2 != NULL));
   char* c_s1 = (char*)s1;
   char* c_s2 = (char*)s2;
-  size_t num = 1;
-  while(*c_s1 == *c_s2 && num <= n){
-    if(*c_s1 == '\0') return 0;
-    c_s1++;
-    c_s2++;
-    num++;
+  size_t i;
+  for (i = 0; i < n && c_s1[i] == c_s2[i]; i++){
+    if (c_s1[i] == '\0') return 0;
   }
-  if (num > n) return 0;
-  return *(unsigned char*)c_s1 - *(unsigned char*)c_s2;
+  if (i >= n) return 0;
+  if (c_s1[i] > c_s2[i]) return 1;
+  else return -1;
 }
 
 #endif

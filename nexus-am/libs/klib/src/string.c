@@ -3,7 +3,7 @@
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
 size_t strlen(const char *s) {
-  //assert(s != NULL);
+  if(s == NULL) return -1;
   size_t num = 0;
   while(*s != '\0'){
     s++;
@@ -72,7 +72,9 @@ int strcmp(const char* s1, const char* s2) {
     s1++;
     s2++;
   }
-  return *(unsigned char*)s1 - *(unsigned char*)s2;
+  int res = *(unsigned char*)s1 - *(unsigned char*)s2;
+  if (res < 0) return -1;
+  else return 1;
 }
 
 int strncmp(const char* s1, const char* s2, size_t n) {

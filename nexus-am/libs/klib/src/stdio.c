@@ -40,9 +40,9 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
 
 int sprintf(char *out, const char *fmt, ...) {
   va_list arg;
-  int val, cnum = 0;
+  int val, cnum = 0, i = 0;
   char buf[32];
-  char *s = NULL, *lsb = buf, *msb = buf;
+  char *s = NULL;
   char *res = out;
 
   va_start(arg, fmt);
@@ -58,15 +58,13 @@ int sprintf(char *out, const char *fmt, ...) {
                 }
                 break;
         case 'd':
-        case 'i':
                 val = va_arg(arg, int);
                 while(val != 0){
-                  *msb = '0' + (val % 10);
+                  buf[i++] = '0' + (val % 10);
                   val /= 10;
-                  msb++;
                 }
-                while(msb != lsb){
-                  *out++ = *msb--;
+                while(i != 0){
+                  *out++ = buf[i--];
                   cnum++;
                 }
                 break;

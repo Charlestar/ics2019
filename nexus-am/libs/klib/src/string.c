@@ -53,38 +53,24 @@ int strcmp(const char* s1, const char* s2) {
   while (*s1++ == *s2++){
     if (*s1 == '\0') return 0;
   }
-  
   if (*s1 > *s2) return 1;
   else return -1;
 }
 
 int strncmp(const char* s1, const char* s2, size_t n) {
-  //assert((s1 != NULL) && (s2 != NULL));
-  size_t num = 1;
-  while((*s1 == *s2) && (num <= n)){
-    if(*s1 == '\0') return 0;
-    s1++;
-    s2++;
-    num++;
+  assert((s1 != NULL) && (s2 != NULL));
+  size_t i;
+  for (i = 0; i < n && s1[i] == s2[i]; i++){
+    if (s1[i] == '\0') return 0;
   }
-  if (num > n) return 0;
-  return *(unsigned char*)s1 - *(unsigned char*)s2;
+  if (i >= n) return 0;
+  if (s1[i] > s2[i]) return 1;
+  else return -1;
 }
 
 void* memset(void* v,int c,size_t n) {
-  /*
   if (v == NULL || n < 0) return NULL;
-  char* c_v = (char*)v;
-  size_t num = 1;
-  while(num <= n){
-    _putc(*c_v);
-    *c_v++ = (char)c;
-    num++;
-  }
-  return v;
-  */
   char *_v = (char*)v;
-  assert (*_v != '\0');
   for(; n > 0; n--)
     *_v++ = c;
   return v;

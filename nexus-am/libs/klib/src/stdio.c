@@ -51,10 +51,8 @@ int sprintf(char *out, const char *fmt, ...) {
       switch(*fmt){
         case 's':
                 s = va_arg(arg, char *);
-                while (*s != '\0'){
-                  *out++ = *s++;
-                  cnum++;
-                }
+                while (*s != '\0')
+                  out[cnum++] = *s++;
                 break;
         case 'd':
                 val = va_arg(arg, int);
@@ -62,21 +60,19 @@ int sprintf(char *out, const char *fmt, ...) {
                   buf[i++] = '0' + (val % 10);
                   val /= 10;
                 }
-                while(i != 0){
-                  *out++ = buf[i--];
-                  cnum++;
-                }
+                i--;
+                while(i != 0)
+                  out[cnum++] = buf[i--];
+                out[cnum++] = buf[0];
                 break;
         default: return -1;
       }
     }
-    else{
-      *out++ = *fmt;
-      cnum++;
-    }
+    else
+      out[cnum++] = *fmt;
     fmt++;
   }
-  //*out = '\0';
+  out[cnum] = '\0';
   va_end(arg);
   return cnum;
 }

@@ -43,7 +43,6 @@ int sprintf(char *out, const char *fmt, ...) {
   int val, cnum = 0, i = 0;
   char buf[32];
   char *s = NULL;
-  char *res = out;
 
   va_start(arg, fmt);
   while (*fmt != '\0'){
@@ -78,7 +77,6 @@ int sprintf(char *out, const char *fmt, ...) {
     fmt++;
   }
   *out = '\0';
-  out = res;
   va_end(arg);
   return cnum;
 }

@@ -13,6 +13,13 @@ size_t strlen(const char *s) {
 }
 
 char *strcpy(char* dst,const char* src) {
+  size_t i;
+  for (i = 0; src[i] != '\0'; i++)
+    dst[i] = src[i];
+  dst[i] = '\0';
+  
+  return dst;
+  /*
   if(dst == NULL || src == NULL){
     return NULL;
   }
@@ -24,9 +31,18 @@ char *strcpy(char* dst,const char* src) {
     *dst = '\0';
     return res;
   }
+  */
 }
 
 char* strncpy(char* dst, const char* src, size_t n) {
+  size_t i;
+  for (i = 0; i < n && src[i] != '\0'; i++)
+    dst[i] = src[i];
+  for (; i < n; i++)
+    dst[i] = '\0';
+
+  return dst;
+  /*
   if(dst == NULL || src == NULL){
     return NULL;
   }
@@ -43,6 +59,7 @@ char* strncpy(char* dst, const char* src, size_t n) {
     }
     return res;
   }
+  */
 }
 
 char* strcat(char* dst, const char* src) {

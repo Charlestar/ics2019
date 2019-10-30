@@ -13,6 +13,8 @@ size_t strlen(const char *s) {
 }
 
 char *strcpy(char* dst,const char* src) {
+  if(dst == NULL || src == NULL)
+    return NULL;
   size_t i;
   for (i = 0; src[i] != '\0'; i++)
     dst[i] = src[i];
@@ -20,9 +22,7 @@ char *strcpy(char* dst,const char* src) {
 
   return dst;
   /*
-  if(dst == NULL || src == NULL){
-    return NULL;
-  }
+  
   else{
     char* res = dst;
     while(*src != '\0'){

@@ -57,13 +57,11 @@ int sprintf(char *out, const char *fmt, ...) {
         case 'd':
                 val = va_arg(arg, int);
                 while(val != 0){
-                  buf[i++] = '0' + (val % 10);
+                  buf[++i] = '0' + (val % 10);
                   val /= 10;
                 }
-                i--;
                 while(i != 0)
                   out[cnum++] = buf[i--];
-                out[cnum++] = buf[0];
                 break;
         default: return -1;
       }

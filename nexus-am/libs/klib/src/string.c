@@ -58,9 +58,7 @@ char* strcat(char* dst, const char* src) {
       dst++;
     }
     while(*src != '\0'){
-      *dst = *src;
-      dst++;
-      src++;
+      *dst++ = *src++;
     }
     *dst = '\0';
     return res;
@@ -74,7 +72,7 @@ int strcmp(const char* s1, const char* s2) {
     s1++;
     s2++;
   }
-  return (int)*s1 - (int)*s2;
+  return *(unsigned char*)s1 - *(unsigned char*)s2;
 }
 
 int strncmp(const char* s1, const char* s2, size_t n) {
@@ -87,7 +85,7 @@ int strncmp(const char* s1, const char* s2, size_t n) {
     num++;
   }
   if (num > n) return 0;
-  return (int)*s1 - (int)*s2;
+  return *(unsigned char*)s1 - *(unsigned char*)s2;
 }
 
 void* memset(void* v,int c,size_t n) {
@@ -95,8 +93,7 @@ void* memset(void* v,int c,size_t n) {
   char* c_v = (char*)v;
   size_t num = 1;
   while(num <= n){
-    *c_v = c;
-    c_v++;
+    *c_v++ = c;
     num++;
   }
   return v;
@@ -108,9 +105,7 @@ void* memcpy(void* out, const void* in, size_t n) {
   char* c_in = (char*)in;
   size_t num = 1;
   while(num <= n){
-    *c_out = *c_in;
-    c_out++;
-    c_in++;
+    *c_out++ = *c_in++;
     num++;
   }
   return out;
@@ -125,7 +120,7 @@ int memcmp(const void* s1, const void* s2, size_t n){
     c_s1++;
     c_s2++;
   }
-  return (int)*c_s1 - (int)*c_s2;
+  return *(unsigned char*)c_s1 - *(unsigned char*)c_s2;
 }
 
 #endif

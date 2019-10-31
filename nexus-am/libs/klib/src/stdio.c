@@ -5,9 +5,9 @@
 
 int printf(const char *fmt, ...) {
   va_list arg;
-  char buf[1024];//may be overflow
+  char buf[65536];//may be overflow
   va_start(arg, fmt);
-  
+
   int cnum = vsprintf(buf, fmt, arg);
   for (int i = 0; buf[i] != '\0'; i++)
     _putc(buf[i]);

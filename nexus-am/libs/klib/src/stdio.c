@@ -50,7 +50,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
     fmt++;
   }
   out[cnum] = '\0';
-  //va_end(ap);
+  va_end(ap);
   return cnum;
 }
 

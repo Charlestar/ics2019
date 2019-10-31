@@ -5,13 +5,13 @@
 
 int printf(const char *fmt, ...) {
   va_list arg;
-  char buf[100];//may be overflow
+  char buf[1000];//may be overflow
   char* out = buf;
 
   va_start(arg, fmt);
   int cnum = vsprintf(out, fmt, arg);
-  for (int i = 0; out[i] != '\0'; i++)
-    _putc(out[i]);
+  for (int i = 0; buf[i] != '\0'; i++)
+    _putc(buf[i]);
   va_end(arg);
   return cnum;
 }

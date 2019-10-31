@@ -10,8 +10,7 @@ int printf(const char *fmt, ...) {
 
   va_start(arg, fmt);
   int cnum = vsprintf(out, fmt, arg);
-  int i;
-  for (i = 0; out[i] != '\0'; i++)
+  for (int i = 0; out[i] != '\0'; i++)
     _putc(out[i]);
   va_end(arg);
   return cnum;

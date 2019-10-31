@@ -4,7 +4,8 @@
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
 int printf(const char *fmt, ...) {
-  char* out = NULL;
+  char buf[100];
+  char* out = buf;
   int res;
   res = sprintf(out, fmt);
   int i;

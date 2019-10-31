@@ -8,7 +8,7 @@ size_t __am_timer_read(uintptr_t reg, void *buf, size_t size) {
   switch (reg) {
     case _DEVREG_TIMER_UPTIME: {
       _DEV_TIMER_UPTIME_t *uptime = (_DEV_TIMER_UPTIME_t *)buf;
-      if(uptime->lo == 0xffffffff)
+      if(uptime->lo == 0xffffffffu)
         uptime->hi += 1;
       uptime->lo = inl(RTC_ADDR) - initime.lo;
       return sizeof(_DEV_TIMER_UPTIME_t);

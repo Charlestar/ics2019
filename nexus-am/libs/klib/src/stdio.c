@@ -67,12 +67,14 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
                   more = 0;
                   break;
         case 'd': val = va_arg(ap, int);
+                  if ((val == 0) && (minwidth == 0)) minwidth = 1;//if the addition is SPACE, there will be bug
                   num2str(val, 10, out, &cnum, minwidth, addition);
                   minwidth = addition = more = 0;
                   break;
         case 'x': val = va_arg(ap, int);
                   if(prefix == 1)
                     addout(out, &cnum, "0x");
+                  if ((val == 0) && (minwidth == 0)) minwidth = 1;/////////
                   num2str(val, 16, out, &cnum, minwidth, addition);
                   prefix = 0;
                   minwidth = addition = more = 0;

@@ -49,7 +49,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
     fmt++;
   }
   out[cnum] = '\0';
-  va_end(ap);
+  //va_end(ap);
   return cnum;
 }
 
@@ -58,7 +58,7 @@ int sprintf(char *out, const char *fmt, ...) {
   va_start(arg, fmt);
   int cnum = 0;
   cnum = vsprintf(out, fmt, arg);
-  //va_end(arg);
+  va_end(arg);
   return cnum;
 }
 

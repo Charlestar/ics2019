@@ -3,19 +3,6 @@
 
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
-int printf(const char *fmt, ...) {
-  va_list arg;
-  char buf[65536];//may be overflow
-  va_start(arg, fmt);
-
-  int cnum = vsprintf(buf, fmt, arg);
-  for (int i = 0; buf[i] != '\0'; i++)
-    _putc(buf[i]);
-  
-  va_end(arg);
-  return cnum;
-}
-
 void addout(char *out, int *cnum, char* s){
   while (*s != '\0')
     out[(*cnum)++] = *s++;
@@ -104,43 +91,28 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
     fmt++;
   }
   out[cnum] = '\0';
-  return cnum;
-  /*
-  while (*fmt != '\0'){
-    switch(*fmt){
-      case '%':{
-        fmt++;
-        switch(*fmt){
-          case 's':{
-            s = va_arg(ap, char*);
-            while (*s != '\0')
-              out[cnum++] = *s++;
-            break;
-          }
-          case 'd':{
-            val = va_arg(ap, int);
-            num2str(val, 10, out, &cnum);
-            break;
-          }
-          default: out[cnum++] = *fmt;
-        }
-        break;
-      }
-      default: out[cnum++] = *fmt;
-    }
-    fmt++;
-  }
-  out[cnum] = '\0';
   va_end(ap);
   return cnum;
-  */
 }
+
+int printf(const char *fmt, ...) {
+  va_list arg;
+  char buf[65536];//may be overflow
+  va_start(arg, fmt);
+
+  int cnum = vsprintf(buf, fmt, arg);
+  for (int i = 0; buf[i] != '\0'; i++)
+    _putc(buf[i]);
+  
+  va_end(arg);
+  return cnum;
+}
+
 //我应该在哪va_end()?
 int sprintf(char *out, const char *fmt, ...) {
   va_list arg;
   va_start(arg, fmt);
-  int cnum = 0;
-  cnum = vsprintf(out, fmt, arg);
+  int cnum = vsprintf(out, fmt, arg);
   va_end(arg);
   return cnum;
 }

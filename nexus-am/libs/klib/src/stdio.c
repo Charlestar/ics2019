@@ -15,13 +15,25 @@ int printf(const char *fmt, ...) {
   va_end(arg);
   return cnum;
 }
+
+void addout(char *out, int *cnum, char* s){
+  while (*s != '\0')
+    out[(*cnum)++] = *s++;
+}
 //符号需要在外面进行处理，这里只传递进绝对值
-char* num2str(int val, int base, char* out, int* cnum){
+char* num2str(int val, int base, char* out, int* cnum, int minwidth, int addition){
   char buf[32];
   int i = 0;
   while (val != 0){
-    buf[++i] = '0' + (val % base);
+    int temp = val % base;
+    if (temp > 9) buf[++i] = 'a' + temp % 10;
+    else buf[++i] = '0' + temp;
     val /= base;
+  }
+  for (int j = i; j < minwidth; j++){
+    if (addition == 0) out[(*cnum)++] = ' ';
+    else if (addition == 1) out[(*cnum)++] = '0';
+    else assert(0);
   }
   while (i != 0)
     out[(*cnum)++] = buf[i--];
@@ -29,10 +41,71 @@ char* num2str(int val, int base, char* out, int* cnum){
 }
 
 int vsprintf(char *out, const char *fmt, va_list ap) {
-  int val, cnum = 0; //i = 0;
-  //char num_buf[32];
-  char *s = NULL;
+  int val, cnum = 0;
+  unsigned uval;
+  char *s = NULL, c;
 
+  int more = 0;//为0表示这不是标准格式控制，否则要进行识别
+  int minwidth = 0;
+  int addition = 0, prefix = 0;//some flags
+  enum{SPACE = 0, ZERO};//默认添加空格
+
+  while (*fmt != '\0'){
+    if (more == 0){
+      if (*fmt != '%')
+        out[cnum++] = *fmt;
+      else
+        more = 1;
+    }
+    else{
+      switch(*fmt){
+        case ' ': addition = SPACE; break;
+        case '0': if(addition == 1)
+                    minwidth *= 10;
+                  else
+                    addition = ZERO;
+                  break;
+        case '#': prefix = 1; break;
+        //change the more to 0
+        case '%': out[cnum++] = '%';
+                  more = 0;
+                  break;
+        //type
+        case 'c': c = va_arg(ap, int);
+                  out[cnum++] = c;
+                  more = 0;
+                  break;
+        case 's': s = va_arg(ap, char*);
+                  addout(out, &cnum, s);
+                  more = 0;
+                  break;
+        case 'd': val = va_arg(ap, int);
+                  num2str(val, 10, out, &cnum, minwidth, addition);
+                  minwidth = addition = more = 0;
+                  break;
+        case 'x': val = va_arg(ap, int);
+                  if(prefix == 1)
+                    addout(out, &cnum, "0x");
+                  num2str(val, 16, out, &cnum, minwidth, addition);
+                  prefix = 0;
+                  minwidth = addition = more = 0;
+                  break;
+        case 'u': uval = va_arg(ap, unsigned);
+                  num2str(uval, 10, out, &cnum, minwidth, addition);
+                  minwidth = addition = more = 0;
+                  break;
+        default:  if (*fmt >= '1' && *fmt <= '9'){
+                    minwidth = minwidth * 10 + *fmt -'0';
+                    break;
+                  }
+                  assert(0);
+      }
+      fmt++;
+    }
+  }
+  out[cnum] = '\0';
+  return cnum;
+  /*
   while (*fmt != '\0'){
     switch(*fmt){
       case '%':{
@@ -44,18 +117,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
               out[cnum++] = *s++;
             break;
           }
-          case 'i':
           case 'd':{
-            /*
-            val = va_arg(ap, int);
-            while (val != 0){
-              num_buf[++i] = '0' + (val % 10);
-              val /= 10;
-            }
-            while (i != 0)
-              out[cnum++] = num_buf[i--];
-            break;
-            */
             val = va_arg(ap, int);
             num2str(val, 10, out, &cnum);
             break;
@@ -71,6 +133,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
   out[cnum] = '\0';
   va_end(ap);
   return cnum;
+  */
 }
 //我应该在哪va_end()?
 int sprintf(char *out, const char *fmt, ...) {

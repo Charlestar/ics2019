@@ -35,7 +35,7 @@ char* num2str(int val, int base, char* out, int* cnum, int minwidth, int additio
     else if (addition == 1) out[(*cnum)++] = '0';
     else assert(0);
   }
-  while (i != 0)
+  while (i > 0)
     out[(*cnum)++] = buf[i--];
   return out;
 }
@@ -100,8 +100,8 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
                   }
                   assert(0);
       }
-      fmt++;
     }
+    fmt++;
   }
   out[cnum] = '\0';
   return cnum;

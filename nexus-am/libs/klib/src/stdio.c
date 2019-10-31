@@ -15,10 +15,22 @@ int printf(const char *fmt, ...) {
   va_end(arg);
   return cnum;
 }
+//符号需要在外面进行处理，这里只传递进绝对值
+char* num2str(int val, int base, char* out, int* cnum){
+  char buf[32];
+  int i = 0;
+  while (val != 0){
+    buf[++i] = '0' + (val % base);
+    val /= base;
+  }
+  while (i != 0)
+    out[*cnum++] = buf[i--];
+  return out;
+}
 
 int vsprintf(char *out, const char *fmt, va_list ap) {
-  int val, cnum = 0, i = 0;
-  char num_buf[32];
+  int val, cnum = 0; //i = 0;
+  //char num_buf[32];
   char *s = NULL;
 
   while (*fmt != '\0'){
@@ -34,6 +46,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
           }
           case 'i':
           case 'd':{
+            /*
             val = va_arg(ap, int);
             while (val != 0){
               num_buf[++i] = '0' + (val % 10);
@@ -41,6 +54,10 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
             }
             while (i != 0)
               out[cnum++] = num_buf[i--];
+            break;
+            */
+            val = va_arg(ap, int);
+            num2str(val, 10, out, &cnum);
             break;
           }
           default: out[cnum++] = *fmt;

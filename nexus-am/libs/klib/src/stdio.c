@@ -43,6 +43,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
           }
           default: return -1;
         }
+        break;
       }
       default: out[cnum++] = *fmt;
     }

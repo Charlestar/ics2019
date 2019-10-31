@@ -15,42 +15,49 @@ int printf(const char *fmt, ...) {
 }
 
 int vsprintf(char *out, const char *fmt, va_list ap) {
-  return 0;
+  int val, cnum = 0, i = 0;
+  char num_buf[32];
+  char *s = NULL;
+
+  while (*fmt != '\0'){
+    switch(*fmt){
+      case '%':{
+        fmt++;
+        switch(*fmt){
+          case 's':{
+            s = va_arg(ap, char*);
+            while (*s != '\0')
+              out[cnum++] = *s++;
+            break;
+          }
+          case 'i':
+          case 'd':{
+            val = va_arg(ap, int);
+            while (val != 0){
+              num_buf[++i] = '0' + (val % 10);
+              val /= 10;
+            }
+            while (i != 0)
+              out[cnum++] = num_buf[i--];
+            break;
+          }
+          default: return -1;
+        }
+      }
+      default: out[cnum++] = *fmt;
+    }
+    fmt++;
+  }
+  out[cnum] = '\0';
+  va_end(ap);
+  return cnum;
 }
 
 int sprintf(char *out, const char *fmt, ...) {
   va_list arg;
-  int val, cnum = 0, i = 0;
-  char buf[32];
-  char *s = NULL;
-
   va_start(arg, fmt);
-  while (*fmt != '\0'){
-    if (*fmt == '%'){
-      fmt++;
-      switch(*fmt){
-        case 's':
-                s = va_arg(arg, char *);
-                while (*s != '\0')
-                  out[cnum++] = *s++;
-                break;
-        case 'd':
-                val = va_arg(arg, int);
-                while(val != 0){
-                  buf[++i] = '0' + (val % 10);
-                  val /= 10;
-                }
-                while(i != 0)
-                  out[cnum++] = buf[i--];
-                break;
-        default: return -1;
-      }
-    }
-    else
-      out[cnum++] = *fmt;
-    fmt++;
-  }
-  out[cnum] = '\0';
+  int cnum = 0;
+  cnum = vsprintf(out, fmt, arg);
   va_end(arg);
   return cnum;
 }

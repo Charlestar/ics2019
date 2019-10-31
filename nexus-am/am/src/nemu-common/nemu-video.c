@@ -5,13 +5,15 @@
 extern int screen_width();
 extern int screen_height();
 extern void draw_sync();
+#define W 400
+#define H 300
 
 size_t __am_video_read(uintptr_t reg, void *buf, size_t size) {
   switch (reg) {
     case _DEVREG_VIDEO_INFO: {
       _DEV_VIDEO_INFO_t *info = (_DEV_VIDEO_INFO_t *)buf;
-      info->width = inw(SCREEN_ADDR);
-      info->height = inw(SCREEN_ADDR+2);
+      info->width = W;//inw(SCREEN_ADDR);
+      info->height = H;//inw(SCREEN_ADDR+2);
       return sizeof(_DEV_VIDEO_INFO_t);
     }
   }

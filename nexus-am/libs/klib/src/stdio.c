@@ -4,7 +4,16 @@
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
 int printf(const char *fmt, ...) {
-  va_list arg;
+  char buf[100];
+  char* out = buf;
+  int res;
+  res = sprintf(out, fmt);
+  int i;
+  for (i = 0; out[i] != '\0'; i++)
+    _putc(out[i]);
+ return res;
+ /*
+ va_list arg;
   char buf[100];//may be overflow
   char* out = buf;
 
@@ -15,6 +24,7 @@ int printf(const char *fmt, ...) {
     _putc(out[i]);
   va_end(arg);
   return cnum;
+  */
 }
 
 int vsprintf(char *out, const char *fmt, va_list ap) {

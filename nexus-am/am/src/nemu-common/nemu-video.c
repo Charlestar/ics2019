@@ -31,13 +31,13 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
       int cp_bytes = sizeof(uint32_t) * min(w, W - x);
       for (int j = 0; j < h && y + j < H; j ++) {
         for (int t = 0; t < cp_bytes; t++){
-          outl(SYNC_ADDR + (y + j) * W + x + t, pixels[t]);
+          outl(FB_ADDR + (y + j) * W + x + t, pixels[t]);
         }
         pixels += w;
       }
       
       if (ctl->sync) {
-        //outl(SYNC_ADDR, 0);
+        outl(SYNC_ADDR, 0);
       }
       return size;
     }

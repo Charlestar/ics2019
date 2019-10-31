@@ -25,9 +25,10 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
       _DEV_VIDEO_FBCTL_t *ctl = (_DEV_VIDEO_FBCTL_t *)buf;
       
       int W = inw(SCREEN_ADDR);
-      int H = inw(SCREEN_ADDR + 2);
+      //int H = inw(SCREEN_ADDR + 2);
       int x = ctl->x, y = ctl->y, w = ctl->w, h = ctl->h;
       uint32_t *pixels = ctl->pixels;
+      /*
       int cp_bytes = sizeof(uint32_t) * min(w, W - x);
       for (int j = 0; j < h && y + j < H; j ++) {
         for (int t = 0; t < cp_bytes; t++){
@@ -35,7 +36,11 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
         }
         pixels += w;
       }
-      
+      */
+      for (int r = y; r < y + h; r++)
+        for (int c = x; c < x + w; c++)
+          outl(FB_ADDR + c + r * W, pixels[(r-y)*w+(c-x)]);
+
       if (ctl->sync) {
         outl(SYNC_ADDR, 0);
       }

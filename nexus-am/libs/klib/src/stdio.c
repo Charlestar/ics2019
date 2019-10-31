@@ -24,7 +24,7 @@ char* num2str(int val, int base, char* out, int* cnum){
     val /= base;
   }
   while (i != 0)
-    out[*cnum++] = buf[i--];
+    out[(*cnum)++] = buf[i--];
   return out;
 }
 

@@ -11,7 +11,7 @@ size_t __am_input_read(uintptr_t reg, void *buf, size_t size) {
       //kbd->keydown = 0;
       //kbd->keycode = _KEY_NONE;
       kbd->keycode = inb(KBD_ADDR);
-      kbd->keydown = (kbd->keycode & KEYDOWN_MASK ? 1 : 0);
+      kbd->keydown = (kbd->keycode & 0xffff) == KEYDOWN_MASK ? 1 : 0;
 
       return sizeof(_DEV_INPUT_KBD_t);
     }

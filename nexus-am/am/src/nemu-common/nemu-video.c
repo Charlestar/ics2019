@@ -34,7 +34,7 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
       for (int i = y; i < h; i ++){
         int offset = i * h;
         for (int j = x; j < w; j ++){
-          pixels[j] = inl(FB_ADDR + offset + j);
+          pixels[j] = inl(FB_ADDR + offset + j) >> 8;
         }
         pixels += w;
       }

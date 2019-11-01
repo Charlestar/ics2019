@@ -24,9 +24,11 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
     case _DEVREG_VIDEO_FBCTL: {
       _DEV_VIDEO_FBCTL_t *ctl = (_DEV_VIDEO_FBCTL_t *)buf;
       
-      //int W = inw(SCREEN_ADDR);
-      //int H = inw(SCREEN_ADDR + 2);
-      int x = ctl->x, y = ctl->y, w = ctl->w, h = ctl->h;
+      int W = inw(SCREEN_ADDR);
+      int H = inw(SCREEN_ADDR + 2);
+      int x = ctl->x, y = ctl->y;
+      //w = ctl->w, h = ctl->h;
+      int w = min(ctl->w, W), h = min(ctl->h, H);
       //int x = 0, y = 0, w = 400, h = 300;
       uint32_t *pixels = ctl->pixels;
       // uint32_t *fb = &FB_ADDR;
@@ -34,7 +36,8 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
       for (int i = y; i < h; i ++){
         int offset = i * h;
         for (int j = x; j < w; j ++){
-          pixels[j] = inl(FB_ADDR + offset + j) >> 8;
+          outl((FB_ADDR + offset + j), pixels[j]);
+          //pixels[j] = inl(FB_ADDR + offset + j) >> 8;
         }
         pixels += w;
       }

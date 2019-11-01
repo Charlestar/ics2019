@@ -30,6 +30,7 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
 
       int x = ctl->x, y = ctl->y, w = ctl->w, h = ctl->h;
       uint32_t *pixels = ctl->pixels;
+      
       int cp_int = min(w, W - x);
       for (int i = 0; i < h && y + i < H; i ++){
         int offset = (y + i) * W + x;

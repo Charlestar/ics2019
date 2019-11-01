@@ -24,8 +24,8 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
     case _DEVREG_VIDEO_FBCTL: {
       _DEV_VIDEO_FBCTL_t *ctl = (_DEV_VIDEO_FBCTL_t *)buf;
       
-      int W = 400;//inw(SCREEN_ADDR);
-      int H = 300;//inw(SCREEN_ADDR + 2);
+      int W = 300;//inw(SCREEN_ADDR);
+      int H = 400;//inw(SCREEN_ADDR + 2);
       uint32_t *fb = (uint32_t *)(uintptr_t)FB_ADDR;
 
       int x = ctl->x, y = ctl->y, w = ctl->w, h = ctl->h;

@@ -28,13 +28,14 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
       int H = inw(SCREEN_ADDR + 2);
       int x = ctl->x, y = ctl->y;
       //w = ctl->w, h = ctl->h;
-      int w = min(ctl->w, W);// h = min(ctl->h, H);
+      int w = min(ctl->w, W - x);// h = min(ctl->h, H);
       //int x = 0, y = 0, w = 400, h = 300;
       uint32_t *pixels = ctl->pixels;
       // uint32_t *fb = &FB_ADDR;
       for (int i = 0; i < ctl->h && y + i < H; i ++){
         int offset = (y + i) * W + x;
         for (int j = 0; j < w; j ++){
+          
           outl((FB_ADDR + offset + j), pixels[j]);
           //pixels[j] = inl(FB_ADDR + offset + j) >> 8;
         }

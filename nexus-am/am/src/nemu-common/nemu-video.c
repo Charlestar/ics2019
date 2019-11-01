@@ -33,7 +33,7 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
       for (int j = 0; j < h && y + j < H; j ++) {
         for (int t = 0; t < cp_bytes; t++){
           int offset = (y + j) * W + x;
-          outl ((FB_ADDR + offset + t), pixels[t]);
+          *pixels = inl(FB_ADDR + offset + t);
         }
         //  outl(FB_ADDR + (y + j) * W + x + t], pixels[t]);
         //memcpy(fb[(y + j) * W + x], pixels, cp_bytes);

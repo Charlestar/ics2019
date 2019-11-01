@@ -28,7 +28,8 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
       int H = screen_height();
       uint32_t *fb = (uint32_t *)(uintptr_t)FB_ADDR;
 
-      int x = ctl->x, y = ctl->y, w = ctl->w, h = ctl->h;
+      //int x = ctl->x, y = ctl->y, w = ctl->w, h = ctl->h;
+      int x = 0, y = 0, w = 400, h = 300;
       uint32_t *pixels = ctl->pixels;
 
       int cp_int = min(w, W - x);

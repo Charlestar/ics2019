@@ -29,17 +29,12 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
       uint32_t *fb = (uint32_t *)(uintptr_t)FB_ADDR;
 
       int x = ctl->x, y = ctl->y, w = ctl->w, h = ctl->h;
-      //int w = min(ctl->w, W - x);// h = min(ctl->h, H);
-      //int x = 0, y = 0, w = 400, h = 300;
       uint32_t *pixels = ctl->pixels;
-      // uint32_t *fb = &FB_ADDR;
-      int cp = min(w, W - x);
+      int cp_int = min(w, W - x);
       for (int i = 0; i < h && y + i < H; i ++){
         int offset = (y + i) * W + x;
-        for (int j = 0; j < cp; j ++){
+        for (int j = 0; j < cp_int; j ++){
           fb[offset + j] = pixels[j];
-          //outl((FB_ADDR + offset + j), pixels[j]);
-          //pixels[j] = inl(FB_ADDR + offset + j) >> 8;
         }
         pixels += w;
       }

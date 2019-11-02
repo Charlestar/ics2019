@@ -2,7 +2,7 @@
 #include <amdev.h>
 #include <nemu.h>
 
-_DEV_TIMER_UPTIME_t initime;
+uint32_t initime;
 
 size_t __am_timer_read(uintptr_t reg, void *buf, size_t size) {
   switch (reg) {
@@ -10,7 +10,7 @@ size_t __am_timer_read(uintptr_t reg, void *buf, size_t size) {
       _DEV_TIMER_UPTIME_t *uptime = (_DEV_TIMER_UPTIME_t *)buf;
       if(uptime->lo == 0xffffffffu)
         uptime->hi += 1;
-      uptime->lo = inl(RTC_ADDR) - initime.lo;
+      uptime->lo = inl(RTC_ADDR) - initime;
       return sizeof(_DEV_TIMER_UPTIME_t);
     }
     case _DEVREG_TIMER_DATE: {
@@ -28,6 +28,5 @@ size_t __am_timer_read(uintptr_t reg, void *buf, size_t size) {
 }
 
 void __am_timer_init() {
-  initime.hi = 0;
-  initime.lo = inl(RTC_ADDR);
+  initime = inl(RTC_ADDR);
 }

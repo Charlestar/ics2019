@@ -124,11 +124,15 @@ int snprintf(char *out, size_t n, const char *fmt, ...) {
   va_start(arg, fmt);
 
   int cnum = vsprintf(buf, fmt, arg); // excluding the null byte
-  int i;
-  for(i = 0; i < n - 1; i++){
-    out[i] = buf[i];
+  if(cnum < n){
+    for(int i = 0; i <= cnum; i++) out[i] = buf[i];
   }
-  out[i] = '\0';
+  else {
+    int i;
+    for(i = 0; i < n - 1; i++) out[i] = buf[i];
+    out[i] = '\0';
+  }
+  
   va_end(arg);
   return cnum;
 }

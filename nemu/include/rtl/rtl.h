@@ -163,7 +163,7 @@ static inline void rtl_msb(rtlreg_t* dest, const rtlreg_t* src1, int width) {
   rtl_shri(dest, &t0, 8*width-1);
 }
 
-static inline void rtl_mux(rtlreg_t* dest, const rtlreg_t* cond, const rtlreg_t* src1, const rtlreg_t* src2) {
+void rtl_mux(rtlreg_t* dest, const rtlreg_t* cond, const rtlreg_t* src1, const rtlreg_t* src2) {
   // dest <- (cond ? src1 : src2)
   rtl_setrelopi(RELOP_EQ, &t0, cond, 0x0);
   if(t0) *dest = *src1;

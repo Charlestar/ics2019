@@ -2,6 +2,7 @@
 
 CPU_state cpu;
 
+// I can add more if necessary
 rtlreg_t s0, s1, t0, t1, ir;
 
 /* shared by all helper functions */

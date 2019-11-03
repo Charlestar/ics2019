@@ -132,12 +132,23 @@ void interpret_rtl_exit(int state, vaddr_t halt_pc, uint32_t halt_ret);
 
 static inline void rtl_not(rtlreg_t *dest, const rtlreg_t* src1) {
   // dest <- ~src1
-  TODO();
+  *dest = ~(*src1);
 }
 
+/**************there may be some bugs****************************/
 static inline void rtl_sext(rtlreg_t* dest, const rtlreg_t* src1, int width) {
   // dest <- signext(src1[(width * 8 - 1) .. 0])
-  TODO();
+  /*
+  rtl_andi(&t0, src1, 0xffffffffu >> (8*(4-width)));
+  if((t0 >> (8*width-1)) == 0x1) rtl_ori(dest, &t0, 0xffffffffu << 8*width);
+  else rtl_mv(dest, &t0);
+  */
+  assert(width == 1 || width == 2 || width == 4);
+  switch(width){
+    case 1 : *dest = (int32_t)((int8_t)(*src1&0xff)); break;
+    case 2 : *dest = (int32_t)((int16_t)(*src1&0xffff)); break;
+    default : *dest = (int32_t) *src1;
+  }
 }
 
 static inline void rtl_setrelopi(uint32_t relop, rtlreg_t *dest,
@@ -148,12 +159,15 @@ static inline void rtl_setrelopi(uint32_t relop, rtlreg_t *dest,
 
 static inline void rtl_msb(rtlreg_t* dest, const rtlreg_t* src1, int width) {
   // dest <- src1[width * 8 - 1]
-  TODO();
+  rtl_andi(&t0, src1, 0xffffffffu >> (8*(4-width)));
+  rtl_shri(dest, &t0, 8*width-1);
 }
 
 static inline void rtl_mux(rtlreg_t* dest, const rtlreg_t* cond, const rtlreg_t* src1, const rtlreg_t* src2) {
   // dest <- (cond ? src1 : src2)
-  TODO();
+  rtl_setrelopi(RELOP_EQ, &t0, cond, 0x0);
+  if(t0) *dest = *src1;
+  else *dest = *src2;
 }
 
 #include "isa/rtl.h"

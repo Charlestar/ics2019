@@ -2,45 +2,74 @@
 #include "cc.h"
 
 make_EHelper(test) {
-  TODO();
+  rtl_and(&s0, &id_dest->val, &id_src->val);
+  rtl_update_ZFSF(&s0, id_dest->width);
+
+  rtl_xor(&s0, &s0, &s0);
+  rtl_set_CF(&s0);
+  rtl_set_OF(&s0);
 
   print_asm_template2(test);
 }
 
 make_EHelper(and) {
-  TODO();
+  rtl_and(&s0, &id_dest->val, &id_src->val);
+  operand_write(id_dest, &s0);
+
+  rtl_update_ZFSF(&s0, id_dest->width);
+  rtl_xor(&s0, &s0, &s0);
+  rtl_set_CF(&s0);
+  rtl_set_OF(&s0);
 
   print_asm_template2(and);
 }
 
 make_EHelper(xor) {
-  TODO();
+  rtl_xor(&s0, &id_dest->val, &id_src->val);
+  operand_write(id_dest, &s0);
+
+  rtl_update_ZFSF(&s0, id_dest->width);
+  rtl_xor(&s0, &s0, &s0);
+  rtl_set_CF(&s0);
+  rtl_set_OF(&s0);
 
   print_asm_template2(xor);
 }
 
 make_EHelper(or) {
-  TODO();
+  rtl_or(&s0, &id_dest->val, &id_src->val);
+  operand_write(id_dest, &s0);
+  
+  rtl_update_ZFSF(&s0, id_dest->width);
+  rtl_xor(&s0, &s0, &s0);
+  rtl_set_CF(&s0);
+  rtl_set_OF(&s0);
 
   print_asm_template2(or);
 }
 
 make_EHelper(sar) {
-  TODO();
+  rtl_sar(&s0, &id_dest->val, &id_src->val);
+  operand_write(id_dest, &s0);
+  rtl_update_ZFSF(&s0, id_dest->width);
   // unnecessary to update CF and OF in NEMU
 
   print_asm_template2(sar);
 }
 
 make_EHelper(shl) {
-  TODO();
+  rtl_shl(&s0, &id_dest->val, &id_src->val);
+  operand_write(id_dest, &s0);
+  rtl_update_ZFSF(&s0, id_dest->width);
   // unnecessary to update CF and OF in NEMU
 
   print_asm_template2(shl);
 }
 
 make_EHelper(shr) {
-  TODO();
+  rtl_shr(&s0, &id_dest->val, &id_src->val);
+  operand_write(id_dest, &s0);
+  rtl_update_ZFSF(&s0, id_dest->width);
   // unnecessary to update CF and OF in NEMU
 
   print_asm_template2(shr);
@@ -56,7 +85,89 @@ make_EHelper(setcc) {
 }
 
 make_EHelper(not) {
-  TODO();
+  rtl_not(&s0, &id_dest->val);
+  operand_write(id_dest, &s0);
 
   print_asm_template1(not);
+}
+
+make_EHelper(ror) {
+  rtl_andi(&id_dest->val, &id_dest->val, 0xffffffffu >> ((4 - id_dest->width) * 8));
+  rtl_mv(&s0, &id_dest->val);
+  s1 = 8 * id_dest->width - id_src->val;
+  rtl_shl(&s0, &s0, &s1);
+  rtl_shr(&id_dest->val, &id_dest->val, &id_src->val);
+  rtl_or(&id_dest->val, &id_dest->val, &s0);
+  rtl_andi(&id_dest->val, &id_dest->val, 0xffffffffu >> ((4 - id_dest->width) * 8));
+  operand_write(id_dest, &id_dest->val);
+
+  if (id_src->val == 0x1) {
+    rtl_shri(&s1, &id_dest->val, 8*id_dest->width-2);
+    rtl_andi(&s1, &s1, 0x1);
+    rtl_msb(&s0, &id_dest->val, id_dest->width);
+    rtl_setrelop(RELOP_NE, &s0, &s0, &s1);
+    rtl_set_OF(&s0);
+  }
+}
+
+make_EHelper(rol) {
+  rtl_mv(&s0, &id_dest->val);
+  rtl_andi(&s0, &s0, 0xffffffffu >> ((4 - id_dest->width) * 8));
+  s1 = 8 * id_dest->width - id_src->val;
+  rtl_shr(&s0, &s0, &s1);
+  rtl_shl(&id_dest->val, &id_dest->val, &id_src->val);
+  rtl_or(&id_dest->val, &id_dest->val, &s0);
+  rtl_andi(&id_dest->val, &id_dest->val, 0xffffffffu >> ((4 - id_dest->width) * 8));
+  operand_write(id_dest, &id_dest->val);
+
+  if (id_src->val == 0x1) {
+    rtl_get_CF(&s1);
+    rtl_msb(&s0, &id_dest->val, id_dest->width);
+    rtl_setrelop(RELOP_NE, &s0, &s0, &s1);
+    rtl_set_OF(&s0);
+  }
+}
+
+make_EHelper(rcr) {
+  rtlreg_t count;
+  rtl_mv(&count, &id_src->val);
+  for(; count; count--){
+    rtl_get_CF(&s0);
+    rtl_andi(&s1, &id_dest->val, 0x1);
+    rtl_set_CF(&s1);
+    rtl_shri(&id_dest->val, &id_dest->val, 0x1);
+    rtl_shli(&s0, &s0, (8 * id_dest->width - 1));
+    rtl_or(&id_dest->val, &id_dest->val, &s0);
+  }
+  rtl_andi(&id_dest->val, &id_dest->val, 0xffffffffu >> ((4 - id_dest->width) * 8));
+  operand_write(id_dest, &id_dest->val);
+
+  if (id_src->val == 0x1) {
+    rtl_shri(&s1, &id_dest->val, 8*id_dest->width-2);
+    rtl_andi(&s1, &s1, 0x1);
+    rtl_msb(&s0, &id_dest->val, id_dest->width);
+    rtl_setrelop(RELOP_NE, &s0, &s0, &s1);
+    rtl_set_OF(&s0);
+  }
+}
+
+make_EHelper(rcl) {
+  rtlreg_t count;
+  rtl_mv(&count, &id_src->val);
+  for(; count; count--){
+    rtl_get_CF(&s0);
+    rtl_msb(&s1, &id_dest->val, id_dest->width);
+    rtl_set_CF(&s1);
+    rtl_shli(&id_dest->val, &id_dest->val, 0x1);
+    rtl_or(&id_dest->val, &id_dest->val, &s0);
+  }
+  rtl_andi(&id_dest->val, &id_dest->val, 0xffffffffu >> ((4 - id_dest->width) * 8));
+  operand_write(id_dest, &id_dest->val);
+
+  if (id_src->val == 0x1) {
+    rtl_get_CF(&s1);
+    rtl_msb(&s0, &id_dest->val, id_dest->width);
+    rtl_setrelop(RELOP_NE, &s0, &s0, &s1);
+    rtl_set_OF(&s0);
+  }
 }

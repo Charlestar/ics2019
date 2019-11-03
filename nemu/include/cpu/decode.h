@@ -39,6 +39,7 @@ void operand_write(Operand *, rtlreg_t *);
 /* shared by all helper functions */
 extern DecodeInfo decinfo;
 
+/* used to record the information for decinfo*/
 #define id_src (&decinfo.src)
 #define id_src2 (&decinfo.src2)
 #define id_dest (&decinfo.dest)

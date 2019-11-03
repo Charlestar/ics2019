@@ -36,4 +36,4 @@ typedef uint16_t ioaddr_t;
 
 #endif
 
-volatile static int dummyzzc;
+volatile static int dummy;

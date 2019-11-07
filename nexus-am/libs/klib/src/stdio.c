@@ -21,7 +21,7 @@ char* num2str(int val, int base, char* out, int* cnum, int minwidth, int additio
   for (int j = i; j < minwidth; j++){
     if (addition == 0) out[(*cnum)++] = ' ';
     else if (addition == 1) out[(*cnum)++] = '0';
-    else assert(0);
+    //else assert(0);
   }
   while (i > 0)
     out[(*cnum)++] = buf[i--];
@@ -86,7 +86,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
                     minwidth = minwidth * 10 + *fmt -'0';
                     break;
                   }
-                  assert(0);
+                  //assert(0);
       }
     }
     fmt++;

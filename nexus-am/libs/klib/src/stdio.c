@@ -81,7 +81,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
                   break;
         case 'p': p = va_arg(ap, void*);
                   addout(out, &cnum, "0x");
-                  val = *(uint32_t *)p;
+                  val = *(uint8_t *)p;
                   num2str(val, 16, out, &cnum, 8, ZERO);
                   prefix = 0;
                   minwidth = addition = more = 0;

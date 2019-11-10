@@ -94,7 +94,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
                     minwidth = minwidth * 10 + *fmt -'0';
                     break;
                   }
-                  
+                  //still something left, cause mario will not run if assert here
       }
     }
     fmt++;

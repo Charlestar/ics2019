@@ -94,10 +94,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
                     minwidth = minwidth * 10 + *fmt -'0';
                     break;
                   }
-                  else {
-                    _putc(*fmt);
-                    assert(0);
-                  }
+                  
       }
     }
     fmt++;

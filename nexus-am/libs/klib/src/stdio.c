@@ -32,6 +32,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
   int val, cnum = 0;
   unsigned uval;
   char *s = NULL, c;
+  void *p = NULL;
 
   int more = 0;//为0表示这不是标准格式控制，否则要进行识别
   int minwidth = 0;
@@ -78,6 +79,13 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
                   prefix = 0;
                   minwidth = addition = more = 0;
                   break;
+        case 'p': p = va_arg(ap, void*);
+                  addout(out, &cnum, "0x");
+                  val = (uint32_t)p;
+                  num2str(val, 16, out, &cnum, 8, ZERO);
+                  prefix = 0;
+                  minwidth = addition = more = 0;
+                  break;
         case 'u': uval = va_arg(ap, unsigned);
                   num2str(uval, 10, out, &cnum, minwidth, addition);
                   minwidth = addition = more = 0;
@@ -86,7 +94,10 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
                     minwidth = minwidth * 10 + *fmt -'0';
                     break;
                   }
-                  assert(0);
+                  else {
+                    _putc(*fmt);
+                    assert(0);
+                  }
       }
     }
     fmt++;

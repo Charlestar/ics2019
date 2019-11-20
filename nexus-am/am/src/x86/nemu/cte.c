@@ -41,7 +41,7 @@ int _cte_init(_Context*(*handler)(_Event, _Context*)) {
 
   set_idt(idt, sizeof(idt));
 
-  // register event handler
+  // register event handler 事件回调函数
   user_handler = handler;
 
   return 0;

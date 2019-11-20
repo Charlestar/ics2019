@@ -60,7 +60,12 @@ typedef struct {
 		uint32_t val;
 	} eflags;
 
-	rtlreg_t cs;
+	uint16_t cs;
+	struct {
+		uint16_t limit;
+		uint32_t base;
+	} idtr;
+	
 } CPU_state;
 
 static inline int check_reg_index(int index) {

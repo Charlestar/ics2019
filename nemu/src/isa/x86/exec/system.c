@@ -1,7 +1,10 @@
 #include "cpu/exec.h"
 
 make_EHelper(lidt) {
-  TODO();
+  s0 = vaddr_read(id_dest->val, 2);
+  cpu.idtr.limit = s0 & 0xffff;
+  s1 = vaddr_read(id_dest->val + 2, 4);
+  cpu.idtr.base = s1;
 
   print_asm_template1(lidt);
 }

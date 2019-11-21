@@ -60,7 +60,8 @@ typedef struct {
 		uint32_t val;
 	} eflags;
 
-	uint16_t cs;
+	uint32_t cs;
+	//uint16_t cs;
 	struct {
 		uint16_t limit;
 		uint32_t base;

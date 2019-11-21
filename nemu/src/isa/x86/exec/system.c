@@ -1,5 +1,7 @@
 #include "cpu/exec.h"
 
+extern void raise_intr(uint32_t NO, vaddr_t ret_addr);
+
 make_EHelper(lidt) {
   s0 = vaddr_read(id_dest->val, 2);
   cpu.idtr.limit = s0 & 0xffff;
@@ -24,7 +26,8 @@ make_EHelper(mov_cr2r) {
 }
 
 make_EHelper(int) {
-  TODO();
+  raise_intr(id_dest->val, s0);
+  rtl_j(s0);
 
   print_asm("int %s", id_dest->str);
 
@@ -32,7 +35,9 @@ make_EHelper(int) {
 }
 
 make_EHelper(iret) {
-  TODO();
+  rtl_pop(&cpu.pc);
+  rtl_pop(&cpu.cs);
+  rtl_pop(&cpu.eflags.val);
 
   print_asm("iret");
 }

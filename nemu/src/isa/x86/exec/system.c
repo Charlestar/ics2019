@@ -26,8 +26,7 @@ make_EHelper(mov_cr2r) {
 }
 
 make_EHelper(int) {
-  raise_intr(id_dest->val, s0);
-  rtl_j(s0);
+  raise_intr(id_dest->val, cpu.pc);
 
   print_asm("int %s", id_dest->str);
 

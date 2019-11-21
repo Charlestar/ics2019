@@ -6,8 +6,9 @@ void raise_intr(uint32_t NO, vaddr_t ret_addr) {
    */
   rtl_push(&cpu.eflags.val);
   rtl_push(&cpu.cs);
-  rtl_push(&cpu.pc);
-  ret_addr = cpu.idtr.base + NO;
+  rtl_push(&ret_addr);
+  uint32_t p = cpu.idtr.base + NO * 8;
+  rtl_j(vaddr_read(p, 2) + (vaddr_read(p + 6, 2) << 16));
 }
 
 bool isa_query_intr(void) {

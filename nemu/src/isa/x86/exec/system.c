@@ -3,9 +3,16 @@
 extern void raise_intr(uint32_t NO, vaddr_t ret_addr);
 
 make_EHelper(lidt) {
-  s0 = vaddr_read(id_dest->val, 2);
-  cpu.idtr.limit = s0 & 0xffff;
-  s1 = vaddr_read(id_dest->val + 2, 4);
+  s0 = vaddr_read(id_dest->addr, 2) & 0xffff;
+  cpu.idtr.limit = s0;
+  s1 = vaddr_read(id_dest->addr + 2, 2) & 0xffff;
+  if (id_dest->width == 2){
+    s1 += (vaddr_read(id_dest->addr + 4, 1) << 16);
+  }
+  else{
+    s1 += (vaddr_read(id_dest->addr + 4, 2) << 16);
+  }
+  
   cpu.idtr.base = s1;
 
   print_asm_template1(lidt);

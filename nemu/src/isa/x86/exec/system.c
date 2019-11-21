@@ -44,6 +44,7 @@ make_EHelper(iret) {
   rtl_pop(&cpu.pc);
   rtl_pop(&cpu.cs);
   rtl_pop(&cpu.eflags.val);
+  rtl_j(cpu.pc);
 
   print_asm("iret");
 }

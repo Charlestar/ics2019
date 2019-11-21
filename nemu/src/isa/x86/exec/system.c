@@ -5,14 +5,10 @@ extern void raise_intr(uint32_t NO, vaddr_t ret_addr);
 make_EHelper(lidt) {
   s0 = vaddr_read(id_dest->addr, 2) & 0xffff;
   cpu.idtr.limit = s0;
-  s1 = vaddr_read(id_dest->addr + 2, 2) & 0xffff;
+  s1 = vaddr_read(id_dest->addr + 2, 4);
   if (id_dest->width == 2){
-    s1 += (vaddr_read(id_dest->addr + 4, 1) << 16);
-  }
-  else{
-    s1 += (vaddr_read(id_dest->addr + 4, 2) << 16);
-  }
-  
+    rtl_andi(&s1, &s1, 0x00ffffff);
+  }  
   cpu.idtr.base = s1;
 
   print_asm_template1(lidt);

@@ -29,7 +29,7 @@ make_EHelper(mov_cr2r) {
 }
 
 make_EHelper(int) {
-  raise_intr(id_dest->val, cpu.pc);
+  raise_intr(id_dest->val, decinfo.seq_pc);
 
   print_asm("int %s", id_dest->str);
 
@@ -37,10 +37,10 @@ make_EHelper(int) {
 }
 
 make_EHelper(iret) {
-  rtl_pop(&cpu.pc);
+  rtl_pop(&decinfo.jmp_pc);
   rtl_pop(&cpu.cs);
   rtl_pop(&cpu.eflags.val);
-  rtl_j(cpu.pc);
+  rtl_j(decinfo.jmp_pc)
 
   print_asm("iret");
 }

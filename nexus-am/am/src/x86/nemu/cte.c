@@ -10,7 +10,7 @@ void __am_vectrap();
 void __am_vecnull();
 
 _Context* __am_irq_handle(_Context *c) {
-  //printf("%s",(char*)c);
+  printf("%s",(char*)c);
   _Context *next = c;
   if (user_handler) {
     _Event ev = {0};

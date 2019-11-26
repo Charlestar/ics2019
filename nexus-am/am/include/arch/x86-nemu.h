@@ -2,11 +2,12 @@
 #define __ARCH_H__
 
 struct _Context {
-  uintptr_t eflags, cs, eip, eax, ecx, edx, ebx, esp, ebp, esi, edi;
+  uintptr_t eflags, cs, eip;
+  int irq;
+  uintptr_t eax, ecx, edx, ebx, esp, ebp, esi, edi;
   // uintptr_t eax, ecx, edx, ebx, esp, ebp, esi, edi, eflags, cs, eip;
   // uintptr_t esi, ebx, eax, eip, edx, eflags, ecx, cs, esp, edi, ebp;
   
-  int irq;
   struct _AddressSpace *as;
 };
 

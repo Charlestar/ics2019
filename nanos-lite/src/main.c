@@ -33,5 +33,5 @@ int main() {
   _yield();
 #endif
 
-  panic("Should not reach here, pa3.1 over");
+  panic("Should not reach here");
 }

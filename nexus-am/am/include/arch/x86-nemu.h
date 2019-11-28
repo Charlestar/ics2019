@@ -2,10 +2,12 @@
 #define __ARCH_H__
 
 struct _Context {
-  uintptr_t eflags, cs, eip;
-  int irq;
-  // uintptr_t eax, ecx, edx, ebx, esp, ebp, esi, edi;
   uintptr_t edi, esi, ebp, esp, ebx, edx, ecx, eax;
+  int irq;
+  uintptr_t eflags, cs, eip;
+  
+  // uintptr_t eax, ecx, edx, ebx, esp, ebp, esi, edi;
+  
   // uintptr_t eax, ecx, edx, ebx, esp, ebp, esi, edi, eflags, cs, eip;
   // uintptr_t esi, ebx, eax, eip, edx, eflags, ecx, cs, esp, edi, ebp;
   

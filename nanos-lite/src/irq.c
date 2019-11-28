@@ -2,8 +2,8 @@
 
 static _Context* do_event(_Event e, _Context* c) {
   switch (e.event) {
-    case _EVENT_SYSCALL: printf("The event is syscall"); break;
-    case _EVENT_YIELD: printf("The event is yield"); break;
+    case _EVENT_SYSCALL: printf("This event is syscall\n"); break;
+    case _EVENT_YIELD: printf("This event is yield\n"); break;
     default: panic("Unhandled event ID = %d", e.event);
   }
 

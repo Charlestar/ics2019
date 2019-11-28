@@ -9,7 +9,7 @@ __am_asm_trap:
 
   pushl $0
 
-  pushl %esp
+  pushl %esp        // 压入__am_irq_handle的参数，也就是_Context的尾地址，所以_Context才要那样安排
   call __am_irq_handle
 
   addl $4, %esp

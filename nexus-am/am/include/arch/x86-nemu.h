@@ -3,8 +3,10 @@
 
 struct _Context {
   uintptr_t edi, esi, ebp, esp, ebx, edx, ecx, eax;
-  uintptr_t eflags, cs, eip;
   int irq;
+  uintptr_t eip, cs, eflags;
+  // uintptr_t eflags, cs, eip;
+  
   
   
   // uintptr_t eax, ecx, edx, ebx, esp, ebp, esi, edi;

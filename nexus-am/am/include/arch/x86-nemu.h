@@ -4,9 +4,9 @@
 struct _Context {
   // uintptr_t edi, esi, ebp, esp, ebx, edx, ecx, eax;
   uintptr_t eax, ecx, edx, ebx, esp, ebp, esi, edi;
-  int irq;
-  struct _AddressSpace *as;
   
+  struct _AddressSpace *as;
+  int irq;
   uintptr_t eip, cs, eflags;
   // uintptr_t eflags, cs, eip;
   

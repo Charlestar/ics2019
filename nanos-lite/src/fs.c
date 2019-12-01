@@ -4,9 +4,10 @@ typedef size_t (*ReadFn) (void *buf, size_t offset, size_t len);
 typedef size_t (*WriteFn) (const void *buf, size_t offset, size_t len);
 
 typedef struct {
-  char *name;
-  size_t size;
-  size_t disk_offset;
+  char *name;         // 文件名
+  size_t size;        // 文件大小
+  size_t disk_offset; // 文件在ramdisk中的偏移
+  size_t open_offset; // 文件被打开之后的读写指针
   ReadFn read;
   WriteFn write;
 } Finfo;

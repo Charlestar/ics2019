@@ -52,7 +52,7 @@ void _exit(int status) {
   _syscall_(SYS_exit, status, 0, 0);
   while (1);
 }
-
+// 打开一个文件, 并返回相应的文件描述符fd
 int _open(const char *path, int flags, mode_t mode) {
   _exit(SYS_open);
   return 0;

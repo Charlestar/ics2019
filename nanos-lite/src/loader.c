@@ -19,6 +19,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   // printf("%d\n%d\n%d\n", elf.e_phnum, elf.e_phentsize, elf.e_phoff);
   // size_t phoff = elf.e_phoff;
   for (int i = 0; i < elf.e_phnum; i++){
+    printf("%s", "f**k");
     Elf_Phdr ph;
     ramdisk_read(&ph, (elf.e_phoff + (i * elf.e_phentsize)), elf.e_phentsize);
     if (ph.p_type == PT_LOAD){

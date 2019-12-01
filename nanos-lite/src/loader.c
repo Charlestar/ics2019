@@ -26,15 +26,6 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       if (len != 0)
         memset((void *)(ph.p_vaddr + ph.p_filesz), 0, len);
     }
-    /*
-
-    Elf_Phdr ph;
-    ramdisk_read(&ph, (elf.e_phoff + (i * elf.e_phentsize)), elf.e_phentsize);
-    if (ph.p_type == PT_LOAD){
-      memset((void*)ph.p_vaddr, 0, ph.p_memsz);
-      ramdisk_read((void*)ph.p_vaddr, ph.p_offset, ph.p_filesz);
-    }
-    */
   }
   return elf.e_entry;
 }

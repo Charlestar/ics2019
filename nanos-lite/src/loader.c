@@ -15,6 +15,7 @@ extern size_t get_ramdisk_size();
 
 static uintptr_t loader(PCB *pcb, const char *filename) {
   Elf_Ehdr elf;
+  printf("%d", get_ramdisk_size());
   ramdisk_read(&elf, 0, 52);
   for (int i = 0; i < elf.e_phnum; i++){
     Elf_Phdr ph;

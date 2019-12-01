@@ -6,6 +6,7 @@ _Context* do_syscall(_Context *c) {
   a[0] = c->GPR1;   // type
 
   switch (a[0]) {
+    case SYS_exit: a[1] = c->GPR2; _halt(a[1]); break;
     case SYS_yield: _yield(); break;
     default: panic("Unhandled syscall ID = %d", a[0]);
   }

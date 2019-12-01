@@ -17,12 +17,11 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   Elf_Ehdr elf;
   ramdisk_read(&elf, 0, sizeof(elf));
   size_t phoff = elf.e_phoff;
-  int i;
-  for (i = 0; i < elf.e_phnum; i++){
+  for (int i = 0; i < elf.e_phnum; i++){
     Elf_Phdr ph;
     ramdisk_read(&ph, phoff, elf.e_phentsize);// (elf.e_phoff + (i * elf.e_phentsize)), elf.e_phentsize);
     if (ph.p_type == PT_LOAD){
-      memset(&ph.p_vaddr, 0, ph.p_memsz);
+      memset((void*)ph.p_vaddr, 0, ph.p_memsz);
       ramdisk_read(&ph.p_vaddr, ph.p_offset, ph.p_filesz);
       printf("%d", i);
     }

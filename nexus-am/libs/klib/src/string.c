@@ -74,11 +74,8 @@ void* memset(void* v,int c,size_t n) {
   //assert((v != NULL) && (n >= 0));
   //if (v == NULL || n < 0) return NULL;
   char *_v = (char*)v;
-  for(; n > 0; n--){
-    *_v = c;
-    _v++;
-  }
-    
+  for(; n > 0; n--)
+    *_v++ = c;
   return v;
 }
 

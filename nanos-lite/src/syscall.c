@@ -14,7 +14,7 @@ _Context* do_syscall(_Context *c) {
   switch (a[0]) {
     case SYS_exit: _halt(a[1]); break;
     case SYS_yield: c->GPRx = sys_yield(); break;
-    case SYS_write: c->GPRx = sys_write(a); char* buf = (char *)(c->GPR2); c->GPR2 = (int)*(++buf); break;
+    case SYS_write: c->GPRx = sys_write(a); c->GPR2++; break;
     default: panic("Unhandled syscall ID = %d", a[0]);
   }
 

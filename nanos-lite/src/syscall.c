@@ -1,23 +1,37 @@
 #include "common.h"
 #include "syscall.h"
 
-uintptr_t sys_yield(void){
-  _yield();
-  return 0;
-}
+uintptr_t sys_yield(void);
+uintptr_t sys_write(uintptr_t a[]);
 
 _Context* do_syscall(_Context *c) {
   uintptr_t a[4];
   a[0] = c->GPR1;   // type
   a[1] = c->GPR2;
+  a[2] = c->GPR3;
+  a[3] = c->GPR4;
 
   switch (a[0]) {
     case SYS_exit: _halt(a[1]); break;
     case SYS_yield: c->GPRx = sys_yield(); break;
-    case SYS_write: break;
+    case SYS_write: c->GPRx = sys_write(a); break;
     default: panic("Unhandled syscall ID = %d", a[0]);
   }
 
   return c;
 }
 
+uintptr_t sys_yield(void){
+  _yield();
+  return 0;
+}
+
+uintptr_t sys_write(uintptr_t a[]){
+  uintptr_t i = 0;
+  if (a[1] == 1 || a[1] == 2){
+    for(; i < a[3]; i++){
+      _putc(*(char *)a[2]++);
+    }
+  }
+  return i;
+}

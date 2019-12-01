@@ -3,7 +3,7 @@
 
 /*i can change the debug model here*/
 
-#define DEBUG
+//#define DEBUG
 //#define DIFF_TEST
 
 #if _SHARE

@@ -29,9 +29,9 @@ uintptr_t sys_yield(void){
 uintptr_t sys_write(uintptr_t a[]){
   uintptr_t i = 0;
   if (a[1] == 1 || a[1] == 2){
-    while (i < a[3]){
-      _putc(*(char *)a[2]++);
-      i++;
+    char *buf = (char *) a[2];
+    for(;i < a[3]; i++){
+      _putc(*buf++);
     }
   }
   return i;

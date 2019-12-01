@@ -22,7 +22,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
     ramdisk_read(&ph, phoff, elf.e_phentsize);// (elf.e_phoff + (i * elf.e_phentsize)), elf.e_phentsize);
     if (ph.p_type == PT_LOAD){
       memset((void*)ph.p_vaddr, 0, ph.p_memsz);
-      ramdisk_read(&ph.p_vaddr, ph.p_offset, ph.p_filesz);
+      ramdisk_read((void*)ph.p_vaddr, ph.p_offset, ph.p_filesz);
       printf("%d", i);
     }
     phoff += elf.e_phentsize;

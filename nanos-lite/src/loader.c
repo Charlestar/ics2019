@@ -16,16 +16,14 @@ extern size_t get_ramdisk_size();
 static uintptr_t loader(PCB *pcb, const char *filename) {
   Elf_Ehdr elf;
   ramdisk_read(&elf, 0, 52);
-  for (int i = 0; i < elf.e_phnum; i++){
+  for (int i = 0; i < elf.e_phnum - 1; i++){
     Elf_Phdr ph;
     ramdisk_read(&ph, (elf.e_phoff + i * elf.e_phentsize), elf.e_phentsize);
     if (ph.p_type == PT_LOAD){
       size_t zero = 0;
       memcpy(&ph.p_vaddr, &zero, ph.p_memsz);
       ramdisk_read(&ph.p_vaddr, ph.p_offset, ph.p_filesz);
-      printf("%d", get_ramdisk_size());
     }
-    else continue;
   }
   return 0;
 }

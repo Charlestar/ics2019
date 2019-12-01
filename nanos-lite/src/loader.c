@@ -19,12 +19,11 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   for (int i = 0; i < elf.e_phnum; i++){
     Elf_Phdr ph;
     ramdisk_read(&ph, (elf.e_phoff + i * elf.e_phentsize), elf.e_phentsize);
-    
     if (ph.p_type == PT_LOAD){
       size_t zero = 0;
       memcpy(&ph.p_vaddr, &zero, ph.p_memsz);
-      printf("%d", get_ramdisk_size());
       ramdisk_read(&ph.p_vaddr, ph.p_offset, ph.p_filesz);
+      printf("%d", get_ramdisk_size());
     }
     else continue;
   }

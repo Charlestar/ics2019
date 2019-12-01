@@ -64,7 +64,15 @@ int _write(int fd, void *buf, size_t count) {
   return 0;
 }
 
+extern char _end;
+static intptr_t brk = (intptr_t)&_end;
 void *_sbrk(intptr_t increment) {
+  intptr_t oldbrk = brk;
+  intptr_t newbrk = oldbrk + increment;
+  if (_syscall_(SYS_brk, newbrk, 0, 0) == 0){
+    brk = newbrk;
+    return (void *)oldbrk;
+  }
   return (void *)-1;
 }
 

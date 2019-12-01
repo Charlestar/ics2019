@@ -32,6 +32,7 @@ uintptr_t sys_write(uintptr_t a[]){
     while (i < a[3]){
       _putc(*(char *)a[2]++);
       i++;
+      _putc((char)i);
     }
   }
   return i;

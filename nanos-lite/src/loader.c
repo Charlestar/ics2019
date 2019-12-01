@@ -16,6 +16,7 @@ extern size_t get_ramdisk_size();
 static uintptr_t loader(PCB *pcb, const char *filename) {
   Elf_Ehdr elf;
   ramdisk_read(&elf, 0, 52);
+  printf("%d\n%d", elf.e_phnum, elf.e_phentsize);
   for (int i = 0; i < elf.e_phnum; i++){
     if ((elf.e_phoff + (i + 1) * elf.e_phentsize) > get_ramdisk_size())
       break;

@@ -24,7 +24,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
     if (ph.p_type == PT_LOAD){
       memset(&ph.p_vaddr, 0, ph.p_memsz);
       ramdisk_read(&ph.p_vaddr, ph.p_offset, ph.p_filesz);
-      //printf("%s", "f**k");
+      printf("%d", i);
     }
     phoff += elf.e_phentsize;
   }

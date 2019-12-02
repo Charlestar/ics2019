@@ -1,5 +1,6 @@
 #include "common.h"
 #include "syscall.h"
+#include "fs.h"
 
 uintptr_t sys_yield(void);
 uintptr_t sys_write(uintptr_t a[]);
@@ -14,7 +15,11 @@ _Context* do_syscall(_Context *c) {
   switch (a[0]) {
     case SYS_exit: _halt(a[1]); break;
     case SYS_yield: c->GPRx = sys_yield(); break;
-    case SYS_write: c->GPRx = sys_write(a); c->GPR3++; break;
+    case SYS_open: c->GPRx = fs_open((char*)a[1], a[2], a[3]); break;
+    case SYS_read: c->GPRx = fs_read(a[1], (void*)a[2], a[3]); break;
+    case SYS_write: c->GPRx = sys_write(a); break;
+    case SYS_close: c->GPRx = fs_close(a[1]); break;
+    case SYS_lseek: c->GPRx = fs_lseek(a[1], a[2], a[3]); break;
     case SYS_brk: c->GPRx = 0; break;
     default: panic("Unhandled syscall ID = %d", a[0]);
   }

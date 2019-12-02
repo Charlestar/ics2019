@@ -1,5 +1,9 @@
 #include "fs.h"
 
+extern size_t ramdisk_read(void *buf, size_t offset, size_t len);
+extern size_t ramdisk_write(const void *buf, size_t offset, size_t len);
+extern size_t get_ramdisk_size();
+
 typedef size_t (*ReadFn) (void *buf, size_t offset, size_t len);
 typedef size_t (*WriteFn) (const void *buf, size_t offset, size_t len);
 
@@ -26,14 +30,60 @@ size_t invalid_write(const void *buf, size_t offset, size_t len) {
 
 /* This is the information about all files in disk. */
 static Finfo file_table[] __attribute__((used)) = {
-  {"stdin", 0, 0, invalid_read, invalid_write},
-  {"stdout", 0, 0, invalid_read, invalid_write},
-  {"stderr", 0, 0, invalid_read, invalid_write},
+  {"stdin", 0, 0, 0, invalid_read, invalid_write},
+  {"stdout", 0, 0, 0, invalid_read, invalid_write},
+  {"stderr", 0, 0, 0, invalid_read, invalid_write},
 #include "files.h"
 };
 
 #define NR_FILES (sizeof(file_table) / sizeof(file_table[0]))
+#define min(a, b) ((a) < (b) ? (a) : (b))
 
 void init_fs() {
   // TODO: initialize the size of /dev/fb
+}
+
+int fs_open(const char *pathname, int flags, int mode) {
+  int i;
+  for (i = 0; i < NR_FILES; i++){
+    if (strcmp(file_table[i].name, pathname))
+      return i;
+  }
+  assert(0);
+  return -1;
+}
+
+size_t fs_read(int fd, void *buf, size_t len) {
+  if (fd >= NR_FILES) {
+    return -1;
+  }
+  size_t readlen = min(len, file_table[fd].size);
+  ramdisk_read(buf, file_table[fd].disk_offset, readlen);
+  return readlen;
+}
+
+size_t fs_write(int fd, const void *buf, size_t len) {
+  if (fd >= NR_FILES) {
+    return -1;
+  }
+  size_t writelen = min(len, file_table[fd].size);
+  ramdisk_write(buf, file_table[fd].disk_offset, writelen);
+  return writelen;
+}
+
+size_t fs_lseek(int fd, size_t offset, int whence) {
+  if (fd >= NR_FILES) {
+    return -1;
+  }
+  switch (whence) {
+    case SEEK_SET: file_table[fd].open_offset = offset; break;
+    case SEEK_CUR: file_table[fd].open_offset += offset; break;
+    case SEEK_END: file_table[fd].open_offset = file_table[fd].size + offset; break;
+    default: assert(0);
+  }
+  return file_table[fd].open_offset;
+}
+
+int fs_close(int fd) {
+  return 0;
 }

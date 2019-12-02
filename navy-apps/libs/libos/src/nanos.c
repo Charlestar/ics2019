@@ -54,12 +54,13 @@ void _exit(int status) {
 }
 // 打开一个文件, 并返回相应的文件描述符fd
 int _open(const char *path, int flags, mode_t mode) {
-  _exit(SYS_open);
+  _syscall_(SYS_open, (intptr_t)path, flags, mode);
+  // _exit(SYS_open);
   return 0;
 }
 
 int _write(int fd, void *buf, size_t count) {
-  _syscall_(SYS_write, fd, buf, count);
+  _syscall_(SYS_write, fd, (intptr_t)buf, count);
   //_exit(SYS_write);
   return 0;
 }
@@ -77,17 +78,20 @@ void *_sbrk(intptr_t increment) {
 }
 
 int _read(int fd, void *buf, size_t count) {
-  _exit(SYS_read);
+  _syscall_(SYS_read, fd, (intptr_t)buf, count);
+  // _exit(SYS_read);
   return 0;
 }
 
 int _close(int fd) {
-  _exit(SYS_close);
+  _syscall_(SYS_close, fd, 0, 0);
+  // _exit(SYS_close);
   return 0;
 }
 
 off_t _lseek(int fd, off_t offset, int whence) {
-  _exit(SYS_lseek);
+  _syscall_(SYS_lseek, fd, offset, whence);
+  // _exit(SYS_lseek);
   return 0;
 }
 

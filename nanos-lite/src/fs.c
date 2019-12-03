@@ -55,7 +55,8 @@ int fs_open(const char *pathname, int flags, int mode) {
     panic ("File %s not exit", pathname);
   }
   else {
-    Log("File open correct");
+    file_table[fd].open_offset = 0;
+    Log("File %s opened", pathname);
   }
   
   return fd;

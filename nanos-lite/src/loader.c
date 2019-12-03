@@ -21,7 +21,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   // ramdisk_read(&elf, 0, sizeof(elf));
   Elf_Phdr phtable[elf.e_phnum];
   fs_lseek(fd, elf.e_phoff, SEEK_SET);
-  fs_read(fd, &phtable, sizeof(phtable));
+  fs_read(fd, phtable, sizeof(phtable));
   // ramdisk_read(&phtable, elf.e_phoff, sizeof(phtable));
   for (int i = 0; i < elf.e_phnum; i++){
     Elf_Phdr ph = phtable[i];

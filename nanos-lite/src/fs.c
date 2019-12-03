@@ -58,7 +58,7 @@ int fs_open(const char *pathname, int flags, int mode) {
     Log("file open correct");
   }
   
-  // assert(0);
+  assert(0);
   return fd;
 }
 

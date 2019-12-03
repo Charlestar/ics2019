@@ -20,10 +20,10 @@ size_t events_read(void *buf, size_t offset, size_t len) {
   _DEV_INPUT_KBD_t key;
   _io_read(_DEV_INPUT, _DEVREG_INPUT_KBD, &key, sizeof(_DEV_INPUT_KBD_t));
   if (key.keydown){
-    sprintf(buf, "ku %c", keyname[key.keycode]);
+    sprintf(buf, "ku %c\n", keyname[key.keycode]);
   }
   else{
-    sprintf(buf, "kd RETURN");
+    sprintf(buf, "kd RETURN\n");
   }
   
   sprintf(buf, "t %u\n", uptime());

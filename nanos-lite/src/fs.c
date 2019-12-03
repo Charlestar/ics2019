@@ -69,16 +69,28 @@ size_t fs_read(int fd, void *buf, size_t len) {
   size_t left = file_table[fd].size - file_table[fd].open_offset;
   size_t readlen = min(len, left);
   ramdisk_read(buf, file_table[fd].open_offset, readlen);
+  file_table[fd].open_offset += readlen;
   return readlen;
 }
 
 size_t fs_write(int fd, const void *buf, size_t len) {
   if (fd >= NR_FILES) {
     return -1;
+  } // file not exit
+  else if (fd == 1 || fd == 2){
+    for(int i = 0;i < len; i++){
+      _putc(*(char*)buf++);
+    }
+    return len;
   }
-  size_t writelen = min(len, file_table[fd].size);
-  ramdisk_write(buf, file_table[fd].disk_offset, writelen);
-  return writelen;
+  else {
+    size_t left = file_table[fd].size - file_table[fd].open_offset;
+    size_t writelen = min(len, left);
+    ramdisk_write(buf, file_table[fd].open_offset, writelen);
+    file_table[fd].open_offset += writelen;
+    return writelen;
+  }
+  
 }
 
 size_t fs_lseek(int fd, size_t offset, int whence) {

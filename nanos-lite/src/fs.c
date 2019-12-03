@@ -52,11 +52,10 @@ int fs_open(const char *pathname, int flags, int mode) {
     }
   }
   if (fd == -1) {
-    Log("file not exit");
-    assert(0);
+    panic ("File %s not exit", pathname);
   }
   else {
-    Log("file open correct");
+    Log("File open correct");
   }
   
   return fd;

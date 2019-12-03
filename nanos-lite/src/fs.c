@@ -44,14 +44,22 @@ void init_fs() {
 }
 
 int fs_open(const char *pathname, int flags, int mode) {
-  int i;
-  for (i = 0; i < NR_FILES; i++){
-    if (strcmp(file_table[i].name, pathname) == 0)
-      return i;
+  int fd = -1;
+  for (int i = 0; i < NR_FILES; i++){
+    if (strcmp(file_table[i].name, pathname) == 0) {
+      fd = i;
+      break;
+    }
   }
-  Log("file not exit");
-  assert(0);
-  return -1;
+  if (fd == -1) {
+    Log("file not exit");
+  }
+  else {
+    Log("file open correct");
+  }
+  
+  // assert(0);
+  return fd;
 }
 
 size_t fs_read(int fd, void *buf, size_t len) {

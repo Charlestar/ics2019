@@ -46,7 +46,7 @@ void init_fs() {
 int fs_open(const char *pathname, int flags, int mode) {
   int i;
   for (i = 0; i < NR_FILES; i++){
-    if (strcmp(file_table[i].name, pathname))
+    if (strcmp(file_table[i].name, pathname) == 0)
       return i;
   }
   assert(0);

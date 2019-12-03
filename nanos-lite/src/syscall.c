@@ -2,9 +2,6 @@
 #include "syscall.h"
 #include "fs.h"
 
-uintptr_t sys_yield(void);
-uintptr_t sys_write(uintptr_t a[]);
-
 _Context* do_syscall(_Context *c) {
   uintptr_t a[4];
   a[0] = c->GPR1;   // type
@@ -13,7 +10,7 @@ _Context* do_syscall(_Context *c) {
   a[3] = c->GPR4;
 
   switch (a[0]) {
-    case SYS_exit: _halt(a[1]); break;
+    case SYS_exit: _halt(a[1]); c->GPRx = 0; break;
     case SYS_yield: _yield(); c->GPRx = 0; break;
     case SYS_open: c->GPRx = fs_open((char*)a[1], (int)a[2], (int)a[3]); break;
     case SYS_read: c->GPRx = fs_read((int)a[1], (void*)a[2], (size_t)a[3]); break;

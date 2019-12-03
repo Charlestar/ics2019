@@ -15,7 +15,7 @@ extern size_t ramdisk_write(const void *buf, size_t offset, size_t len);
 extern size_t get_ramdisk_size();
 
 static uintptr_t loader(PCB *pcb, const char *filename) {
-  int fd = fs_open(filename, 0, 0);
+  int fd = fs_open("/bin/dummy", 0, 0);
   Elf_Ehdr elf;
   fs_read(fd, &elf, sizeof(elf));
   // ramdisk_read(&elf, 0, sizeof(elf));

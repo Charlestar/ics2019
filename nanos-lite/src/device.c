@@ -2,7 +2,10 @@
 #include <amdev.h>
 
 size_t serial_write(const void *buf, size_t offset, size_t len) {
-  return 0;
+  for(int i = 0; i < len; i++){
+    _putc(*(char*)buf++);
+  }
+  return len;
 }
 
 #define NAME(key) \
@@ -14,7 +17,17 @@ static const char *keyname[256] __attribute__((used)) = {
 };
 
 size_t events_read(void *buf, size_t offset, size_t len) {
-  return 0;
+  _DEV_INPUT_KBD_t key;
+  _io_read(_DEV_INPUT, _DEVREG_INPUT_KBD, &key, sizeof(_DEV_INPUT_KBD_t));
+  if (key.keydown){
+    sprintf(buf, "ku %c", keyname[key.keycode]);
+  }
+  else{
+    sprintf(buf, "kd RETURN");
+  }
+  
+  sprintf(buf, "t %u\n", uptime());
+  return strlen(buf);
 }
 
 static char dispinfo[128] __attribute__((used)) = {};

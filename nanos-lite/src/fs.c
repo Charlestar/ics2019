@@ -49,7 +49,7 @@ int fs_open(const char *pathname, int flags, int mode) {
     if (strcmp(file_table[i].name, pathname) == 0)
       return i;
   }
-  assert(0);
+  // assert(0);
   return -1;
 }
 

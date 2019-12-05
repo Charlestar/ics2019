@@ -7,10 +7,12 @@
 
 #define MAXnum 0xffffff
 
-static char buf[65536];
+// static char buf[65536];
+static char buf[32];
 static int position=0;
 
-static char tempbuf[65536];
+//static char tempbuf[65536];
+static char tempbuf[32];
 static int gen_pos=0;
 
 static uint32_t choose(uint32_t n){
@@ -82,7 +84,8 @@ static inline void gen_rand_expr() {
 	}
 	else gen_num();
 }
-static char code_buf[65536];
+//static char code_buf[65536];
+static char code_buf[32];
 static char *code_format =
 "#include <stdio.h>\n"
 "int main() { "

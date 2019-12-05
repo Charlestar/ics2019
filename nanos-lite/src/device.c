@@ -40,11 +40,12 @@ size_t dispinfo_read(void *buf, size_t offset, size_t len) {
 }
 
 size_t fb_write(const void *buf, size_t offset, size_t len) {
-  int x, y;
-  y = offset / screen_width() + 1;
-  x = offset % screen_width();
+  int x, y, temp;
+  temp = offset / 4;
+  y = temp / screen_width();
+  x = temp % screen_width();
   draw_rect((uint32_t *)buf, x, y, screen_width(), screen_height());
-  return 0;
+  return len;
 }
 
 size_t fbsync_write(const void *buf, size_t offset, size_t len) {
@@ -58,8 +59,5 @@ void init_device() {
 
   // TODO: print the string to array `dispinfo` with the format
   // described in the Navy-apps convention
-  sprintf(dispinfo, "%s", "WIDTH:");
-  sprintf(dispinfo, "%d\n", screen_width());
-  sprintf(dispinfo, "%s", "HEIGHT:");
-  sprintf(dispinfo, "%d\n", screen_height());
+  sprintf(dispinfo, "WIDTH:%d\nHEIGHT:%d", screen_width(), screen_height());
 }

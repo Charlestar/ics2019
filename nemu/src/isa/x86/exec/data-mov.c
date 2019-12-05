@@ -106,8 +106,8 @@ make_EHelper(lea) {
 make_EHelper(movs) {
   rtl_lr(&s0, R_ESI, 4);
   rtl_lr(&s1, R_EDI, 4);
-  rtl_lm(&s0, (rtlreg_t *)(long)s0, id_dest->width);
-  rtl_sm((rtlreg_t *)(long)s1, &s0, id_dest->width);
+  rtl_lm(&s0, &s0, id_dest->width);
+  rtl_sm(&s1, &s0, id_dest->width);
   cpu.esi += id_dest->width;
   cpu.edi += id_dest->width;
 }

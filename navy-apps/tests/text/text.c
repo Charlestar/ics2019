@@ -9,7 +9,7 @@ int main() {
   printf("bp1\n");
   long size = ftell(fp);
   printf("bp2\n");
-  
+  printf("%d", size);
   assert(size == 5000);
 
   fseek(fp, 500 * 5, SEEK_SET);

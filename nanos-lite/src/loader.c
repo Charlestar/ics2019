@@ -13,7 +13,7 @@
 extern size_t ramdisk_read(void *buf, size_t offset, size_t len);
 extern size_t ramdisk_write(const void *buf, size_t offset, size_t len);
 extern size_t get_ramdisk_size();
-/*
+
 static uintptr_t loader(PCB *pcb, const char *filename) {
   int fd = fs_open(filename, 0, 0);
   Elf_Ehdr elf;
@@ -37,8 +37,8 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   fs_close(fd);
   return elf.e_entry;
 }
-*/
 
+/*
 static uintptr_t loader(PCB *pcb, const char *filename) {
   Elf_Ehdr elf;
   ramdisk_read(&elf, 0, sizeof(elf));
@@ -55,7 +55,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   }
   return elf.e_entry;
 }
-
+*/
 void naive_uload(PCB *pcb, const char *filename) {
   uintptr_t entry = loader(pcb, filename);
   Log("Jump to entry = %x", entry);

@@ -52,7 +52,7 @@ int fs_open(const char *pathname, int flags, int mode) {
     panic ("File %s not exist", pathname);
   }
   else {
-    file_table[fd].open_offset = 0;
+    file_table[fd].open_offset = file_table[fd].disk_offset;
     Log("File %s opened", pathname);
   }
   

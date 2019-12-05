@@ -6,8 +6,9 @@ int main() {
   assert(fp);
 
   fseek(fp, 0, SEEK_END);
+  printf("bp1\n");
   long size = ftell(fp);
-  printf("%ld", size);
+  
   assert(size == 5000);
 
   fseek(fp, 500 * 5, SEEK_SET);

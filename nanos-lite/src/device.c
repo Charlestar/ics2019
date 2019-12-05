@@ -45,7 +45,7 @@ size_t fb_write(const void *buf, size_t offset, size_t len) {
   temp = offset / 4;
   y = temp / screen_width();
   x = temp % screen_width();
-  draw_rect((uint32_t *)buf, x, y, screen_width(), screen_height());
+  draw_rect((uint32_t *)buf, x, y, len / 4, 1);
   return len;
 }
 

@@ -119,7 +119,7 @@ size_t fs_lseek(int fd, size_t offset, int whence) {
     default: assert(0);
   }
   if (file_table[fd].open_offset <= file_table[fd].size){
-    Log("Now open_offset = %d", file_table[fd].open_offset);
+    // Log("Now open_offset = %d", file_table[fd].open_offset);
     return file_table[fd].open_offset;
   }
   else {

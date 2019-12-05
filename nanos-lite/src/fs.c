@@ -30,6 +30,9 @@ static Finfo file_table[] __attribute__((used)) = {
   {"stdout", 0, 0, 0, invalid_read, serial_write},
   {"stderr", 0, 0, 0, invalid_read, serial_write},
   {"/dev/events", 0, 0, 0, events_read, invalid_write},
+  {"/dev/fb", 0, 0, 0, invalid_read, fb_write},
+  {"/dev/fbsync", 0, 0, 0, invalid_read, fbsync_write},
+  {"/proc/dispinfo", 0, 0, 0, dispinfo_read, invalid_write},
 #include "files.h"
 };
 
@@ -38,6 +41,7 @@ static Finfo file_table[] __attribute__((used)) = {
 
 void init_fs() {
   // TODO: initialize the size of /dev/fb
+  /*
   int fd = 0;
   for (int i = 0; i < NR_FILES; i++){
     if (strcmp(file_table[i].name, "/dev/fb") == 0) {
@@ -46,6 +50,8 @@ void init_fs() {
     }
   }
   file_table[fd].size = screen_height() * screen_width() * 32;
+  */
+  file_table[4].size = screen_height() * screen_width() * 32;
 }
 
 int fs_open(const char *pathname, int flags, int mode) {

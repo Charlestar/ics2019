@@ -72,7 +72,7 @@ size_t fs_read(int fd, void *buf, size_t len) {
     readlen = min(len, left);
     ramdisk_read(buf, file_table[fd].disk_offset + file_table[fd].open_offset, readlen);
   }
-  file_table[fd].open_offset += readlen;
+  // file_table[fd].open_offset += readlen;
   return readlen;
 }
 
@@ -89,7 +89,7 @@ size_t fs_write(int fd, const void *buf, size_t len) {
     writelen = min(len, left);
     ramdisk_write(buf, file_table[fd].disk_offset + file_table[fd].open_offset, writelen);
   }
-  file_table[fd].open_offset += writelen;
+  // file_table[fd].open_offset += writelen;
   return writelen;
 }
 

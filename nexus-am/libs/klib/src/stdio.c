@@ -128,7 +128,18 @@ int sprintf(char *out, const char *fmt, ...) {
 
 int snprintf(char *out, size_t n, const char *fmt, ...) {
   va_list arg;
-  char buf[32];
+  va_start(arg, fmt);
+  int cnum = vsprintf(out, fmt, arg);
+  if(cnum > n-1){
+    cnum = n - 1;
+    out[cnum] = '\0';
+  }
+  va_end(arg);
+  return cnum;
+  
+  /*
+  va_list arg;
+  char buf[65536];
   va_start(arg, fmt);
 
   int cnum = vsprintf(buf, fmt, arg); // excluding the null byte
@@ -143,6 +154,7 @@ int snprintf(char *out, size_t n, const char *fmt, ...) {
   
   va_end(arg);
   return cnum;
+  */
 }
 
 #endif

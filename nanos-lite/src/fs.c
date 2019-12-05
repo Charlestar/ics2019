@@ -38,6 +38,14 @@ static Finfo file_table[] __attribute__((used)) = {
 
 void init_fs() {
   // TODO: initialize the size of /dev/fb
+  int fd = 0;
+  for (int i = 0; i < NR_FILES; i++){
+    if (strcmp(file_table[i].name, "/dev/fb") == 0) {
+      fd = i;
+      break;
+    }
+  }
+  file_table[fd].size = screen_height() * screen_width() * 32;
 }
 
 int fs_open(const char *pathname, int flags, int mode) {

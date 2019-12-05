@@ -106,7 +106,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
 
 int printf(const char *fmt, ...) {
   va_list arg;
-  static char buf[65536];//may be overflow
+  static char buf[32];//may be overflow
   va_start(arg, fmt);
 
   int cnum = vsprintf(buf, fmt, arg);
@@ -117,7 +117,6 @@ int printf(const char *fmt, ...) {
   return cnum;
 }
 
-//我应该在哪va_end()?
 int sprintf(char *out, const char *fmt, ...) {
   va_list arg;
   va_start(arg, fmt);

@@ -102,3 +102,9 @@ make_EHelper(lea) {
   operand_write(id_dest, &id_src->addr);
   print_asm_template2(lea);
 }
+
+make_EHelper(movs) {
+  s1 = id_dest->width;
+  rtl_lr(&s0, R_ESI, s1);
+  rtl_sr(R_EDI, &s0, s1);
+}

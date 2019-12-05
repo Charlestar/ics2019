@@ -11,6 +11,7 @@ make_EHelper(movzx);
 make_EHelper(lea);
 make_EHelper(cltd);
 make_EHelper(cwtl);
+make_EHelper(movs);
 
 make_EHelper(operand_size);
 //special

@@ -23,7 +23,7 @@ size_t events_read(void *buf, size_t offset, size_t len) {
       sprintf(buf, "kd RETURN\n");
     }
     else {
-      sprintf(buf, "ku %c\n", keyname[key & 0x7fff]);
+      sprintf(buf, "ku %s\n", keyname[key & 0x7fff]);
     }
   }
   else {

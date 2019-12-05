@@ -36,7 +36,7 @@ static char dispinfo[128] __attribute__((used)) = {};
 
 size_t dispinfo_read(void *buf, size_t offset, size_t len) {
   snprintf(buf, len, "%s", (dispinfo + offset));
-  return 0;
+  return len;
 }
 
 size_t fb_write(const void *buf, size_t offset, size_t len) {
@@ -50,7 +50,7 @@ size_t fb_write(const void *buf, size_t offset, size_t len) {
 
 size_t fbsync_write(const void *buf, size_t offset, size_t len) {
   draw_sync();
-  return 0;
+  return len;
 }
 
 void init_device() {

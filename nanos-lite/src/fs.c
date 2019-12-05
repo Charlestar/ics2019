@@ -73,6 +73,7 @@ size_t fs_read(int fd, void *buf, size_t len) {
     ramdisk_read(buf, file_table[fd].disk_offset + file_table[fd].open_offset, readlen);
   }
   file_table[fd].open_offset += readlen;
+  Log("Now open_offset = %d", file_table[fd].open_offset);
   return readlen;
 }
 

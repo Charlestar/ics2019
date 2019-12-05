@@ -42,7 +42,7 @@ size_t dispinfo_read(void *buf, size_t offset, size_t len) {
 
 size_t fb_write(const void *buf, size_t offset, size_t len) {
   int x, y, temp;
-  temp = offset / 4;
+  temp = offset;
   y = temp / screen_width();
   x = temp % screen_width();
   draw_rect((uint32_t *)buf, x, y, len / 4, 1);

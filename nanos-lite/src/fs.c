@@ -51,7 +51,7 @@ void init_fs() {
   }
   file_table[fd].size = screen_height() * screen_width() * 32;
   */
-  file_table[4].size = screen_height() * screen_width() * 32;
+  file_table[4].size = screen_height() * screen_width();
 }
 
 int fs_open(const char *pathname, int flags, int mode) {

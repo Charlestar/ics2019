@@ -17,16 +17,18 @@ static const char *keyname[256] __attribute__((used)) = {
 };
 
 size_t events_read(void *buf, size_t offset, size_t len) {
-  _DEV_INPUT_KBD_t key;
-  _io_read(_DEV_INPUT, _DEVREG_INPUT_KBD, &key, sizeof(_DEV_INPUT_KBD_t));
-  if (key.keydown){
-    sprintf(buf, "ku %c\n", keyname[key.keycode]);
+  int key = read_key();
+  if (key) {
+    if (key & 0x8000) {
+      sprintf(buf, "kd RETURN\n");
+    }
+    else {
+      sprintf(buf, "ku %c\n", keyname[key & 0x7fff]);
+    }
   }
-  else{
-    sprintf(buf, "kd RETURN\n");
+  else {
+    sprintf(buf, "t %u\n", uptime());
   }
-  
-  sprintf(buf, "t %u\n", uptime());
   return strlen(buf);
 }
 

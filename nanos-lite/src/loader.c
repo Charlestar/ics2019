@@ -38,24 +38,6 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   return elf.e_entry;
 }
 
-/*
-static uintptr_t loader(PCB *pcb, const char *filename) {
-  Elf_Ehdr elf;
-  ramdisk_read(&elf, 0, sizeof(elf));
-  Elf_Phdr phtable[elf.e_phnum];
-  ramdisk_read(&phtable, elf.e_phoff, sizeof(phtable));
-  for (int i = 0; i < elf.e_phnum; i++){
-    Elf_Phdr ph = phtable[i];
-    if (ph.p_type == PT_LOAD) {
-      ramdisk_read((void *)ph.p_vaddr, ph.p_offset, ph.p_filesz);
-      size_t len = ph.p_memsz - ph.p_filesz;
-      if (len != 0)
-        memset((void *)(ph.p_vaddr + ph.p_filesz), 0, len);
-    }
-  }
-  return elf.e_entry;
-}
-*/
 void naive_uload(PCB *pcb, const char *filename) {
   uintptr_t entry = loader(pcb, filename);
   Log("Jump to entry = %x", entry);

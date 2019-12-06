@@ -115,8 +115,8 @@ make_EHelper(movs) {
 }
 
 make_EHelper(movsb) {
-  rtl_lr(&s0, R_SI, 4);
-  rtl_lr(&s1, R_DI, 4);
+  rtl_lr(&s0, R_ESI, 4);
+  rtl_lr(&s1, R_EDI, 4);
   rtl_lm(&s0, &s0, 1);
   rtl_sm(&s1, &s0, 1);
   cpu.esi += 1;

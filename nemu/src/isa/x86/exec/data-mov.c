@@ -121,7 +121,7 @@ make_EHelper(movsb) {
   rtl_sm(&s1, &s0, 1);
   cpu.esi += 1;
   cpu.edi += 1;
-  print_asm_template1(movsb);
+  // print_asm_template1(movsb);
 }
 
 make_EHelper(movswd) {
@@ -132,5 +132,5 @@ make_EHelper(movswd) {
   rtl_sm(&s1, &s0, width);
   cpu.esi += width;
   cpu.edi += width;
-  print_asm_template1(movswd);
+  // print_asm_template1(movswd);
 }

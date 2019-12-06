@@ -70,8 +70,9 @@ int NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
 
 int NDL_Render() {
   if (has_nwm) {
-    fflush(stdout);
     printf("f**k1");
+    fflush(stdout);
+    printf("f**k2");
   } else {
     for (int i = 0; i < canvas_h; i ++) {
       fseek(fbdev, ((i + pad_y) * screen_w + pad_x) * sizeof(uint32_t), SEEK_SET);

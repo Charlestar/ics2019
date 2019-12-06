@@ -104,8 +104,8 @@ make_EHelper(lea) {
 }
 
 make_EHelper(movs) {
-  rtl_lr(&s0, R_ESI, 2);
-  rtl_lr(&s1, R_EDI, 2);
+  rtl_lr(&s0, R_ESI, 4);
+  rtl_lr(&s1, R_EDI, 4);    // 因为是地址，所以必须读取4字节
   rtl_lm(&s0, &s0, id_dest->width);
   rtl_sm(&s1, &s0, id_dest->width);
   cpu.esi += id_dest->width;
@@ -113,18 +113,12 @@ make_EHelper(movs) {
 
   print_asm_template1(movs);
 }
-
+/*
 make_EHelper(movsb) {
-  s0 = cpu.esi;
-  s1 = cpu.edi;
-  s0 = vaddr_read(s0, 1);
-  vaddr_write(s1, s0, 1);
-  /*
   rtl_lr(&s0, R_ESI, 4);
   rtl_lr(&s1, R_EDI, 4);
   rtl_lm(&s0, &s0, 1);
   rtl_sm(&s1, &s0, 1);
-  */
   cpu.esi += 1;
   cpu.edi += 1;
   print_asm_template1(movsb);
@@ -140,3 +134,4 @@ make_EHelper(movswd) {
   cpu.edi += width;
   print_asm_template1(movswd);
 }
+*/

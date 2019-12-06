@@ -52,6 +52,7 @@ size_t fb_write(const void *buf, size_t offset, size_t len) {
 }
 
 size_t fbsync_write(const void *buf, size_t offset, size_t len) {
+  Log("fuck");
   draw_sync();
   Log("draw_sync OK");
   return len;

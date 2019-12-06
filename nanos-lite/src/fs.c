@@ -51,7 +51,11 @@ void init_fs() {
   }
   file_table[fd].size = screen_height() * screen_width() * 32;
   */
-  file_table[4].size = screen_height() * screen_width() * 4;
+  //file_table[4].size = screen_height() * screen_width() * 4;
+  int fd = fs_open("/dev/fb", 0, 0);
+  file_table[fd].size = 4 * screen_height() * screen_width();
+  fd = fs_open("/proc/dispinfo", 0, 0);
+  file_table[fd].size = 20;
 }
 
 int fs_open(const char *pathname, int flags, int mode) {

@@ -70,6 +70,7 @@ int NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
 
 int NDL_Render() {
   if (has_nwm) {
+    assert(0);
     fflush(stdout);
   } else {
     for (int i = 0; i < canvas_h; i ++) {

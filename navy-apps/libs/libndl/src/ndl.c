@@ -69,6 +69,7 @@ int NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
 }
 
 int NDL_Render() {
+  printf("f**k0");
   if (has_nwm) {
     printf("f**k1");
     fflush(stdout);

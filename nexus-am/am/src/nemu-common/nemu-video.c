@@ -23,6 +23,30 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
   switch (reg) {
     case _DEVREG_VIDEO_FBCTL: {
       _DEV_VIDEO_FBCTL_t *ctl = (_DEV_VIDEO_FBCTL_t *)buf;
+
+      
+      uint32_t *fb = (uint32_t *)(uintptr_t)FB_ADDR;
+
+      int wid=400;
+
+      uint32_t *cur_px=ctl->pixels;
+      for(int j=ctl->y;j<ctl->y+ctl->h;j++){
+        uint32_t *fb_j=fb+j*wid;
+        for(int i=ctl->x;i<ctl->x+ctl->w;i++){
+          fb_j[i]=*(cur_px++);
+        }
+      }
+      if (ctl->sync) {
+        outl(SYNC_ADDR, 0);
+      }
+      return size;
+    }
+  }
+  return 0;
+  /*
+  switch (reg) {
+    case _DEVREG_VIDEO_FBCTL: {
+      _DEV_VIDEO_FBCTL_t *ctl = (_DEV_VIDEO_FBCTL_t *)buf;
       
       int W = screen_width();
       int H = screen_height();
@@ -47,6 +71,7 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
     }
   }
   return 0;
+  */
 }
 
 void __am_vga_init() {

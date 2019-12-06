@@ -3,8 +3,8 @@
 
 /*i can change the debug model here*/
 
-#define DEBUG
-#define DIFF_TEST
+// #define DEBUG
+// #define DIFF_TEST
 
 #if _SHARE
 // do not enable these features while building a reference design

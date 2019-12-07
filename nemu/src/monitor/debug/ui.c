@@ -13,6 +13,11 @@ void wp_display();
 uint32_t expr(char *e, bool *success);
 int new_wp(char *EXPR);
 void free_wp(int n);
+extern void difftest_detach();
+extern void difftest_attach();
+extern void difftest_skip_dut(int nr_ref, int nr_dut);
+extern void difftest_skip_ref();
+
 
 /* We use the `readline' library to provide more flexibility to read from stdin. */
 static char* rl_gets() {
@@ -55,6 +60,10 @@ static int cmd_w(char *args);
 
 static int cmd_d(char *args);
 
+static int cmd_detach(char *args);
+
+static int cmd_attach(char *args);
+
 static struct {
   char *name;
   char *description;
@@ -70,6 +79,8 @@ static struct {
   { "w", "Set a watchpoint", cmd_w },
   { "d", "Delete a watchpoint", cmd_d},
   /* TODO: Add more commands */
+  { "detach", "Quit the DiffTest mode", cmd_detach},
+  { "attach", "Enter the DiffTest mode", cmd_attach},
 
 };
 
@@ -183,7 +194,20 @@ static int cmd_d(char *args){
 	sscanf(s_num, "%d", &num);
 	free_wp(num);
 	return 0;
-}	
+}
+
+static int cmd_detach(char *args) {
+	difftest_detach();
+	//difftest_step();
+	difftest_skip_dut(0, 0);
+	difftest_skip_ref();
+	return 0;
+}
+
+static int cmd_attach(char *args) {
+	difftest_attach();
+	return 0;
+}
 
 void ui_mainloop(int is_batch_mode) {
   if (is_batch_mode) {

@@ -36,8 +36,7 @@ static char dispinfo[128] __attribute__((used)) = {};
 
 size_t dispinfo_read(void *buf, size_t offset, size_t len) {
   strncpy(buf, dispinfo + offset, len);
-  Log("dispinfo_read OK");
-  // snprintf(buf, len, "%s", (dispinfo + offset));
+  // Log("dispinfo_read OK");
   return strlen(buf);
 }
 
@@ -47,13 +46,13 @@ size_t fb_write(const void *buf, size_t offset, size_t len) {
   y = temp / screen_width();
   x = temp % screen_width();
   draw_rect((uint32_t *)buf, x, y, len / 4, 1);
-  Log("fb_write OK");
+  // Log("fb_write OK");
   return len;
 }
 
 size_t fbsync_write(const void *buf, size_t offset, size_t len) {
   draw_sync();
-  Log("draw_sync OK");
+  // Log("draw_sync OK");
   return len;
 }
 

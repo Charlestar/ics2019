@@ -35,7 +35,9 @@ int new_wp(char *EXPR){
 	end->NO = num;
 	copy(EXPR, strlen(EXPR), end->e);
 	end->value = expr(EXPR, &success);
-	if (!success) { assert(0); }	
+	if (!success) {
+		printf("Wrong input");
+	}	
 	end->next = NULL;
 	return num;
 }

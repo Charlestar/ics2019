@@ -184,7 +184,11 @@ static int cmd_w(char *args){
 	char *EXPR = strtok(NULL, "\n");
 	int num;
 	num = new_wp(EXPR);
-	printf("Watchpoint %d: %s\n", num, EXPR);
+	if (num != -1)
+		printf("Watchpoint %d: %s\n", num, EXPR);
+	else
+		printf("No such thing to watch");
+	
 	return 0;
 }
 

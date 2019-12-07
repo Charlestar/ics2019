@@ -23,23 +23,24 @@ void init_wp_pool() {
 }
 
 int new_wp(char *EXPR){
-	if (free_ == NULL) assert(0);
-	num++;
-	WP* end = head;
-	while(end->next != NULL) { end = end->next;}
-
 	bool success = true;
-	end->next = free_;
-	free_ = free_->next;
-	end = end->next;
-	end->NO = num;
-	copy(EXPR, strlen(EXPR), end->e);
-	end->value = expr(EXPR, &success);
-	if (!success) {
-		printf("Wrong input");
-	}	
-	end->next = NULL;
-	return num;
+	if (free_ == NULL) assert(0);
+	free_->value = expr(EXPR, &success);
+	if (success) {
+		num++;
+		WP* end = head;
+		while(end->next != NULL) { end = end->next; }
+		end->next = free_;
+		free_ = free_->next;
+		end = end->next;
+		end->NO = num;
+		copy(EXPR, strlen(EXPR), end->e);
+		end->next = NULL;
+		return num;
+	}
+	else {
+		return -1;
+	}
 }
 
 void free_wp(int n){

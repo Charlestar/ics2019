@@ -61,8 +61,10 @@ static int cmd_w(char *args);
 static int cmd_d(char *args);
 
 static int cmd_detach(char *args);
-
 static int cmd_attach(char *args);
+
+static int cmd_save(char *args);
+static int cmd_load(char *args);
 
 static struct {
   char *name;
@@ -81,6 +83,8 @@ static struct {
   /* TODO: Add more commands */
   { "detach", "Quit the DiffTest mode", cmd_detach},
   { "attach", "Enter the DiffTest mode", cmd_attach},
+  { "save", "Save the state of nemu to [path]", cmd_save},
+  { "load", "Load the state of nemu from [path]", cmd_load},
 
 };
 
@@ -211,6 +215,40 @@ static int cmd_detach(char *args) {
 static int cmd_attach(char *args) {
 	difftest_attach();
 	return 0;
+}
+
+static int cmd_save(char *args) {
+	char *path = strtok(NULL, " ");
+	if (path == NULL) {
+		printf("Please Input the Path to Save!\n");
+		return 0;
+	}
+	else {
+		FILE *fp = fopen(path, "w");
+		assert(fp);
+		fwrite(&cpu, 1, sizeof(cpu), fp);
+		fwrite(pmem, 1, PMEM_SIZE, fp);
+		fclose(fp);
+		printf("Successfully Save to the Path.\n");
+		return 0;
+	}
+}
+
+static int cmd_load(char *args) {
+	char *path = strtok(NULL, " ");
+	if (path == NULL){
+		printf("Please Input the Path to Load!\n");
+		return 0;
+	}
+	else {
+		FILE *fp = fopen(path, "r");
+		assert(fp);
+		fread(&cpu, 1, sizeof(cpu), fp);
+		fread(pmem, 1, PMEM_SIZE, fp);
+		fclose(fp);
+		printf("Successfully Load from the Path.\n");
+		return 0;
+	}
 }
 
 void ui_mainloop(int is_batch_mode) {

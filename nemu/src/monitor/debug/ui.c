@@ -187,7 +187,7 @@ static int cmd_w(char *args){
 	if (num != -1)
 		printf("Watchpoint %d: %s\n", num, EXPR);
 	else
-		printf("No such thing to watch");
+		printf("No such thing to watch\n");
 	
 	return 0;
 }

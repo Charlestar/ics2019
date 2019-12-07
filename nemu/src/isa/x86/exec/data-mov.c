@@ -113,25 +113,3 @@ make_EHelper(movs) {
 
   print_asm_template1(movs);
 }
-/*
-make_EHelper(movsb) {
-  rtl_lr(&s0, R_ESI, 4);
-  rtl_lr(&s1, R_EDI, 4);
-  rtl_lm(&s0, &s0, 1);
-  rtl_sm(&s1, &s0, 1);
-  cpu.esi += 1;
-  cpu.edi += 1;
-  print_asm_template1(movsb);
-}
-
-make_EHelper(movswd) {
-  int width = decinfo.isa.is_operand_size_16 ? 2 : 4;
-  rtl_lr(&s0, R_ESI, 4);
-  rtl_lr(&s1, R_EDI, 4);
-  rtl_lm(&s0, &s0, width);
-  rtl_sm(&s1, &s0, width);
-  cpu.esi += width;
-  cpu.edi += width;
-  print_asm_template1(movswd);
-}
-*/

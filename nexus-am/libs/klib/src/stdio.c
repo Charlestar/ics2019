@@ -7,7 +7,7 @@ void addout(char *out, int *cnum, char* s){
   while (*s != '\0')
     out[(*cnum)++] = *s++;
 }
-//符号需要在外面进行处理，这里只传递进绝对值
+// 符号需要在外面进行处理，这里只传递进绝对值
 char* num2str(int val, int base, char* out, int* cnum, int minwidth, int addition){
   char buf[32];
   int i = 0;
@@ -34,10 +34,10 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
   char *s = NULL, c;
   void *p = NULL;
 
-  int more = 0;//为0表示这不是标准格式控制，否则要进行识别
+  int more = 0;// 为0表示这不是标准格式控制，否则要进行识别
   int minwidth = 0;
-  int addition = 0, prefix = 0;//some flags
-  enum{SPACE = 0, ZERO};//默认添加空格
+  int addition = 0, prefix = 0;// some flags
+  enum{SPACE = 0, ZERO};// 默认添加空格
 
   while (*fmt != '\0'){
     if (more == 0){
@@ -94,7 +94,7 @@ int vsprintf(char *out, const char *fmt, va_list ap) {
                     minwidth = minwidth * 10 + *fmt -'0';
                     break;
                   }
-                  //still something left, cause mario will not run if assert here
+                  // still something left, cause mario will not run if assert here
       }
     }
     fmt++;

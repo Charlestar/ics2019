@@ -3,6 +3,9 @@
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
 size_t strlen(const char *s) {
+  if (s == NULL){
+    return -1;
+  }
   size_t num = 0;
   while (s[num] != '\0') {
     num++;

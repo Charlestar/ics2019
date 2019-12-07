@@ -214,6 +214,7 @@ static int cmd_detach(char *args) {
 
 static int cmd_attach(char *args) {
 	difftest_attach();
+	printf("DiffTest attached\n");
 	return 0;
 }
 

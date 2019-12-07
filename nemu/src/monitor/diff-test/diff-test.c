@@ -135,5 +135,4 @@ void difftest_attach() {
   skip_dut_nr_instr = 0;
 
   isa_difftest_attach();
-  printf("DiffTest attached\n");
 }

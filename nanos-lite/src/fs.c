@@ -59,7 +59,7 @@ int fs_open(const char *pathname, int flags, int mode) {
   }
   else {
     file_table[fd].open_offset = 0;
-    Log("File %s opened", pathname);
+    // Log("File %s opened", pathname);
   }
 
   return fd;

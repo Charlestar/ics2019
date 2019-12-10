@@ -217,7 +217,7 @@ static int cmd_attach(char *args) {
 	#ifdef DIFF_TEST
 		printf("DiffTest attached\n");
 	#else
-		printf("Please open the difftest first");
+		printf("Please open the difftest first\n");
 	#endif
 	return 0;
 }

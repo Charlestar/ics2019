@@ -3,9 +3,10 @@
 #define MAX_NR_PROC 4
 
 extern void naive_uload(PCB *pcb, const char *filename);
+extern void context_kload(PCB *pcb, void *entry);
 static PCB pcb[MAX_NR_PROC] __attribute__((used)) = {};
 static PCB pcb_boot = {};
-PCB *current = NULL;
+PCB *current = NULL;   // 记录当前正在运行哪一个进程
 
 void switch_boot_pcb() {
   current = &pcb_boot;
@@ -21,6 +22,7 @@ void hello_fun(void *arg) {
 }
 
 void init_proc() {
+  context_kload(&pcb[0], (void *)hello_fun);
   switch_boot_pcb();
 
   Log("Initializing processes...");
@@ -29,7 +31,14 @@ void init_proc() {
   naive_uload(NULL, "/bin/init");
 
 }
-
+// 进程调度，返回将要调度的进程上下文
 _Context* schedule(_Context *prev) {
-  return NULL;
+  // save the context pointer
+  current->cp = prev;
+  
+  // always select pcb[0] as the new process
+  current = &pcb[0];
+
+  // then return the new context
+  return current->cp;
 }

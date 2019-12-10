@@ -21,7 +21,6 @@ size_t events_read(void *buf, size_t offset, size_t len) {
   if (key) {
     if ((key & 0x8000) != 0) {
       sprintf(buf, "kd %s\n", keyname[key & 0x7fff]);
-      // sprintf(buf, "kd RETURN\n");
     }
     else {
       sprintf(buf, "ku %s\n", keyname[key & 0x7fff]);

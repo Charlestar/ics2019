@@ -51,7 +51,7 @@ int _cte_init(_Context*(*handler)(_Event, _Context*)) {
 }
 // 创建上下文
 _Context *_kcontext(_Area stack, void (*entry)(void *), void *arg) {
-  _Context *c = (_Context *)stack.end - 1;
+  _Context *c = (_Context *)stack.end - sizeof(_Context);
   c->cs = 8;
   c->eip = (uintptr_t)entry;
   entry = (void*)c;

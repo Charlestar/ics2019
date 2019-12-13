@@ -55,6 +55,7 @@ _Context *_kcontext(_Area stack, void (*entry)(void *), void *arg) {
   _Context *c = (_Context *)stack.end - sizeof(_Context);
   c->cs = 8;
   // c->eip = (uintptr_t)entry;
+  *(uintptr_t *)entry = (uintptr_t)c;
   c->eax = (uintptr_t)entry;
   // entry = (void*)c;
   *((uintptr_t *)stack.start) = *((uintptr_t *)c);

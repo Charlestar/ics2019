@@ -25,10 +25,10 @@ void init_proc() {
   context_kload(&pcb[0], (void *)hello_fun);
   switch_boot_pcb();
 
-  // Log("Initializing processes...");
+  Log("Initializing processes...");
 
   // load program here
-  // naive_uload(NULL, "/bin/init");
+  naive_uload(NULL, "/bin/init");
 
 }
 // 进程调度，返回将要调度的进程上下文

@@ -84,5 +84,11 @@ int _map(_AddressSpace *as, void *va, void *pa, int prot) {
 }
 
 _Context *_ucontext(_AddressSpace *as, _Area ustack, _Area kstack, void *entry, void *args) {
-  return NULL;
+  /*
+  _Context *c = (_Context *)ustack.end - sizeof(_Context);
+  c->cs = 8;
+  c->eip = (uintptr_t)entry;
+  return c;
+  */
+ return NULL;
 }

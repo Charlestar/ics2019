@@ -51,23 +51,10 @@ int _cte_init(_Context*(*handler)(_Event, _Context*)) {
 }
 // 创建上下文
 _Context *_kcontext(_Area stack, void (*entry)(void *), void *arg) {
-  
   _Context *c = (_Context *)stack.end - sizeof(_Context);
   c->cs = 8;
   c->eip = (uintptr_t)entry;
-  //*(uintptr_t *)entry = (uintptr_t)c;
-  //c->eax = (uintptr_t)c;
-  // entry = (void*)c;
-  // *((uintptr_t *)stack.start) = *((uintptr_t *)c);
   return c;
-  
- /*
- _Context *c = (_Context*)stack.end - 1;
-  c->eip= (intptr_t)entry;
-  c->cs = 8;
-  *((uintptr_t *)stack.start) = (uintptr_t)c;
-  return c;
-  */
 }
 
 void _yield() {

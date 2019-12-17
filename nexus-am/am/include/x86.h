@@ -109,6 +109,7 @@ typedef uint32_t PDE;
 #define ROUNDUP(a, sz)   ((((uintptr_t)a)+(sz)-1) & ~((sz)-1))
 #define ROUNDDOWN(a, sz) ((((uintptr_t)a)) & ~((sz)-1))
 #define PTE_ADDR(pte)    ((uint32_t)(pte) & ~0xfff)
+#define PDE_ADDR(pdir)   ((uint32_t)(pdir) & ~0xfff)
 #define PGADDR(d, t, o)  ((uint32_t)((d) << PDXSHFT | (t) << PTXSHFT | (o)))
 
 // Segment Descriptor

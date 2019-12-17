@@ -66,7 +66,34 @@ typedef struct {
 		uint16_t limit;
 		uint32_t base;
 	} idtr;
+	union {
+		struct {
+			uint32_t PE : 1;
+			uint32_t MP : 1;
+			uint32_t EM : 1;
+			uint32_t TS : 1;
+			uint32_t ET : 1;
+			uint32_t NE : 1;
+			uint32_t non1 : 10;
+			uint32_t WP : 1;
+			uint32_t non2 : 1;
+			uint32_t AM : 1;
+			uint32_t non3 : 10;
+			uint32_t NW : 1;
+			uint32_t CD : 1;
+			uint32_t PG : 1;
+		};
+		uint32_t val;
+	} cr0;
 	
+	union {
+		struct {
+			uint32_t non0 : 12;
+			uint32_t PDBR : 20;// Page Directory Base Register
+		};
+		uint32_t val;
+	} cr3;
+
 } CPU_state;
 
 static inline int check_reg_index(int index) {

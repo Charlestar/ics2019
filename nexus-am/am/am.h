@@ -50,10 +50,11 @@ typedef struct _Context _Context;
 
 // A protected address space with user memory @area
 // and arch-dependent @ptr
+// 定义了地址空间描述符的结构
 typedef struct _AddressSpace {
-  size_t pgsize;
-  _Area area;
-  void *ptr;
+  size_t pgsize;  // 页面大小
+  _Area area;     // 虚拟地址空间中用户态的范围
+  void *ptr;      // 指示具体映射
 } _AddressSpace;
 
 // ====================== Turing Machine (TRM) =======================

@@ -3,6 +3,7 @@
 #include <nemu.h>
 
 #define PG_ALIGN __attribute((aligned(PGSIZE)))
+#define VALID(entry) ((entry&0x1)==0x1)
 
 static PDE kpdirs[NR_PDE] PG_ALIGN = {};
 static PTE kptabs[(PMEM_SIZE + MMIO_SIZE) / PGSIZE] PG_ALIGN = {};
@@ -81,11 +82,23 @@ void __am_switch(_Context *c) {
 // 将地址空间as中虚拟地址va所在的虚拟页, 以prot的权限映射到pa所在的物理页.
 // 当prot中的present位为0时, 表示让va的映射无效.
 int _map(_AddressSpace *as, void *va, void *pa, int prot) {
+  if(VALID(prot)) {
+    PDE* pdir_table = as->ptr;
+    uint32_t vaddr = (uint32_t) va;
+    uint32_t pdir_index = PDX(vaddr);
+    uint32_t pte_index = PTX(vaddr);
+    if (!VALID(pdir_table[pdir_index])) {
+      pdir_table[pdir_index] = (uint32_t)pgalloc_usr(1) | PTE_P;
+    }
+    PTE* pte = (PTE*)(PDE_ADDR(pdir_table[pdir_index]));
+    pte[pte_index] = (uint32_t)pa | PTE_P;
+  }
   return 0;
 }
 
 _Context *_ucontext(_AddressSpace *as, _Area ustack, _Area kstack, void *entry, void *args) {
   _Context *c = (_Context *)ustack.end - 3 * sizeof(uintptr_t) - sizeof(_Context);
+  c->as = as;
   c->cs = 8;
   c->eip = (uintptr_t)entry;
   return c;

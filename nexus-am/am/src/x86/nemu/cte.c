@@ -1,7 +1,10 @@
 #include <am.h>
 #include <x86.h>
-
 #include "klib.h"
+
+extern void __am_get_cur_as(_Context *c);
+extern void __am_switch(_Context *c);
+
 static _Context* (*user_handler)(_Event, _Context*) = NULL;
 
 void __am_irq0();
@@ -10,6 +13,7 @@ void __am_vectrap();
 void __am_vecnull();
 
 _Context* __am_irq_handle(_Context *c) {
+  __am_get_cur_as(c);
   _Context *next = c;
   if (user_handler) {
     _Event ev = {0};
@@ -24,7 +28,7 @@ _Context* __am_irq_handle(_Context *c) {
       next = c;
     }
   }
-
+  __am_switch(c);
   return next;
 }
 

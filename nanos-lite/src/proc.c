@@ -23,14 +23,14 @@ void hello_fun(void *arg) {
 }
 
 void init_proc() {
-  //context_kload(&pcb[0], (void *)hello_fun);
-  //context_uload(&pcb[1], "/bin/dummy");
+  context_kload(&pcb[0], (void *)hello_fun);
+  
   switch_boot_pcb();
 
   Log("Initializing processes...");
 
   // load program here
-  naive_uload(NULL, "/bin/dummy");
+  context_uload(&pcb[1], "/bin/dummy");
 
 }
 // 进程调度，返回将要调度的进程上下文

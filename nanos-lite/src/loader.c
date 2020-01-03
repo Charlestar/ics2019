@@ -10,7 +10,7 @@
 # define Elf_Phdr Elf32_Phdr
 #endif
 
-#define DEFAULT_ENTRY 0x8048000
+#define DEFAULT_ENTRY 0x40000000
 
 static uintptr_t loader(PCB *pcb, const char *filename) {
   int fd = fs_open(filename, 0, 0);

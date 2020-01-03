@@ -27,7 +27,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       if (len != 0)
         memset((void *)(ph.p_vaddr + ph.p_filesz), 0, len);
       */
-      size_t filesz = ph.p_filesz;
+      int filesz = ph.p_filesz;
       void *va = (void *)ph.p_vaddr;
       void *pa;
       while (filesz > 0) {
@@ -37,7 +37,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
         filesz -= PGSIZE;
         va += PGSIZE;
       }
-      size_t len = ph.p_memsz - ph.p_filesz;
+      int len = ph.p_memsz - ph.p_filesz;
       while (len > 0) {
         pa = new_page(1);
         _map(&pcb->as, va, pa, 0x1);

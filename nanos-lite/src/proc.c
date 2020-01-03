@@ -31,7 +31,7 @@ void init_proc() {
 
   // load program here
   //context_uload(&pcb[1], "/bin/dummy");
-  context_uload(NULL, "/bin/dummy");
+  context_uload(&pcb[0], "/bin/dummy");
 
 }
 // 进程调度，返回将要调度的进程上下文
@@ -40,8 +40,8 @@ _Context* schedule(_Context *prev) {
   current->cp = prev;
   
   // always select pcb[0] as the new process
-  // current = &pcb[0];
-  current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
+  current = &pcb[0];
+  //current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
 
   // then return the new context
   return current->cp;

@@ -82,7 +82,7 @@ void __am_switch(_Context *c) {
 // 将地址空间as中虚拟地址va所在的虚拟页, 以prot的权限映射到pa所在的物理页.
 // 当prot中的present位为0时, 表示让va的映射无效.
 int _map(_AddressSpace *as, void *va, void *pa, int prot) {
-  //if(VALID(prot)) {
+  if(VALID(prot)) {
     PDE* pdir_table = as->ptr;
     uint32_t vaddr = (uint32_t) va;
     uint32_t pdir_index = PDX(vaddr);
@@ -92,7 +92,7 @@ int _map(_AddressSpace *as, void *va, void *pa, int prot) {
     }
     PTE* pte = (PTE*)(PDE_ADDR(pdir_table[pdir_index]));
     pte[pte_index] = (uint32_t)pa | PTE_P;
-  //}
+  }
   return 0;
 }
 

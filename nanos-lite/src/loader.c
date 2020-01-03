@@ -27,7 +27,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       if (len != 0)
         memset((void *)(ph.p_vaddr + ph.p_filesz), 0, len);
       */
-      size_t filesz = fs_filesz(fd);
+      size_t filesz = ph.p_filesz;
       void *va = (void *)ph.p_vaddr;
       while (filesz > 0) {
         void *pa = new_page(1);

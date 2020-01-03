@@ -31,7 +31,6 @@ int main() {
 
 #ifdef HAS_CTE
   _yield();
-  Log("out yield");
 #endif
 
   panic("Should not reach here");

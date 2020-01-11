@@ -33,6 +33,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       while (filesz > 0) {
         pa = new_page(1);
         _map(&pcb->as, va, pa, 0x1);
+        printf("va:%x, pa:%x\n", va, pa);
         fs_read(fd, pa, PGSIZE);
         filesz -= PGSIZE;
         va += PGSIZE;

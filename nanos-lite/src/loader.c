@@ -27,24 +27,42 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       if (len != 0)
         memset((void *)(ph.p_vaddr + ph.p_filesz), 0, len);
       */
-      int filesz = ph.p_filesz;
+      size_t length = 0;
       void *va = (void *)ph.p_vaddr;
-      void *pa;
-      while (filesz > 0) {
+      void *pa = NULL;
+      while (length + PGSIZE < ph.p_filesz) {
         pa = new_page(1);
-        _map(&pcb->as, va, pa, 0x1);
-        printf("va:%x, pa:%x\n", va, pa);
+        _map(&pcb->as, va + length, pa, 0x1);
         fs_read(fd, pa, PGSIZE);
-        filesz -= PGSIZE;
-        va += PGSIZE;
+        length += PGSIZE;
       }
+      
+      pa = new_page(1);
+      _map(&(pcb->as), va + length, pa, 0x1);
+      fs_read(fd, pa, ph.p_filesz - length);
+      length += PGSIZE;
+
       int len = ph.p_memsz - ph.p_filesz;
-      while (len > 0) {
-        pa = new_page(1);
-        _map(&pcb->as, va, pa, 0x1);
-        memset(pa, 0, PGSIZE);
-        len -= PGSIZE;
-        va += PGSIZE;
+      if (len > 0) {
+        if (ph.p_memsz <= length){
+          memset((void *)(pa + (ph.p_filesz - (length - PGSIZE))), 0, len);
+        }
+        else {
+          memset((void *)(pa + ph.p_filesz - (length - PGSIZE)), 0, length - ph.p_filesz);
+          while (length + PGSIZE < ph.p_memsz) {
+            pa = new_page(1);
+            _map(&pcb->as, (void *)(ph.p_vaddr + length), pa, 0x1);
+            memset(pa, 0, PGSIZE);
+            length += PGSIZE;
+          }
+          pa = new_page(1);
+          _map(&pcb->as, (void *)(ph.p_vaddr + length), pa, 0x1);
+          memset(pa, 0, ph.p_memsz - length);
+          length += PGSIZE;
+        }
+      }
+      if (ph.p_vaddr + length > pcb->max_brk){
+        pcb->max_brk = ph.p_vaddr + length;
       }
     }
   }

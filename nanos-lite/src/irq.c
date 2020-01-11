@@ -7,7 +7,7 @@ static _Context* do_event(_Event e, _Context* c) {
     case _EVENT_IRQ_TIMER: Log("EVENT IRQ TIMER!"); _yield(); break;
     case _EVENT_SYSCALL: return do_syscall(c); break;
     case _EVENT_YIELD: return schedule(c); break;
-    default: panic("Unhandled event ID = %d", e.event);
+    default: panic("Unhandled event ID = %d", e.event); break;
   }
 
   return NULL;

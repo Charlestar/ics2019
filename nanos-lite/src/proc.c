@@ -8,7 +8,7 @@ extern void context_uload(PCB *pcb, const char *filename);
 static PCB pcb[MAX_NR_PROC] __attribute__((used)) = {};
 static PCB pcb_boot = {};
 PCB *current = NULL;   // 记录当前正在运行哪一个进程
-int fg_pcb;
+int fg_pcb = 0;
 
 void switch_boot_pcb() {
   current = &pcb_boot;
@@ -49,7 +49,6 @@ _Context* schedule(_Context *prev) {
   // current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
   current = &pcb[fg_pcb];
   fg_pcb = (fg_pcb + 1) & 0x3;
-  Log("next to run is %d", fg_pcb);
 
   // then return the new context
   return current->cp;

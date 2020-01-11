@@ -34,6 +34,7 @@ void init_proc() {
 
   // load program here
   context_uload(&pcb[0], "/bin/hello");
+  Log("load hello ok");
   context_uload(&pcb[1], "/bin/pal");
   context_uload(&pcb[2], "/bin/pal");
   context_uload(&pcb[3], "/bin/pal");

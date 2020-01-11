@@ -108,5 +108,7 @@ _Context *_ucontext(_AddressSpace *as, _Area ustack, _Area kstack, void *entry, 
   c->as = as;
   c->cs = 8;
   c->eip = (uintptr_t)entry;
+  // 设置正确中断状态, 使得将来返回到用户进程后CPU处于开中断状态
+  c->eflags.IF = 1;
   return c;
 }

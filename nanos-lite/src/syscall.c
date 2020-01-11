@@ -4,6 +4,7 @@
 #include "proc.h"
 
 extern void naive_uload(PCB *pcb, const char *filename);
+extern int mm_brk(uintptr_t brk, intptr_t increment);
 
 _Context* do_syscall(_Context *c) {
   uintptr_t a[4];
@@ -13,14 +14,14 @@ _Context* do_syscall(_Context *c) {
   a[3] = c->GPR4;
 
   switch (a[0]) {
-    case SYS_exit: _halt(a[1]);/*naive_uload(NULL, "/bin/init");*/ c->GPRx = 0; break;
+    case SYS_exit: _halt(a[1]); break;
     case SYS_yield: _yield(); c->GPRx = 0; break;
     case SYS_open: c->GPRx = fs_open((char*)a[1], (int)a[2], (int)a[3]); break;
     case SYS_read: c->GPRx = fs_read((int)a[1], (void*)a[2], (size_t)a[3]); break;
     case SYS_write: c->GPRx = fs_write((int)a[1], (void*)a[2], (size_t)a[3]); break;
     case SYS_close: c->GPRx = fs_close((int)a[1]); break;
     case SYS_lseek: c->GPRx = fs_lseek((int)a[1], (size_t)a[2], (int)a[3]); break;
-    case SYS_brk: c->GPRx = 0; break;
+    case SYS_brk: c->GPRx = mm_brk((uintptr_t)c->GPR2, (intptr_t)c->GPR3); break;
     case SYS_execve: naive_uload(NULL, (char*)a[1]); break;
     default: panic("Unhandled syscall ID = %d", a[0]);
   }

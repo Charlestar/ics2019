@@ -34,7 +34,6 @@ void init_proc() {
 
   // load program here
   context_uload(&pcb[0], "/bin/hello");
-  Log("load hello ok");
   context_uload(&pcb[1], "/bin/pal");
   context_uload(&pcb[2], "/bin/pal");
   context_uload(&pcb[3], "/bin/pal");
@@ -50,6 +49,7 @@ _Context* schedule(_Context *prev) {
   // current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
   current = &pcb[fg_pcb];
   fg_pcb = (fg_pcb + 1) & 0x3;
+  Log("next to run is %d", fg_pcb);
 
   // then return the new context
   return current->cp;

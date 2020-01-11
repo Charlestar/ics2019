@@ -38,6 +38,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
         va += PGSIZE;
       }
       printf("Loader OK\n");
+      printf("%s\n",filename);
       int len = ph.p_memsz - ph.p_filesz;
       while (len > 0) {
         pa = new_page(1);

@@ -16,6 +16,9 @@ void free_page(void *p) {
 
 /* The brk() system call handler. */
 int mm_brk(uintptr_t brk, intptr_t increment) {
+  if(current->max_brk == 0){
+    current->max_brk = OFF(brk) ? PTE_ADDR(brk)+PGSIZE : brk;
+  }
   while (current->max_brk < brk + increment){
     void *pa = new_page(1);
     _map(&current->as, (void *)current->max_brk, pa, 1);

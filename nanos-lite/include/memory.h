@@ -13,6 +13,19 @@
 #define PGROUNDUP(sz)   (((sz)+PGSIZE-1) & ~PGMASK)
 #define PGROUNDDOWN(a)  (((a)) & ~PGMASK)
 
+#define PGSHFT         12      // log2(PGSIZE)
+#define PTXSHFT        12      // Offset of PTX in a linear address
+#define PDXSHFT        22      // Offset of PDX in a linear address
+#define PDX(va)          (((uint32_t)(va) >> PDXSHFT) & 0x3ff)
+#define PTX(va)          (((uint32_t)(va) >> PTXSHFT) & 0x3ff)
+#define OFF(va)          ((uint32_t)(va) & 0xfff)
+#define PTE_ADDR(pte)    ((uint32_t)(pte) & ~0xfff)
+#define PDE_ADDR(pdir)   ((uint32_t)(pdir) & ~0xfff)
+#define PGADDR(d, t, o)  ((uint32_t)((d) << PDXSHFT | (t) << PTXSHFT | (o)))
+
+#define CROSS_PGBOUND(addr,len) ((addr&0xfff)+len-1>0xfff)
+#define VALID(entry) ((entry&0x1)==0x1)
+
 void* new_page(size_t);
 
 #endif

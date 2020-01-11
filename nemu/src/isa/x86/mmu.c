@@ -1,32 +1,19 @@
 #include "nemu.h"
-//#include "isa/mmu.h"
-
-typedef uint32_t PTE;
-typedef uint32_t PDE;
-#define PGSHFT         12      // log2(PGSIZE)
-#define PTXSHFT        12      // Offset of PTX in a linear address
-#define PDXSHFT        22      // Offset of PDX in a linear address
-#define PDX(va)          (((uint32_t)(va) >> PDXSHFT) & 0x3ff)
-#define PTX(va)          (((uint32_t)(va) >> PTXSHFT) & 0x3ff)
-#define OFF(va)          ((uint32_t)(va) & 0xfff)
-#define PTE_ADDR(pte)    ((uint32_t)(pte) & ~0xfff)
-#define PDE_ADDR(pdir)   ((uint32_t)(pdir) & ~0xfff)
-#define PGADDR(d, t, o)  ((uint32_t)((d) << PDXSHFT | (t) << PTXSHFT | (o)))
-
-#define CROSS_PGBOUND(addr,len) ((addr&0xfff)+len-1>0xfff)
-#define VALID(entry) ((entry&0x1)==0x1)
+#include "isa/mmu.h"
 
 paddr_t page_translate(vaddr_t addr) {
   uint32_t pdir_addr = (cpu.cr3.PDBR << 12) + (PDX(addr) * sizeof(PDE));
-  PDE pdir = paddr_read(pdir_addr, sizeof(PDE));
-  if (!VALID(pdir))
+  PDE pdir;
+  pdir.val = paddr_read(pdir_addr, sizeof(PDE));
+  if (!pdir.present)
     assert(0);
-  uint32_t pte_addr = PDE_ADDR(pdir) + PTX(addr) * sizeof(PTE);
-  PTE pte = paddr_read(pte_addr, 4);
-  if (!VALID(pte))
+  uint32_t pte_addr = PDE_ADDR(pdir.val) + PTX(addr) * sizeof(PTE);
+  PTE pte;
+  pte.val = paddr_read(pte_addr, 4);
+  if (!pte.present)
     assert(0);
   uint32_t inpage_off = OFF(addr);
-  return PTE_ADDR(pte) + inpage_off;
+  return PTE_ADDR(pte.val) + inpage_off;
 }
 
 uint32_t isa_vaddr_read(vaddr_t addr, int len) {

@@ -98,12 +98,8 @@ int _map(_AddressSpace *as, void *va, void *pa, int prot) {
 
 _Context *_ucontext(_AddressSpace *as, _Area ustack, _Area kstack, void *entry, void *args) {
   ustack.end -= 32;
-  for (int i = 0; i < 32; i++) {
-    ((char*)ustack.end)[i] = 0;
-  }
 
   _Context *c = (_Context *)ustack.end - 1;
-  ustack.end += 32;
   
   c->as = as;
   c->cs = 8;

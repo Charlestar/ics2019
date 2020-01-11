@@ -8,6 +8,7 @@ extern void context_uload(PCB *pcb, const char *filename);
 static PCB pcb[MAX_NR_PROC] __attribute__((used)) = {};
 static PCB pcb_boot = {};
 PCB *current = NULL;   // 记录当前正在运行哪一个进程
+int fg_pcb;
 
 void switch_boot_pcb() {
   current = &pcb_boot;
@@ -32,11 +33,11 @@ void init_proc() {
   Log("Initializing processes...");
 
   // load program here
-  context_uload(&pcb[0], "/bin/dummy");
-  //context_uload(&pcb[1], "/bin/dummy");
-  //context_uload(&pcb[0], "/bin/hello");
-  //context_uload(&pcb[1], "/bin/pal");
-
+  context_uload(&pcb[0], "/bin/hello");
+  context_uload(&pcb[1], "/bin/pal");
+  context_uload(&pcb[2], "/bin/pal");
+  context_uload(&pcb[3], "/bin/pal");
+  fg_pcb = 1;
 }
 // 进程调度，返回将要调度的进程上下文
 _Context* schedule(_Context *prev) {
@@ -44,8 +45,10 @@ _Context* schedule(_Context *prev) {
   current->cp = prev;
   
   // always select pcb[0] as the new process
-  current = &pcb[0];
+  // current = &pcb[0];
   // current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
+  current = &pcb[fg_pcb];
+  fg_pcb = (fg_pcb + 1) & 0x3;
 
   // then return the new context
   return current->cp;

@@ -21,7 +21,6 @@
 #define PGADDR(d, t, o)  ((uint32_t)((d) << PDXSHFT | (t) << PTXSHFT | (o)))
 
 #define CROSS_PGBOUND(addr,len) ((addr&0xfff)+len-1>0xfff)
-#define VALID(entry) ((entry&0x1)==0x1)
 
 /* the Control Register 0 */
 typedef union CR0 {

@@ -26,12 +26,14 @@ void init_proc() {
   //context_kload(&pcb[0], (void *)hello_fun);
   //context_uload(&pcb[1], "/bin/dummy");
   
-  //switch_boot_pcb();
+  //为了初始化current指针
+  switch_boot_pcb();
 
   Log("Initializing processes...");
 
   // load program here
-  context_uload(NULL, "/bin/dummy");
+  context_uload(&pcb[0], "/bin/dummy");
+  context_uload(&pcb[1], "/bin/dummy");
   //context_uload(&pcb[0], "/bin/hello");
   //context_uload(&pcb[1], "/bin/pal");
 

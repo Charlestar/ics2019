@@ -37,7 +37,7 @@ void init_proc() {
   context_uload(&pcb[1], "/bin/pal");
   context_uload(&pcb[2], "/bin/pal");
   context_uload(&pcb[3], "/bin/pal");
-  fg_pcb = 1;
+  fg_pcb = 0;
 }
 // 进程调度，返回将要调度的进程上下文
 _Context* schedule(_Context *prev) {

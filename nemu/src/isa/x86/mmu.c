@@ -6,12 +6,12 @@ paddr_t page_translate(vaddr_t addr, bool is_write) {
   PDE pdir;
   pdir.val = paddr_read(pdir_addr, sizeof(PDE));
   if (!pdir.present)
-    assert(0);
+    assert(pdir.present == 1);
   uint32_t pte_addr = PDE_ADDR(pdir.val) + PTX(addr) * sizeof(PTE);
   PTE pte;
-  pte.val = paddr_read(pte_addr, 4);
+  pte.val = paddr_read(pte_addr, sizeof(PTE));
   if (!pte.present)
-    assert(0);
+    assert(pte.present == 1);
   uint32_t inpage_off = OFF(addr);
   return PTE_ADDR(pte.val) + inpage_off;
 }

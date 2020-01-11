@@ -91,7 +91,7 @@ int _map(_AddressSpace *as, void *va, void *pa, int prot) {
       pdir_table[pdir_index] = (uint32_t)pgalloc_usr(1) | PTE_P;
     }
     PTE* pte = (PTE*)(PDE_ADDR(pdir_table[pdir_index]));
-    pte[pte_index] = (uint32_t)pa | PTE_P;
+    pte[pte_index] = PTE_ADDR(pa) | PTE_P;
   }
   return 0;
 }

@@ -3,7 +3,7 @@
 #include <nemu.h>
 
 #define PG_ALIGN __attribute((aligned(PGSIZE)))
-#define VALID(entry) ((entry&0x1)==0x1)
+#define VALID(entry) ((entry & 0x1) == 0x1)
 
 static PDE kpdirs[NR_PDE] PG_ALIGN = {};
 static PTE kptabs[(PMEM_SIZE + MMIO_SIZE) / PGSIZE] PG_ALIGN = {};

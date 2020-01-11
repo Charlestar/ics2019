@@ -3,7 +3,6 @@
 
 paddr_t page_translate(vaddr_t addr) {
   uint32_t pdir_addr = (cpu.cr3.PDBR << 12) + (PDX(addr) * sizeof(PDE));
-  Log("%x\n",cpu.cr3.PDBR);
   PDE pdir;
   pdir.val = paddr_read(pdir_addr, sizeof(PDE));
   if (!pdir.present)

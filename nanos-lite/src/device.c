@@ -17,12 +17,19 @@ static const char *keyname[256] __attribute__((used)) = {
   _KEYS(NAME)
 };
 
+extern int fg_pcb;
 size_t events_read(void *buf, size_t offset, size_t len) {
   //_yield();
   int key = read_key();
   if (key) {
     if ((key & 0x8000) != 0) {
       sprintf(buf, "kd %s\n", keyname[key & 0x7fff]);
+      switch (key & 0x7fff) {
+        case 0x2: fg_pcb = 1; Log("Switch to Process 1."); break;
+        case 0x3: fg_pcb = 2; Log("Switch to Process 2."); break;
+        case 0x4: fg_pcb = 3; Log("Switch to Process 3."); break;
+        default: fg_pcb = 1;
+      }
     }
     else {
       sprintf(buf, "ku %s\n", keyname[key & 0x7fff]);

@@ -20,7 +20,7 @@
 #define PDE_ADDR(pdir)   ((uint32_t)(pdir) & ~0xfff)
 #define PGADDR(d, t, o)  ((uint32_t)((d) << PDXSHFT | (t) << PTXSHFT | (o)))
 
-#define CROSS_PGBOUND(addr,len) ((addr&0xfff)+len-1>0xfff)
+#define CROSS_PGBOUND(addr,len) ((addr & 0xfff) + len - 1 > 0xfff)
 
 /* the Control Register 0 */
 typedef union CR0 {

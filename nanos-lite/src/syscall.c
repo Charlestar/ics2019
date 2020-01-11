@@ -13,7 +13,7 @@ _Context* do_syscall(_Context *c) {
   a[3] = c->GPR4;
 
   switch (a[0]) {
-    case SYS_exit: _halt(0);/*naive_uload(NULL, "/bin/init");*/ c->GPRx = 0; break;
+    case SYS_exit: _halt(a[1]);/*naive_uload(NULL, "/bin/init");*/ c->GPRx = 0; break;
     case SYS_yield: _yield(); c->GPRx = 0; break;
     case SYS_open: c->GPRx = fs_open((char*)a[1], (int)a[2], (int)a[3]); break;
     case SYS_read: c->GPRx = fs_read((int)a[1], (void*)a[2], (size_t)a[3]); break;

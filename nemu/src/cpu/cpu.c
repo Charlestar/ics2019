@@ -1,5 +1,7 @@
 #include "cpu/exec.h"
 
+extern bool isa_query_intr(void);
+
 CPU_state cpu;
 
 // I can add more if necessary
@@ -18,6 +20,9 @@ vaddr_t exec_once(void) {
   decinfo.seq_pc = cpu.pc;
   isa_exec(&decinfo.seq_pc);
   update_pc();
+  // 轮询INTR引脚的代码,
+  // 每次执行完一条指令就查看是否有硬件中断到来
+  if (isa_query_intr()) update_pc();
 
   return decinfo.seq_pc;
 }

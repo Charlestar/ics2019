@@ -2,6 +2,7 @@
 #include <amdev.h>
 
 size_t serial_write(const void *buf, size_t offset, size_t len) {
+  //_yield();
   for(int i = 0; i < len; i++){
     _putc(*(char*)buf++);
   }
@@ -16,12 +17,31 @@ static const char *keyname[256] __attribute__((used)) = {
   _KEYS(NAME)
 };
 
+extern int fg_pcb;
 size_t events_read(void *buf, size_t offset, size_t len) {
+  //_yield();
   int key = read_key();
   if (key) {
     if ((key & 0x8000) != 0) {
       sprintf(buf, "kd %s\n", keyname[key & 0x7fff]);
-      // sprintf(buf, "kd RETURN\n");
+      if(keyname[key & 0x7fff][0]=='F' && keyname[key & 0x7fff][1]){
+      switch(keyname[key & 0x7fff][1]){
+        case '1': case '2': case '3':
+          fg_pcb = keyname[key & 0x7fff][1] - '0'; 
+          Log("Switch to Process %d!", fg_pcb);
+          break;
+        default:
+          Log("Undefined Process!");
+      }
+    }
+      /*
+      switch (key & 0x7fff) {
+        case 0x2: fg_pcb = 1; Log("Switch to Process 1."); break;
+        case 0x3: fg_pcb = 2; Log("Switch to Process 2."); break;
+        case 0x4: fg_pcb = 3; Log("Switch to Process 3."); break;
+        default: fg_pcb = 1;
+      }
+      */
     }
     else {
       sprintf(buf, "ku %s\n", keyname[key & 0x7fff]);
@@ -42,6 +62,7 @@ size_t dispinfo_read(void *buf, size_t offset, size_t len) {
 }
 
 size_t fb_write(const void *buf, size_t offset, size_t len) {
+  //_yield();
   int x, y, temp;
   temp = offset / 4;
   y = temp / screen_width();

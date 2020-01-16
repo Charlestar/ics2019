@@ -52,7 +52,7 @@ int _vme_init(void* (*pgalloc_f)(size_t), void (*pgfree_f)(void*)) {
 
   return 0;
 }
-
+// 用于创建一个默认的地址空间
 int _protect(_AddressSpace *as) {
   PDE *updir = (PDE*)(pgalloc_usr(1));
   as->ptr = updir;
@@ -63,7 +63,7 @@ int _protect(_AddressSpace *as) {
 
   return 0;
 }
-
+// 用于销毁指定的地址空间
 void _unprotect(_AddressSpace *as) {
 }
 
@@ -78,11 +78,29 @@ void __am_switch(_Context *c) {
     cur_as = c->as;
   }
 }
-
+// 将地址空间as中虚拟地址va所在的虚拟页, 以prot的权限映射到pa所在的物理页.
+// 当prot中的present位为0时, 表示让va的映射无效.
 int _map(_AddressSpace *as, void *va, void *pa, int prot) {
+  if((prot & 0x1) == 0x1) {
+    PDE* pdir = (PDE *)as->ptr;
+    if ((pdir[PDX(va)] & PTE_P) != 1) {
+      pdir[PDX(va)] = (uint32_t)pgalloc_usr(1) | PTE_P;
+    }
+    PTE* pte = (PTE*)(PTE_ADDR(pdir[PDX(va)]));
+    pte[PTX(va)] = PTE_ADDR(pa) | PTE_P;
+  }
   return 0;
 }
 
 _Context *_ucontext(_AddressSpace *as, _Area ustack, _Area kstack, void *entry, void *args) {
-  return NULL;
+  ustack.end -= 32;
+
+  _Context *c = (_Context *)ustack.end - 1;
+  
+  c->as = as;
+  c->cs = 8;
+  c->eip = (uintptr_t)entry;
+  // 设置正确中断状态, 使得将来返回到用户进程后CPU处于开中断状态
+  c->eflags.IF = 1;
+  return c;
 }

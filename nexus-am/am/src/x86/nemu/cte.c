@@ -1,7 +1,10 @@
 #include <am.h>
 #include <x86.h>
-
 #include "klib.h"
+
+extern void __am_get_cur_as(_Context *c);
+extern void __am_switch(_Context *c);
+
 static _Context* (*user_handler)(_Event, _Context*) = NULL;
 
 void __am_irq0();
@@ -10,10 +13,12 @@ void __am_vectrap();
 void __am_vecnull();
 
 _Context* __am_irq_handle(_Context *c) {
+  __am_get_cur_as(c);
   _Context *next = c;
   if (user_handler) {
     _Event ev = {0};
     switch (c->irq) {
+      case 0x20: ev.event = _EVENT_IRQ_TIMER; break;
       case 0x80: ev.event = _EVENT_SYSCALL; break;
       case 0x81: ev.event = _EVENT_YIELD; break;
       default: ev.event = _EVENT_ERROR; break;
@@ -24,7 +29,7 @@ _Context* __am_irq_handle(_Context *c) {
       next = c;
     }
   }
-
+  __am_switch(next);
   return next;
 }
 
@@ -49,9 +54,12 @@ int _cte_init(_Context*(*handler)(_Event, _Context*)) {
 
   return 0;
 }
-
+// 创建上下文
 _Context *_kcontext(_Area stack, void (*entry)(void *), void *arg) {
-  return NULL;
+  _Context *c = (_Context *)stack.end - 1;
+  c->cs = 8;
+  c->eip = (uintptr_t)entry;
+  return c;
 }
 
 void _yield() {

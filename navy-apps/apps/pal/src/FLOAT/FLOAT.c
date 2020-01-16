@@ -2,14 +2,23 @@
 #include <stdint.h>
 #include <assert.h>
 
+#define sign(x) (x & 0x80000000)
+
+typedef union {
+  struct {
+    uint32_t m : 23;
+    uint32_t e : 8;
+    uint32_t s : 1;
+  };
+  uint32_t val;
+} Float;
+
 FLOAT F_mul_F(FLOAT a, FLOAT b) {
-  assert(0);
-  return 0;
+  return (a * b) >> 16;
 }
 
 FLOAT F_div_F(FLOAT a, FLOAT b) {
-  assert(0);
-  return 0;
+  return (a / b) << 16;
 }
 
 FLOAT f2F(float a) {
@@ -23,13 +32,21 @@ FLOAT f2F(float a) {
    * performing arithmetic operations on it directly?
    */
 
-  assert(0);
-  return 0;
+  Float f;
+  f.val = *(uint32_t *)&a;
+  uint32_t m = f.m | (1 << 23);
+  int shift = f.e - 127;
+  if (shift < 0) {
+    m >>= (-shift);
+  }
+  else {
+    m <<= shift;
+  }
+  return (sign(f.val) ? -m : m);
 }
 
 FLOAT Fabs(FLOAT a) {
-  assert(0);
-  return 0;
+  return (sign(a) ? -a : a);
 }
 
 /* Functions below are already implemented */

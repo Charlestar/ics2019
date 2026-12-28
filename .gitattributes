@@ -1,0 +1,11 @@
+# Vendored third-party libraries, benchmarks, and games (avoid skewing repository language stats)
+navy-apps/libs/libc/** linguist-vendored
+navy-apps/apps/pal/** linguist-vendored
+navy-apps/apps/lua/** linguist-vendored
+navy-apps/apps/litenes/** linguist-vendored
+nexus-am/apps/litenes/** linguist-vendored
+nexus-am/apps/coremark/** linguist-vendored
+nexus-am/apps/dhrystone/** linguist-vendored
+
+# Newlib C fragment/table includes (.t is otherwise misclassified as Perl/Raku by Linguist)
+*.t linguist-language=C

@@ -114,146 +114,184 @@ static int cmd_help(char *args) {
 }
 
 static int cmd_si(char *args) {
-	char *s_num = strtok(NULL, " ");
-	unsigned int num=0;
+  (void)args;
+  char *s_num = strtok(NULL, " ");
+  uint64_t num = 0;
 
-	if (s_num==NULL) num=1;
-	else {
-		while (*s_num!='\0'){
-			if(*s_num>='0'&&*s_num<='9'){
-				num=10*num+(*s_num-'0');//maybe this will cause overflow
-				s_num++;
-			}
-			else{
-				printf("Unknow command '%s'\n", s_num);
-				return 0;
-			}
-		}
-	}
+  if (s_num == NULL) {
+    num = 1;
+  } else {
+    char *endptr = NULL;
+    if (*s_num == '-' || *s_num == '\0') {
+      printf("Unknown argument '%s'\n", s_num);
+      return 0;
+    }
+    num = strtoull(s_num, &endptr, 10);
+    if (*endptr != '\0') {
+      printf("Unknown argument '%s'\n", s_num);
+      return 0;
+    }
+  }
 
-	cpu_exec(num);
-	return 0;
+  cpu_exec(num);
+  return 0;
 }
 
-static int cmd_info(char *args){
-	char *arg=strtok(NULL, " ");
-	switch(*arg){
-		case 'w': printf("%s\t %-8s\t %-8s\t\n","Num","Type","What");
-				  wp_display();
-				  break;
-		case 'r': isa_reg_display(); break;
-		default: printf("Unknow command '%s'\n", arg);
-	}
-	return 0;
+static int cmd_info(char *args) {
+  (void)args;
+  char *arg = strtok(NULL, " ");
+  if (arg == NULL) {
+    printf("Usage: info r | info w\n");
+    return 0;
+  }
+  if (strcmp(arg, "w") == 0) {
+    printf("%s\t %-8s\t %s\n", "Num", "Type", "What");
+    wp_display();
+  } else if (strcmp(arg, "r") == 0) {
+    isa_reg_display();
+  } else {
+    printf("Unknown subcommand '%s'\n", arg);
+  }
+  return 0;
 }
 
-static int cmd_x(char *args){
-//we must input a number, otherwise there will be wrong
-	char *s_num = strtok(NULL, " ");
-	uint32_t num = 0;
-	sscanf(s_num, "%d", &num);
+static int cmd_x(char *args) {
+  (void)args;
+  char *s_num = strtok(NULL, " ");
+  if (s_num == NULL) {
+    printf("Usage: x N EXPR\n");
+    return 0;
+  }
+  uint32_t num = 0;
+  if (sscanf(s_num, "%u", &num) != 1) {
+    printf("Invalid count '%s'\n", s_num);
+    return 0;
+  }
 
-	char *EXPR = strtok(NULL, "\n");
-	bool success=true;
-	uint32_t addr;
-	addr = expr(EXPR, &success);
-	if (!success){
-		printf("WRONG EXPRESSION\n");
-		return 0;
-	}
+  char *EXPR = strtok(NULL, "\n");
+  if (EXPR == NULL) {
+    printf("Usage: x N EXPR\n");
+    return 0;
+  }
+  bool success = true;
+  uint32_t addr = expr(EXPR, &success);
+  if (!success) {
+    printf("WRONG EXPRESSION\n");
+    return 0;
+  }
 
-	short cline=0;					//用来进行换行，每行输出4个字，行首为此处地址
-	for(int i=0; i<num; i++){
-		if (cline == 0) printf("0x%08x:\t", addr);
-		printf("0x%08x\t", paddr_read(addr, 4));
-		if (cline == 3) printf("\n");
-		cline = (cline + 1) % 4;
-		addr += 4;
-	}
-	printf("\n");
-	return 0;
+  for (uint32_t i = 0; i < num; i++) {
+    if (i % 4 == 0) printf("0x%08x:\t", addr);
+    printf("0x%08x\t", vaddr_read(addr, 4));
+    if (i % 4 == 3 || i + 1 == num) printf("\n");
+    addr += 4;
+  }
+  return 0;
 }
 
-static int cmd_p(char *args){
-	uint32_t value;
-	bool success=true;
-	char *EXPR=strtok(NULL, "\n");
-	value=expr(EXPR,&success);
-	if(success) printf("%u\n",value);
-	else printf("WRONG EXPRESSION\n");
-	return 0;
+static int cmd_p(char *args) {
+  (void)args;
+  char *EXPR = strtok(NULL, "\n");
+  if (EXPR == NULL) {
+    printf("Usage: p EXPR\n");
+    return 0;
+  }
+  bool success = true;
+  uint32_t value = expr(EXPR, &success);
+  if (success) printf("%u (0x%08x)\n", value, value);
+  else printf("WRONG EXPRESSION\n");
+  return 0;
 }
 
-static int cmd_w(char *args){
-	char *EXPR = strtok(NULL, "\n");
-	int num;
-	num = new_wp(EXPR);
-	if (num != -1)
-		printf("Watchpoint %d: %s\n", num, EXPR);
-	else
-		printf("No such thing to watch\n");
-	
-	return 0;
+static int cmd_w(char *args) {
+  (void)args;
+  char *EXPR = strtok(NULL, "\n");
+  if (EXPR == NULL) {
+    printf("Usage: w EXPR\n");
+    return 0;
+  }
+  int num = new_wp(EXPR);
+  if (num != -1)
+    printf("Watchpoint %d: %s\n", num, EXPR);
+  else
+    printf("Failed to set watchpoint for '%s'\n", EXPR);
+
+  return 0;
 }
 
-static int cmd_d(char *args){
-	int num;
-	char *s_num = strtok(NULL, " ");
-	sscanf(s_num, "%d", &num);
-	free_wp(num);
-	return 0;
+static int cmd_d(char *args) {
+  (void)args;
+  char *s_num = strtok(NULL, " ");
+  int num = 0;
+  if (s_num == NULL || sscanf(s_num, "%d", &num) != 1) {
+    printf("Usage: d N\n");
+    return 0;
+  }
+  free_wp(num);
+  return 0;
 }
 
 static int cmd_detach(char *args) {
-	difftest_detach();
-	//difftest_step();
-	difftest_skip_dut(0, 0);
-	difftest_skip_ref();
-	return 0;
+  (void)args;
+  difftest_detach();
+  return 0;
 }
 
 static int cmd_attach(char *args) {
-	difftest_attach();
-	#ifdef DIFF_TEST
-		printf("DiffTest attached!\n");
-	#else
-		printf("Please open the DiffTest first!\n");
-	#endif
-	return 0;
+  (void)args;
+  difftest_attach();
+#ifdef DIFF_TEST
+  printf("DiffTest attached!\n");
+#else
+  printf("Please open the DiffTest first!\n");
+#endif
+  return 0;
 }
 
 static int cmd_save(char *args) {
-	char *path = strtok(NULL, " ");
-	if (path == NULL) {
-		printf("Please Input the Path to Save!\n");
-		return 0;
-	}
-	else {
-		FILE *fp = fopen(path, "w");
-		assert(fp);
-		fwrite(&cpu, 1, sizeof(cpu), fp);
-		fwrite(pmem, 1, PMEM_SIZE, fp);
-		fclose(fp);
-		printf("Successfully Save to the Path.\n");
-		return 0;
-	}
+  (void)args;
+  char *path = strtok(NULL, " ");
+  if (path == NULL) {
+    printf("Usage: save [path]\n");
+    return 0;
+  }
+  FILE *fp = fopen(path, "wb");
+  if (fp == NULL) {
+    printf("Cannot open '%s' for writing.\n", path);
+    return 0;
+  }
+  if (fwrite(&cpu, sizeof(cpu), 1, fp) != 1 ||
+      fwrite(pmem, 1, PMEM_SIZE, fp) != PMEM_SIZE) {
+    printf("Failed to write snapshot to '%s'.\n", path);
+    fclose(fp);
+    return 0;
+  }
+  fclose(fp);
+  printf("Successfully saved state to '%s'.\n", path);
+  return 0;
 }
 
 static int cmd_load(char *args) {
-	char *path = strtok(NULL, " ");
-	if (path == NULL){
-		printf("Please Input the Path to Load!\n");
-		return 0;
-	}
-	else {
-		FILE *fp = fopen(path, "r");
-		assert(fp);
-		fread(&cpu, 1, sizeof(cpu), fp);
-		fread(pmem, 1, PMEM_SIZE, fp);
-		fclose(fp);
-		printf("Successfully Load from the Path.\n");
-		return 0;
-	}
+  (void)args;
+  char *path = strtok(NULL, " ");
+  if (path == NULL) {
+    printf("Usage: load [path]\n");
+    return 0;
+  }
+  FILE *fp = fopen(path, "rb");
+  if (fp == NULL) {
+    printf("Cannot open '%s' for reading.\n", path);
+    return 0;
+  }
+  if (fread(&cpu, sizeof(cpu), 1, fp) != 1 ||
+      fread(pmem, 1, PMEM_SIZE, fp) != PMEM_SIZE) {
+    printf("Failed to read snapshot from '%s'.\n", path);
+    fclose(fp);
+    return 0;
+  }
+  fclose(fp);
+  printf("Successfully loaded state from '%s'.\n", path);
+  return 0;
 }
 
 void ui_mainloop(int is_batch_mode) {

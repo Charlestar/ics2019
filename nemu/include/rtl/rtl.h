@@ -135,19 +135,13 @@ static inline void rtl_not(rtlreg_t *dest, const rtlreg_t* src1) {
   *dest = ~(*src1);
 }
 
-/**************there may be some bugs****************************/
 static inline void rtl_sext(rtlreg_t* dest, const rtlreg_t* src1, int width) {
   // dest <- signext(src1[(width * 8 - 1) .. 0])
-  /*
-  rtl_andi(&t0, src1, 0xffffffffu >> (8*(4-width)));
-  if((t0 >> (8*width-1)) == 0x1) rtl_ori(dest, &t0, 0xffffffffu << 8*width);
-  else rtl_mv(dest, &t0);
-  */
   assert(width == 1 || width == 2 || width == 4);
-  switch(width){
-    case 1 : *dest = (int32_t)((int8_t)(*src1&0xff)); break;
-    case 2 : *dest = (int32_t)((int16_t)(*src1&0xffff)); break;
-    default : *dest = (int32_t) *src1;
+  switch (width) {
+    case 1: *dest = (uint32_t)(int32_t)(int8_t)(*src1 & 0xffu); break;
+    case 2: *dest = (uint32_t)(int32_t)(int16_t)(*src1 & 0xffffu); break;
+    default: *dest = *src1; break;
   }
 }
 
@@ -159,15 +153,13 @@ static inline void rtl_setrelopi(uint32_t relop, rtlreg_t *dest,
 
 static inline void rtl_msb(rtlreg_t* dest, const rtlreg_t* src1, int width) {
   // dest <- src1[width * 8 - 1]
-  rtl_andi(&t0, src1, 0xffffffffu >> (8*(4-width)));
-  rtl_shri(dest, &t0, 8*width-1);
+  assert(width == 1 || width == 2 || width == 4);
+  *dest = ((*src1) >> (width * 8 - 1)) & 1u;
 }
 
 static inline void rtl_mux(rtlreg_t* dest, const rtlreg_t* cond, const rtlreg_t* src1, const rtlreg_t* src2) {
   // dest <- (cond ? src1 : src2)
-  rtl_setrelopi(RELOP_EQ, &t0, cond, 0x0);
-  if(t0) *dest = *src1;
-  else *dest = *src2;
+  *dest = (*cond ? *src1 : *src2);
 }
 
 #include "isa/rtl.h"

@@ -41,36 +41,36 @@ void reg_test() {
 }
 
 void isa_reg_display() {
-	printf("eax\t 0x%-8x\t %u\n", cpu.eax, cpu.eax);
-	printf("ebx\t 0x%-8x\t %u\n", cpu.ebx, cpu.ebx);
-    printf("ecx\t 0x%-8x\t %u\n", cpu.ecx, cpu.ecx);
-    printf("edx\t 0x%-8x\t %u\n", cpu.edx, cpu.edx);
-    printf("esi\t 0x%-8x\t %u\n", cpu.esi, cpu.esi);
-    printf("edi\t 0x%-8x\t %u\n", cpu.edi, cpu.edi);
-    printf("ebp\t 0x%-8x\t %u\n", cpu.ebp, cpu.ebp);
-    printf("esp\t 0x%-8x\t %u\n", cpu.esp, cpu.esp);
+  printf("eax\t 0x%08x\t %u\n", cpu.eax, cpu.eax);
+  printf("ebx\t 0x%08x\t %u\n", cpu.ebx, cpu.ebx);
+  printf("ecx\t 0x%08x\t %u\n", cpu.ecx, cpu.ecx);
+  printf("edx\t 0x%08x\t %u\n", cpu.edx, cpu.edx);
+  printf("esi\t 0x%08x\t %u\n", cpu.esi, cpu.esi);
+  printf("edi\t 0x%08x\t %u\n", cpu.edi, cpu.edi);
+  printf("ebp\t 0x%08x\t %u\n", cpu.ebp, cpu.ebp);
+  printf("esp\t 0x%08x\t %u\n", cpu.esp, cpu.esp);
+  printf("eip\t 0x%08x\t %u\n", cpu.pc, cpu.pc);
 }
 
 uint32_t isa_reg_str2val(const char *s, bool *success) {
-	int i;
-	for (i = 0; i < 8; i++){
-		if (strcmp (s, reg_name(i, 4)) == 0){
-			*success = true;
-			return reg_l(i);
-		}
-		else if (strcmp (s, reg_name(i, 2)) == 0){
-			*success = true;
-			return reg_w(i);
-		}
-		else if (strcmp (s, reg_name(i, 1)) == 0){
-			*success = true;
-			return reg_b(i);
-		}
-		else if (strcmp (s, "pc") == 0){
-			*success = true;
-			return cpu.pc;
-		}
-	}
-	*success = false;
-	return 0;
+  if (strcmp(s, "pc") == 0 || strcmp(s, "eip") == 0) {
+    *success = true;
+    return cpu.pc;
+  }
+  for (int i = 0; i < 8; i++) {
+    if (strcmp(s, reg_name(i, 4)) == 0) {
+      *success = true;
+      return reg_l(i);
+    }
+    if (strcmp(s, reg_name(i, 2)) == 0) {
+      *success = true;
+      return reg_w(i);
+    }
+    if (strcmp(s, reg_name(i, 1)) == 0) {
+      *success = true;
+      return reg_b(i);
+    }
+  }
+  *success = false;
+  return 0;
 }

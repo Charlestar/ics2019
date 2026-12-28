@@ -40,34 +40,27 @@ static inline void rtl_pop(rtlreg_t* dest) {
 static inline void rtl_is_sub_overflow(rtlreg_t* dest,
     const rtlreg_t* res, const rtlreg_t* src1, const rtlreg_t* src2, int width) {
   // dest <- is_overflow(src1 - src2)
-  rtl_xor(&t0, src1, src2);
-  rtl_xor(&t1, src1, res);
-  rtl_and(&t0, &t0, &t1);
-  rtl_msb(dest, &t0, width);
+  rtlreg_t tmp = (*src1 ^ *src2) & (*src1 ^ *res);
+  rtl_msb(dest, &tmp, width);
 }
 
 static inline void rtl_is_sub_carry(rtlreg_t* dest,
     const rtlreg_t* res, const rtlreg_t* src1) {
   // dest <- is_carry(src1 - src2)
-  rtl_setrelop(RELOP_GTU, &t0, res, src1);
-  rtl_mv(dest, &t0);
+  *dest = (*res > *src1) ? 1u : 0u;
 }
 
 static inline void rtl_is_add_overflow(rtlreg_t* dest,
     const rtlreg_t* res, const rtlreg_t* src1, const rtlreg_t* src2, int width) {
   // dest <- is_overflow(src1 + src2)
-  rtl_xor(&t0, src1, src2);
-  rtl_not(&t0, &t0);
-  rtl_xor(&t1, src1, res);
-  rtl_and(&t0, &t0, &t1);
-  rtl_msb(dest, &t0, width);
+  rtlreg_t tmp = (~(*src1 ^ *src2)) & (*src1 ^ *res);
+  rtl_msb(dest, &tmp, width);
 }
 
 static inline void rtl_is_add_carry(rtlreg_t* dest,
     const rtlreg_t* res, const rtlreg_t* src1) {
   // dest <- is_carry(src1 + src2)
-  rtl_setrelop(RELOP_LTU, &t0, res, src1);
-  rtl_mv(dest, &t0);
+  *dest = (*res < *src1) ? 1u : 0u;
 }
 
 #define make_rtl_setget_eflags(f) \
@@ -85,15 +78,17 @@ make_rtl_setget_eflags(SF)
 
 static inline void rtl_update_ZF(const rtlreg_t* result, int width) {
   // eflags.ZF <- is_zero(result[width * 8 - 1 .. 0])
-  rtl_andi(&t0, result, 0xffffffffu >> 8*(4-width));
-  rtl_setrelopi(RELOP_EQ, &t1, &t0, 0x0);
-  rtl_set_ZF(&t1);
+  assert(width == 1 || width == 2 || width == 4);
+  rtlreg_t masked = *result & (0xffffffffu >> ((4 - width) * 8));
+  rtlreg_t zf = (masked == 0) ? 1u : 0u;
+  rtl_set_ZF(&zf);
 }
 
 static inline void rtl_update_SF(const rtlreg_t* result, int width) {
   // eflags.SF <- is_sign(result[width * 8 - 1 .. 0])
-  rtl_msb(&t0, result, width);
-  rtl_set_SF(&t0);
+  rtlreg_t sf;
+  rtl_msb(&sf, result, width);
+  rtl_set_SF(&sf);
 }
 
 static inline void rtl_update_ZFSF(const rtlreg_t* result, int width) {

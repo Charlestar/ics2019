@@ -14,10 +14,9 @@
 #define HAS_IOE
 
 #include <stdint.h>
+#include <stdbool.h>
 #include <assert.h>
 #include <string.h>
-
-typedef uint8_t bool;
 
 typedef uint32_t rtlreg_t;
 
@@ -25,9 +24,6 @@ typedef uint32_t paddr_t;//物理地址
 typedef uint32_t vaddr_t;//虚拟地址
 
 typedef uint16_t ioaddr_t;
-
-#define false 0
-#define true 1
 
 #include "debug.h"
 #include "macro.h"

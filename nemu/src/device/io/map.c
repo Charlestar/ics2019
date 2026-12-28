@@ -32,7 +32,8 @@ uint32_t map_read(paddr_t addr, int len, IOMap *map) {
   uint32_t offset = addr - map->low;
   invoke_callback(map->callback, offset, len, false); // prepare data to read
 
-  uint32_t data = *(uint32_t *)(map->space + offset) & (~0u >> ((4 - len) << 3));
+  uint32_t data = 0;
+  memcpy(&data, map->space + offset, len);
   return data;
 }
 

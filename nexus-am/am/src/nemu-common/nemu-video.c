@@ -5,7 +5,7 @@
 extern int screen_width();
 extern int screen_height();
 extern void draw_sync();
-#define min(x, y) x < y ? x : y
+#define min(x, y) ((x) < (y) ? (x) : (y))
 
 size_t __am_video_read(uintptr_t reg, void *buf, size_t size) {
   switch (reg) {
@@ -23,21 +23,27 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
   switch (reg) {
     case _DEVREG_VIDEO_FBCTL: {
       _DEV_VIDEO_FBCTL_t *ctl = (_DEV_VIDEO_FBCTL_t *)buf;
-      
-      int W = screen_width();
-      int H = screen_height();
-      uint32_t *fb = (uint32_t *)(uintptr_t)FB_ADDR;
 
-      int x = ctl->x, y = ctl->y, w = ctl->w, h = ctl->h;
-      uint32_t *pixels = ctl->pixels;
+      if (ctl->w > 0 && ctl->h > 0 && ctl->pixels != NULL) {
+        int W = screen_width();
+        int H = screen_height();
+        uint32_t *fb = (uint32_t *)(uintptr_t)FB_ADDR;
 
-      int cp_int = min(w, W - x);
-      for (int i = 0; i < h && y + i < H; i ++){
-        int offset = (y + i) * W + x;
-        for (int j = 0; j < cp_int; j ++){
-          fb[offset + j] = pixels[j];
+        int x = ctl->x, y = ctl->y, w = ctl->w, h = ctl->h;
+        uint32_t *pixels = ctl->pixels;
+
+        if (x < W && y < H) {
+          int x_start = x < 0 ? -x : 0;
+          int y_start = y < 0 ? -y : 0;
+          int x_end = min(w, W - x);
+          int y_end = min(h, H - y);
+          for (int i = y_start; i < y_end; i++) {
+            int offset = (y + i) * W + x;
+            for (int j = x_start; j < x_end; j++) {
+              fb[offset + j] = pixels[i * w + j];
+            }
+          }
         }
-        pixels += w;
       }
 
       if (ctl->sync) {

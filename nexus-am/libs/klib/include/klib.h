@@ -19,10 +19,12 @@
 #define strncmp my_strncmp
 #define memset my_memset
 #define memcpy my_memcpy
+#define memmove my_memmove
 #define memcmp my_memcmp
 #define printf my_printf
 #define vsprintf my_vsprintf
 #define sprintf my_sprintf
+#define vsnprintf my_vsnprintf
 #define snprintf my_snprintf
 #endif
 

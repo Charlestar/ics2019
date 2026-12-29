@@ -16,41 +16,30 @@ enum {
   TK_UNEQ,
   TK_AND,
   TK_DEREF,
-
-  /* TODO: Add more token types */
-
+  TK_NEG,
 };
-//'*'==42; '+'==43; '-'==45; '/'==47
 
 static struct rule {
   char *regex;
   int token_type;
 } rules[] = {
-
-  /* TODO: Add more rules.
-   * Pay attention to the precedence level of different rules.
-   */
-
-	/* the reason why use "\\+" is that the "\" should be transferred meaning in C language,
-	 * so the regex can receive "\+"
-	 */
-  {" +", TK_NOTYPE},    // spaces
-  {"\\(", '('},			// left_bracket
-  {"\\)", ')'},			// right_bracket
-  {"(0x|0X)([0-9]|[a-f]|[A-F])+", NUM_16},	// num_16
-  {"[0-9]+", NUM},		// num_10
-  {"\\$[a-z]{2,3}", REG},// reg
-  {"\\*", '*'},			// multiply OR TK_DEREF
-  {"/", '/'},			// divide
-  {"\\+", '+'},         // plus
-  {"-", '-'},			// minus
-  {"==", TK_EQ},		// equal
-  {"!=", TK_UNEQ},		// unequal
-  {"&&", TK_AND},		// and
-
+  {" +", TK_NOTYPE},                    // spaces
+  {"\\(", '('},                         // left_bracket
+  {"\\)", ')'},                         // right_bracket
+  {"(0x|0X)[0-9a-fA-F]+", NUM_16},      // hexadecimal number
+  {"[0-9]+", NUM},                      // decimal number
+  {"\\$[a-z]{2,3}", REG},               // register
+  {"\\*", '*'},                         // multiply or dereference
+  {"/", '/'},                           // divide
+  {"\\+", '+'},                         // plus
+  {"-", '-'},                           // minus or unary negation
+  {"==", TK_EQ},                        // equal
+  {"!=", TK_UNEQ},                      // unequal
+  {"&&", TK_AND},                       // logical and
 };
 
-#define NR_REGEX (sizeof(rules) / sizeof(rules[0]) )
+#define NR_REGEX (sizeof(rules) / sizeof(rules[0]))
+#define NR_TOKENS 4096
 
 static regex_t re[NR_REGEX] = {};
 
@@ -62,7 +51,7 @@ void init_regex() {
   char error_msg[128];
   int ret;
 
-  for (i = 0; i < NR_REGEX; i ++) {
+  for (i = 0; i < (int)NR_REGEX; i ++) {
     ret = regcomp(&re[i], rules[i].regex, REG_EXTENDED);
     if (ret != 0) {
       regerror(ret, &re[i], error_msg, 128);
@@ -76,201 +65,224 @@ typedef struct token {
   char str[32];
 } Token;
 
-static Token tokens[32] __attribute__((used)) = {};
-static int nr_token __attribute__((used))  = 0;
+static Token tokens[NR_TOKENS] __attribute__((used)) = {};
+static int nr_token __attribute__((used)) = 0;
 
-void copy(char* sour, int len, char *dest){
-	int i,j=0;
-	for (i = 0; i < len; i++){
-		if(*(sour + i) != ' '){
-			*(dest + j) = *(sour + i);
-			j++;
-		}
-	}
-	*(dest + j) = '\0';
+static void copy_substr(const char *src, int len, char *dest, size_t dest_size) {
+  if (len < 0) len = 0;
+  if ((size_t)len >= dest_size) {
+    len = (int)dest_size - 1;
+  }
+  memcpy(dest, src, (size_t)len);
+  dest[len] = '\0';
 }
 
 static bool make_token(char *e) {
-	int position = 0;
-	int i;
-	regmatch_t pmatch;
+  int position = 0;
+  int i;
+  regmatch_t pmatch;
 
-	nr_token = 0;
+  nr_token = 0;
 
-	while (e[position] != '\0') {
-		/* Try all rules one by one. */
-		for (i = 0; i < NR_REGEX; i ++) {
-			if (regexec(&re[i], e + position, 1, &pmatch, 0) == 0 && pmatch.rm_so == 0) {
-				char *substr_start = e + position;
-				int substr_len = pmatch.rm_eo;
+  while (e[position] != '\0') {
+    /* Try all rules one by one. */
+    for (i = 0; i < (int)NR_REGEX; i ++) {
+      if (regexec(&re[i], e + position, 1, &pmatch, 0) == 0 && pmatch.rm_so == 0) {
+        char *substr_start = e + position;
+        int substr_len = pmatch.rm_eo;
+        position += substr_len;
 
-				/***********************************************************************
-				Log("match rules[%d] = \"%s\" at position %d with len %d: %.*s",
-						i, rules[i].regex, position, substr_len, substr_len, substr_start);
-						***********************************************************/
-				position += substr_len;
+        if (rules[i].token_type == TK_NOTYPE) {
+          break;
+        }
+        if (nr_token >= NR_TOKENS) {
+          printf("Expression has too many tokens (max %d)\n", NR_TOKENS);
+          return false;
+        }
 
-				/* TODO: Now a new token is recognized with rules[i]. Add codes
-				 * to record the token in the array `tokens'. For certain types
-				 * of tokens, some extra actions should be performed.
-				 */
+        Token temp;
+        temp.type = rules[i].token_type;
+        temp.str[0] = '\0';
+        switch (rules[i].token_type) {
+          case NUM:
+            copy_substr(substr_start, substr_len, temp.str, sizeof(temp.str));
+            break;
+          case NUM_16:
+            copy_substr(substr_start + 2, substr_len - 2, temp.str, sizeof(temp.str));
+            break;
+          case REG:
+            copy_substr(substr_start + 1, substr_len - 1, temp.str, sizeof(temp.str));
+            break;
+          default:
+            break;
+        }
+        tokens[nr_token++] = temp;
+        break;
+      }
+    }
 
-				Token temp;
-				temp.type = -1;				//unknown type
-				switch (rules[i].token_type) {
-				case '(': temp.type = '('; break;
-				case ')': temp.type = ')'; break;
-				case NUM: temp.type = NUM;
-						  if(substr_len > 31) substr_len = 31;
-						  copy(substr_start, substr_len, temp.str);
-						  break;
-			/*********try to jump off the '0x' and '$' So the start and the len should be changed********/
-				case NUM_16: temp.type = NUM_16;
-							if(substr_len > 31) substr_len = 31;
-							copy(substr_start+2, substr_len-2, temp.str);
-							break;
-				case REG: temp.type = REG;
-						  if(substr_len > 31) substr_len = 31;
-					 	  copy(substr_start+1, substr_len-1, temp.str);
-						  break;
-				case '*': temp.type = '*'; break;
-				case '/': temp.type = '/'; break;
-				case '+': temp.type = '+'; break;
-				case '-': temp.type = '-'; break;
-				case TK_EQ: temp.type = TK_EQ; break;
-				case TK_UNEQ: temp.type = TK_UNEQ; break;
-				case TK_AND: temp.type = TK_AND; break;
-				default:  ; 
-				}
-				if(temp.type != -1){
-					tokens[nr_token] = temp;
-					nr_token++;
-				}
-				/*最后t值等于匹配的token数目，在使用数组时t-1为最后一个token*/
-				break;
-			}
-		}
+    if (i == (int)NR_REGEX) {
+      printf("no match at position %d\n%s\n%*.s^\n", position, e, position, "");
+      return false;
+    }
+  }
 
-		if (i == NR_REGEX) {
-			printf("no match at position %d\n%s\n%*.s^\n", position, e, position, "");
-			return false;
-		}
-	}
-
-	return true;
+  return true;
 }
 
-
-bool check_parentheses(int p,int q){
-	if(tokens[p].type!='(' || tokens[q].type!=')') return false;
-	int pnum = 0, i;		//the number of parenthes, when meet a '(', pnum++, a ')' pnum--
-	for (i = p+1; i < q; i++){
-		if (tokens[i].type == '(') pnum++;
-		else if (tokens[i].type == ')') pnum--;
-		if (pnum < 0) return false;
-	}
-	return true;
+static bool check_parentheses(int p, int q) {
+  if (tokens[p].type != '(' || tokens[q].type != ')') {
+    return false;
+  }
+  int pnum = 0;
+  for (int i = p + 1; i < q; i++) {
+    if (tokens[i].type == '(') pnum++;
+    else if (tokens[i].type == ')') pnum--;
+    if (pnum < 0) return false;
+  }
+  return pnum == 0;
 }
 
-//////////this need to be changed////////
-int find_main(int p,int q){
-	int op = 0, i = 0, rank = 0;
-	for(i = p; i <= q; i++){
-		if(tokens[i].type == '(') rank++;
-		else if(tokens[i].type == ')') rank--;
-		if (rank == 0){
-			switch(tokens[i].type){
-				case TK_EQ:
-				case TK_UNEQ:
-				case TK_AND: op = i;
-							 break;
-				case '+':
-				case '-': if (op == 0 || tokens[op].type == '+'
-								      || tokens[op].type == '-'
-									  || tokens[op].type == '*'
-									  || tokens[op].type == '/' )
-							 op = i;
-						  break;
-				case '*':
-				case '/': if (op == 0 || tokens[op].type == '*'
-									  || tokens[op].type == '/' )
-							  op = i;
-						  break;
-				default: ;
-			}
-		}
-	}
-	return op;
+static int op_precedence(int type) {
+  switch (type) {
+    case TK_AND:  return 1;
+    case TK_EQ:
+    case TK_UNEQ: return 2;
+    case '+':
+    case '-':     return 3;
+    case '*':
+    case '/':     return 4;
+    default:      return 0;
+  }
 }
 
-//////////////need to do more about the bad expression//////////////////
-uint32_t eval(int p,int q){
-	if(p>q) { return 0;}	//bad expression
-	else if(p==q){
-		uint32_t val;
-		bool success = true;
-		switch (tokens[p].type){
-			case NUM: sscanf(tokens[p].str, "%u", &val); break;
-			case NUM_16: sscanf(tokens[p].str, "%x", &val); break;
-			case REG: val = isa_reg_str2val(tokens[p].str, &success);
-					  break; 
-			default: assert(0);
-		}
-		if (!success) assert(0);
-		return val;
-	}
-	else if (check_parentheses(p,q) == true) { return eval(p+1, q-1); }
-	else if (tokens[p].type == TK_DEREF){
-		uint32_t addr = eval(p+1, q);
-		return paddr_read(addr, 4);
-	}
-	else{
-		int op;
-		op = find_main(p,q);
-		uint32_t val1 = eval(p, op-1), val2 = eval(op+1, q);
-		switch(tokens[op].type){
-			case TK_EQ: return val1 == val2; break;
-			case TK_UNEQ: return val1 != val2; break;
-			case TK_AND: return val1 && val2; break;
-			case '+': return val1 + val2; break;
-			case '-': return val1 - val2; break;
-			case '*': return val1 * val2; break;
-			case '/': if(val2!=0) return val1/val2;
-					  else return 0;
-					  break;
-			default: assert(0);
-		}
-	}
+static int find_main(int p, int q) {
+  int op = -1;
+  int min_prec = 100;
+  int rank = 0;
+  for (int i = p; i <= q; i++) {
+    if (tokens[i].type == '(') {
+      rank++;
+    } else if (tokens[i].type == ')') {
+      rank--;
+    } else if (rank == 0) {
+      int prec = op_precedence(tokens[i].type);
+      if (prec > 0 && prec <= min_prec) {
+        min_prec = prec;
+        op = i;
+      }
+    }
+  }
+  return op;
 }
-#define bef_tok(t) tokens[i-1].type == 't'
-uint32_t expr(char *e, bool *success) {
-  if (!make_token(e)) {
+
+static uint32_t eval(int p, int q, bool *success) {
+  if (!*success) {
+    return 0;
+  }
+  if (p > q) {
     *success = false;
     return 0;
   }
-  /* TODO: Insert codes to evaluate the expression. */
+  if (p == q) {
+    uint32_t val = 0;
+    switch (tokens[p].type) {
+      case NUM:
+        if (sscanf(tokens[p].str, "%u", &val) != 1) {
+          *success = false;
+          return 0;
+        }
+        return val;
+      case NUM_16:
+        if (sscanf(tokens[p].str, "%x", &val) != 1) {
+          *success = false;
+          return 0;
+        }
+        return val;
+      case REG:
+        val = isa_reg_str2val(tokens[p].str, success);
+        return val;
+      default:
+        *success = false;
+        return 0;
+    }
+  }
+  if (check_parentheses(p, q)) {
+    return eval(p + 1, q - 1, success);
+  }
 
-	bool legal_expr = true;
-	int pnum=0, i;
-	for(i = 0; i < nr_token; i++){
-		if(tokens[i].type == '(') { pnum++; }
-		else if(tokens[i].type == ')') { pnum--; }
-		if (pnum < 0) { legal_expr = false; }
+  int op = find_main(p, q);
+  if (op == -1) {
+    if (tokens[p].type == TK_DEREF) {
+      uint32_t addr = eval(p + 1, q, success);
+      if (!*success) return 0;
+      return vaddr_read(addr, 4);
+    }
+    if (tokens[p].type == TK_NEG) {
+      uint32_t val = eval(p + 1, q, success);
+      if (!*success) return 0;
+      return (uint32_t)(0u - val);
+    }
+    *success = false;
+    return 0;
+  }
 
-		if (tokens[i].type == '*' && (i==0 || bef_tok(+) || bef_tok(-)
-										   || bef_tok(*) || bef_tok(/) )) 
-			{ tokens[i].type = TK_DEREF; }
-	}
-	if (pnum != 0) { legal_expr = false; }
+  uint32_t val1 = eval(p, op - 1, success);
+  uint32_t val2 = eval(op + 1, q, success);
+  if (!*success) return 0;
 
-	if (legal_expr == false) {
-		*success = false;
-		return 0;
-	}
-	
+  switch (tokens[op].type) {
+    case TK_EQ:   return val1 == val2;
+    case TK_UNEQ: return val1 != val2;
+    case TK_AND:  return val1 && val2;
+    case '+':     return val1 + val2;
+    case '-':     return val1 - val2;
+    case '*':     return val1 * val2;
+    case '/':
+      if (val2 == 0) {
+        *success = false;
+        return 0;
+      }
+      return val1 / val2;
+    default:
+      *success = false;
+      return 0;
+  }
+}
 
-	uint32_t val;
-	val=eval(0, nr_token-1);//如果读入的表达式没有关键字，就会出错
-	*success = true;
-	return val; 
+static bool is_unary_prev(int type) {
+  return type == '(' || type == '+' || type == '-' || type == '*' ||
+         type == '/' || type == TK_EQ || type == TK_UNEQ || type == TK_AND ||
+         type == TK_DEREF || type == TK_NEG;
+}
+
+uint32_t expr(char *e, bool *success) {
+  if (e == NULL || !make_token(e) || nr_token == 0) {
+    *success = false;
+    return 0;
+  }
+
+  int pnum = 0;
+  for (int i = 0; i < nr_token; i++) {
+    if (tokens[i].type == '(') {
+      pnum++;
+    } else if (tokens[i].type == ')') {
+      pnum--;
+      if (pnum < 0) {
+        *success = false;
+        return 0;
+      }
+    } else if (tokens[i].type == '*' && (i == 0 || is_unary_prev(tokens[i - 1].type))) {
+      tokens[i].type = TK_DEREF;
+    } else if (tokens[i].type == '-' && (i == 0 || is_unary_prev(tokens[i - 1].type))) {
+      tokens[i].type = TK_NEG;
+    }
+  }
+  if (pnum != 0) {
+    *success = false;
+    return 0;
+  }
+
+  *success = true;
+  return eval(0, nr_token - 1, success);
 }

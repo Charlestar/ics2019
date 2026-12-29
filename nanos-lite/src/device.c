@@ -2,9 +2,10 @@
 #include <amdev.h>
 
 size_t serial_write(const void *buf, size_t offset, size_t len) {
-  //_yield();
-  for(int i = 0; i < len; i++){
-    _putc(*(char*)buf++);
+  (void)offset;
+  const char *p = (const char *)buf;
+  for (size_t i = 0; i < len; i++) {
+    _putc(p[i]);
   }
   return len;
 }
@@ -19,62 +20,72 @@ static const char *keyname[256] __attribute__((used)) = {
 
 extern int fg_pcb;
 size_t events_read(void *buf, size_t offset, size_t len) {
-  //_yield();
+  (void)offset;
+  if (len == 0) {
+    return 0;
+  }
   int key = read_key();
-  if (key) {
+  int written = 0;
+  if (key != _KEY_NONE) {
+    int code = key & 0x7fff;
+    const char *name = (code >= 0 && code < 256 && keyname[code] != NULL) ? keyname[code] : "NONE";
     if ((key & 0x8000) != 0) {
-      sprintf(buf, "kd %s\n", keyname[key & 0x7fff]);
-      if(keyname[key & 0x7fff][0]=='F' && keyname[key & 0x7fff][1]){
-      switch(keyname[key & 0x7fff][1]){
-        case '1': case '2': case '3':
-          fg_pcb = keyname[key & 0x7fff][1] - '0'; 
-          Log("Switch to Process %d!", fg_pcb);
-          break;
-        default:
-          Log("Undefined Process!");
+      written = snprintf(buf, len, "kd %s\n", name);
+      if (name[0] == 'F' && name[1] >= '1' && name[1] <= '3' && name[2] == '\0') {
+        fg_pcb = name[1] - '0';
+        Log("Switch to Process %d!", fg_pcb);
       }
+    } else {
+      written = snprintf(buf, len, "ku %s\n", name);
     }
-      /*
-      switch (key & 0x7fff) {
-        case 0x2: fg_pcb = 1; Log("Switch to Process 1."); break;
-        case 0x3: fg_pcb = 2; Log("Switch to Process 2."); break;
-        case 0x4: fg_pcb = 3; Log("Switch to Process 3."); break;
-        default: fg_pcb = 1;
-      }
-      */
-    }
-    else {
-      sprintf(buf, "ku %s\n", keyname[key & 0x7fff]);
-    }
+  } else {
+    written = snprintf(buf, len, "t %u\n", uptime());
   }
-  else {
-    sprintf(buf, "t %u\n", uptime());
-  }
-  return strlen(buf);
+  if (written < 0) return 0;
+  return (size_t)written < len ? (size_t)written : len - 1;
 }
 
 static char dispinfo[128] __attribute__((used)) = {};
 
 size_t dispinfo_read(void *buf, size_t offset, size_t len) {
-  strncpy(buf, dispinfo + offset, len);
-  // Log("dispinfo_read OK");
-  return strlen(buf);
+  size_t total = strlen(dispinfo);
+  if (offset >= total) {
+    return 0;
+  }
+  size_t remain = total - offset;
+  size_t n = remain < len ? remain : len;
+  memcpy(buf, dispinfo + offset, n);
+  return n;
 }
 
 size_t fb_write(const void *buf, size_t offset, size_t len) {
-  //_yield();
-  int x, y, temp;
-  temp = offset / 4;
-  y = temp / screen_width();
-  x = temp % screen_width();
-  draw_rect((uint32_t *)buf, x, y, len / 4, 1);
-  // Log("fb_write OK");
+  int W = screen_width();
+  if (W <= 0 || len < 4) {
+    return 0;
+  }
+  const uint32_t *pixels = (const uint32_t *)buf;
+  size_t npixels = len / 4;
+  size_t pix_off = offset / 4;
+  size_t written = 0;
+
+  while (written < npixels) {
+    int y = (int)((pix_off + written) / (size_t)W);
+    int x = (int)((pix_off + written) % (size_t)W);
+    size_t row_rem = (size_t)(W - x);
+    size_t count = npixels - written;
+    if (count > row_rem) {
+      count = row_rem;
+    }
+    draw_rect((uint32_t *)(pixels + written), x, y, (int)count, 1);
+    written += count;
+  }
   return len;
 }
 
 size_t fbsync_write(const void *buf, size_t offset, size_t len) {
+  (void)buf;
+  (void)offset;
   draw_sync();
-  // Log("draw_sync OK");
   return len;
 }
 
@@ -82,7 +93,5 @@ void init_device() {
   Log("Initializing devices...");
   _ioe_init();
 
-  // TODO: print the string to array `dispinfo` with the format
-  // described in the Navy-apps convention
-  sprintf(dispinfo, "WIDTH:%d\nHEIGHT:%d", screen_width(), screen_height());
+  snprintf(dispinfo, sizeof(dispinfo), "WIDTH:%d\nHEIGHT:%d\n", screen_width(), screen_height());
 }

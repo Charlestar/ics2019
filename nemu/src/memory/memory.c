@@ -23,7 +23,9 @@ IOMap* fetch_mmio_map(paddr_t addr);
 uint32_t paddr_read(paddr_t addr, int len) {
   if (map_inside(&pmem_map, addr)) {
     uint32_t offset = addr - pmem_map.low;
-    return *(uint32_t *)(pmem + offset) & (~0u >> ((4 - len) << 3));//mask
+    uint32_t data = 0;
+    memcpy(&data, pmem + offset, len);
+    return data;
   }
   else {
     return map_read(addr, len, fetch_mmio_map(addr));

@@ -105,11 +105,16 @@ make_EHelper(lea) {
 
 make_EHelper(movs) {
   rtl_lr(&s0, R_ESI, 4);
-  rtl_lr(&s1, R_EDI, 4);    // 因为是地址，所以必须读取4字节
+  rtl_lr(&s1, R_EDI, 4);
   rtl_lm(&s0, &s0, id_dest->width);
   rtl_sm(&s1, &s0, id_dest->width);
-  cpu.esi += id_dest->width;
-  cpu.edi += id_dest->width;
+  if (cpu.eflags.DF) {
+    cpu.esi -= id_dest->width;
+    cpu.edi -= id_dest->width;
+  } else {
+    cpu.esi += id_dest->width;
+    cpu.edi += id_dest->width;
+  }
 
   print_asm_template1(movs);
 }

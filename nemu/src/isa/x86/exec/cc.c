@@ -13,20 +13,14 @@ void rtl_setcc(rtlreg_t* dest, uint8_t subcode) {
 
   // TODO: Query EFLAGS to determine whether the condition code is satisfied.
   // dest <- ( cc is satisfied ? 1 : 0)
-  switch (subcode & 0xe) { //最后一位全清零，配合invert实现事半功倍
-    case CC_O:*dest = cpu.eflags.OF == 1 ? 0x1 : 0x0; break; 
-    case CC_B:*dest = cpu.eflags.CF == 1 ? 0x1 : 0x0; break;
-    case CC_E:*dest = cpu.eflags.ZF == 1 ? 0x1 : 0x0; break;
-    case CC_BE:t0 = cpu.eflags.CF == 1 ? 0x1 : 0x0;
-               t1 = cpu.eflags.ZF == 1 ? 0x1 : 0x0;
-               rtl_or(dest, &t0, &t1);
-               break;
-    case CC_S:*dest = cpu.eflags.SF == 1 ? 0x1 : 0x0; break;
-    case CC_L:*dest = cpu.eflags.SF != cpu.eflags.OF ? 0x1 : 0x0; break;
-    case CC_LE:t0 = cpu.eflags.ZF == 1 ? 0x1 : 0x0;
-               t1 = cpu.eflags.SF != cpu.eflags.OF ? 0x1 : 0x0;
-               rtl_or(dest, &t0, &t1);
-               break;
+  switch (subcode & 0xe) {
+    case CC_O:  *dest = cpu.eflags.OF ? 1u : 0u; break;
+    case CC_B:  *dest = cpu.eflags.CF ? 1u : 0u; break;
+    case CC_E:  *dest = cpu.eflags.ZF ? 1u : 0u; break;
+    case CC_BE: *dest = (cpu.eflags.CF || cpu.eflags.ZF) ? 1u : 0u; break;
+    case CC_S:  *dest = cpu.eflags.SF ? 1u : 0u; break;
+    case CC_L:  *dest = (cpu.eflags.SF != cpu.eflags.OF) ? 1u : 0u; break;
+    case CC_LE: *dest = (cpu.eflags.ZF || (cpu.eflags.SF != cpu.eflags.OF)) ? 1u : 0u; break;
     default: panic("should not reach here");
     case CC_P: panic("n86 does not have PF");
   }

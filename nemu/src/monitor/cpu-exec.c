@@ -1,6 +1,7 @@
 #include "nemu.h"
 #include "monitor/monitor.h"
 #include "monitor/watchpoint.h"
+#include <inttypes.h>
 
 /* The assembly code of instructions executed is only output to the screen
  * when the number of instructions executed is less than this value.
@@ -28,7 +29,7 @@ void log_clearbuf(void);
 static uint64_t g_nr_guest_instr = 0;
 
 void monitor_statistic(void) {
-	Log("total guest instructions = %ld", g_nr_guest_instr);
+	Log("total guest instructions = %" PRIu64, g_nr_guest_instr);
 }
 
 /* Simulate how the CPU works. */

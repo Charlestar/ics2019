@@ -5,19 +5,26 @@ static void *pf = NULL;
 
 void* new_page(size_t nr_page) {
   void *p = pf;
-  pf += PGSIZE * nr_page;
-  assert(pf < (void *)_heap.end);
+  pf = (uint8_t *)pf + PGSIZE * nr_page;
+  assert(pf <= (void *)_heap.end);
   return p;
 }
 
 void free_page(void *p) {
+  (void)p;
   panic("not implement yet");
 }
 
 /* The brk() system call handler. */
 int mm_brk(uintptr_t brk, intptr_t increment) {
-  while (current->max_brk < brk + increment){
+  uintptr_t new_brk = brk + (uintptr_t)increment;
+  if (current->max_brk == 0) {
+    current->max_brk = PGROUNDUP(brk);
+  }
+  current->max_brk = PGROUNDUP(current->max_brk);
+  while (current->max_brk < new_brk) {
     void *pa = new_page(1);
+    memset(pa, 0, PGSIZE);
     _map(&current->as, (void *)current->max_brk, pa, 1);
     current->max_brk += PGSIZE;
   }

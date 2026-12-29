@@ -54,11 +54,19 @@ int _cte_init(_Context*(*handler)(_Event, _Context*)) {
 
   return 0;
 }
-// 创建上下文
+// 创建内核线程上下文
 _Context *_kcontext(_Area stack, void (*entry)(void *), void *arg) {
-  _Context *c = (_Context *)stack.end - 1;
+  uintptr_t *sp = (uintptr_t *)stack.end;
+  *(--sp) = (uintptr_t)arg;
+  *(--sp) = 0; // dummy return address
+  _Context *c = (_Context *)sp - 1;
+  uint8_t *p = (uint8_t *)c;
+  for (size_t i = 0; i < sizeof(_Context); i++) {
+    p[i] = 0;
+  }
   c->cs = 8;
   c->eip = (uintptr_t)entry;
+  c->eflags.val = 0x202;
   return c;
 }
 

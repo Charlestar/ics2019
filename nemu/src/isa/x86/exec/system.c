@@ -25,10 +25,10 @@ make_EHelper(mov_r2cr) {
 }
 
 make_EHelper(mov_cr2r) {
-  switch(id_dest->reg) {
+  switch (id_src->reg) {
     case 0: rtl_sr(id_dest->reg, &cpu.cr0.val, 4); break;
     case 3: rtl_sr(id_dest->reg, &cpu.cr3.val, 4); break;
-    default: panic("Wrong Control Register!!\n"); break;
+    default: panic("Wrong Control Register: cr%d", id_src->reg); break;
   }
 
   print_asm("movl %%cr%d,%%%s", id_src->reg, reg_name(id_dest->reg, 4));
@@ -40,6 +40,14 @@ make_EHelper(int) {
   raise_intr(id_dest->val, decinfo.seq_pc);
 
   print_asm("int %s", id_dest->str);
+
+  difftest_skip_dut(1, 2);
+}
+
+make_EHelper(int3) {
+  raise_intr(3, decinfo.seq_pc);
+
+  print_asm("int3");
 
   difftest_skip_dut(1, 2);
 }
@@ -73,10 +81,10 @@ make_EHelper(in) {
 }
 
 make_EHelper(out) {
-  switch(id_src->width){
-    case 1: pio_write_b(id_dest->val, reg_b(R_AL)); break;
-    case 2: pio_write_w(id_dest->val, reg_w(R_AX)); break;
-    case 4: pio_write_l(id_dest->val, reg_l(R_EAX)); break;
+  switch (id_src->width) {
+    case 1: pio_write_b(id_dest->val, id_src->val); break;
+    case 2: pio_write_w(id_dest->val, id_src->val); break;
+    case 4: pio_write_l(id_dest->val, id_src->val); break;
     default: assert(0);
   }
 

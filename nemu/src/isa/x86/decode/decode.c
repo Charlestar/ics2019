@@ -308,7 +308,7 @@ make_DHelper(mov_r2cr){
 }
 
 make_DHelper(mov_cr2r){
-  decode_op_rm(pc, id_dest, false, id_src, true);
+  decode_op_rm(pc, id_dest, false, id_src, false);
 }
 
 void operand_write(Operand *op, rtlreg_t* src) {

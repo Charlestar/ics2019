@@ -23,8 +23,8 @@
 #define PDE_ADDR(pdir)   ((uint32_t)(pdir) & ~0xfff)
 #define PGADDR(d, t, o)  ((uint32_t)((d) << PDXSHFT | (t) << PTXSHFT | (o)))
 
-#define CROSS_PGBOUND(addr,len) ((addr&0xfff)+len-1>0xfff)
-#define VALID(entry) ((entry&0x1)==0x1)
+#define CROSS_PGBOUND(addr, len) ((((addr) & 0xfffu) + (len) - 1u) > 0xfffu)
+#define VALID(entry) (((entry) & 0x1u) == 0x1u)
 
 void* new_page(size_t);
 

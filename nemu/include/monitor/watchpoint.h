@@ -5,10 +5,9 @@
 
 typedef struct watchpoint {
   int NO;
-  char e[32];
+  char e[128];
   uint32_t value;
   struct watchpoint *next;
-  /* TODO: Add more members if necessary */
 } WP;
 
 #endif

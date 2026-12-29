@@ -18,6 +18,14 @@ make_EHelper(jcc) {
   print_asm("j%s %x", get_cc_name(cc), decinfo.jmp_pc);
 }
 
+make_EHelper(jecxz) {
+  rtl_lr(&s0, R_ECX, decinfo.isa.is_operand_size_16 ? 2 : 4);
+  rtl_li(&s1, 0);
+  rtl_jrelop(RELOP_EQ, &s0, &s1, decinfo.jmp_pc);
+
+  print_asm("jecxz %x", decinfo.jmp_pc);
+}
+
 make_EHelper(jmp_rm) {
   rtl_jr(&id_dest->val);
 

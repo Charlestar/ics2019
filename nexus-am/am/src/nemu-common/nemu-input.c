@@ -9,8 +9,9 @@ size_t __am_input_read(uintptr_t reg, void *buf, size_t size) {
     case _DEVREG_INPUT_KBD: {
       _DEV_INPUT_KBD_t *kbd = (_DEV_INPUT_KBD_t *)buf;
 
-      kbd->keycode = inw(KBD_ADDR);
-      kbd->keydown = (kbd->keycode & KEYDOWN_MASK ? 1 : 0);
+      uint32_t code = inl(KBD_ADDR);
+      kbd->keydown = (code & KEYDOWN_MASK) ? 1 : 0;
+      kbd->keycode = code & ~KEYDOWN_MASK;
 
       return sizeof(_DEV_INPUT_KBD_t);
     }
